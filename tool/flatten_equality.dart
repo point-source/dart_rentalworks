@@ -65,18 +65,21 @@ void main(List<String> args) {
     final start = source.indexOf(_header, pos);
     if (start < 0) break;
     final bodyStart = start + _header.length;
-    final body = source.substring(bodyStart).trimLeft();
+    var first = bodyStart;
+    while (source.startsWith(' ', first)) {
+      first++;
+    }
 
-    if (body.startsWith(_flatStart)) {
+    if (source.startsWith(_flatStart, first)) {
       out.write(source.substring(pos, bodyStart));
       pos = bodyStart;
       continue;
     }
-    if (!body.startsWith(_chainStart)) {
+    if (!source.startsWith(_chainStart, first)) {
       throw FormatException('unexpected operator == at offset $start');
     }
 
-    final chain = _parseChain(source, source.indexOf(_chainStart, bodyStart));
+    final chain = _parseChain(source, first);
     out
       ..write(source.substring(pos, bodyStart))
       ..write(_emit(chain.className, chain.fields));
