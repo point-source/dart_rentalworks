@@ -29,6 +29,21 @@ void main() async {
 }
 ```
 
+## Regenerating code
+
+The API client and models in `lib/generated_code/` are generated from the
+swagger specs in `swagger/`. To refresh the specs and regenerate:
+
+```sh
+dart run tool/update_swaggers.dart <subdomain>
+dart run build_runner build --delete-conflicting-outputs
+dart run tool/flatten_equality.dart
+```
+
+`tool/flatten_equality.dart` rewrites each generated `operator ==` into one
+statement per field. The generator's single `&&` chain compiles to JavaScript
+nested hundreds of levels deep, which some browsers fail to load.
+
 ## Features and bugs
 
 Please file feature requests and bugs at the [issue tracker][tracker].
