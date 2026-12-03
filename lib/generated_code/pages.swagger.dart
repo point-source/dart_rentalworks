@@ -204,13 +204,16 @@ class FwCoreControllersGetServerUtcDateTimeResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwCoreControllersGetServerUtcDateTimeResponse &&
-            (identical(other.serverUtcDateTime, serverUtcDateTime) ||
-                const DeepCollectionEquality().equals(
-                  other.serverUtcDateTime,
-                  serverUtcDateTime,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
+    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.serverUtcDateTime,
+          serverUtcDateTime,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -267,23 +270,21 @@ class FwStandardModelsFwApiException {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardModelsFwApiException &&
-            (identical(other.statusCode, statusCode) ||
-                const DeepCollectionEquality().equals(
-                  other.statusCode,
-                  statusCode,
-                )) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(
-                  other.message,
-                  message,
-                )) &&
-            (identical(other.stackTrace, stackTrace) ||
-                const DeepCollectionEquality().equals(
-                  other.stackTrace,
-                  stackTrace,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardModelsFwApiException) return false;
+    if (!(identical(other.statusCode, statusCode) ||
+        const DeepCollectionEquality().equals(other.statusCode, statusCode))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    if (!(identical(other.stackTrace, stackTrace) ||
+        const DeepCollectionEquality().equals(other.stackTrace, stackTrace))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -372,45 +373,59 @@ class WebApiModulesPagesActiveLinkCardPointePaymentPaymentActiveLinkGetActiveLin
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesPagesActiveLinkCardPointePaymentPaymentActiveLinkGetActiveLinkDetailsResponse &&
-            (identical(other.company, company) ||
-                const DeepCollectionEquality().equals(
-                  other.company,
-                  company,
-                )) &&
-            (identical(other.orderDescription, orderDescription) ||
-                const DeepCollectionEquality().equals(
-                  other.orderDescription,
-                  orderDescription,
-                )) &&
-            (identical(other.dealDescription, dealDescription) ||
-                const DeepCollectionEquality().equals(
-                  other.dealDescription,
-                  dealDescription,
-                )) &&
-            (identical(other.officeLocation, officeLocation) ||
-                const DeepCollectionEquality().equals(
-                  other.officeLocation,
-                  officeLocation,
-                )) &&
-            (identical(other.amountToPay, amountToPay) ||
-                const DeepCollectionEquality().equals(
-                  other.amountToPay,
-                  amountToPay,
-                )) &&
-            (identical(other.statusCode, statusCode) ||
-                const DeepCollectionEquality().equals(
-                  other.statusCode,
-                  statusCode,
-                )) &&
-            (identical(other.cardPointeSite, cardPointeSite) ||
-                const DeepCollectionEquality().equals(
-                  other.cardPointeSite,
-                  cardPointeSite,
-                )) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(other.message, message)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesPagesActiveLinkCardPointePaymentPaymentActiveLinkGetActiveLinkDetailsResponse) {
+      return false;
+    }
+    if (!(identical(other.company, company) ||
+        const DeepCollectionEquality().equals(other.company, company))) {
+      return false;
+    }
+    if (!(identical(other.orderDescription, orderDescription) ||
+        const DeepCollectionEquality().equals(
+          other.orderDescription,
+          orderDescription,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.dealDescription, dealDescription) ||
+        const DeepCollectionEquality().equals(
+          other.dealDescription,
+          dealDescription,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.officeLocation, officeLocation) ||
+        const DeepCollectionEquality().equals(
+          other.officeLocation,
+          officeLocation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.amountToPay, amountToPay) ||
+        const DeepCollectionEquality().equals(
+          other.amountToPay,
+          amountToPay,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.statusCode, statusCode) ||
+        const DeepCollectionEquality().equals(other.statusCode, statusCode))) {
+      return false;
+    }
+    if (!(identical(other.cardPointeSite, cardPointeSite) ||
+        const DeepCollectionEquality().equals(
+          other.cardPointeSite,
+          cardPointeSite,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -517,12 +532,20 @@ class WebApiModulesPagesPluginsCardPointeTokenizerGetCardPointeTokenizerResponse
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesPagesPluginsCardPointeTokenizerGetCardPointeTokenizerResponse &&
-            (identical(other.site, site) ||
-                const DeepCollectionEquality().equals(other.site, site)) &&
-            (identical(other.useCvv, useCvv) ||
-                const DeepCollectionEquality().equals(other.useCvv, useCvv)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesPagesPluginsCardPointeTokenizerGetCardPointeTokenizerResponse) {
+      return false;
+    }
+    if (!(identical(other.site, site) ||
+        const DeepCollectionEquality().equals(other.site, site))) {
+      return false;
+    }
+    if (!(identical(other.useCvv, useCvv) ||
+        const DeepCollectionEquality().equals(other.useCvv, useCvv))) {
+      return false;
+    }
+    return true;
   }
 
   @override

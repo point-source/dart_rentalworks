@@ -475,33 +475,40 @@ class FwCoreControllersFwJwtControllerJwtResponseModel {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwCoreControllersFwJwtControllerJwtResponseModel &&
-            (identical(other.statuscode, statuscode) ||
-                const DeepCollectionEquality().equals(
-                  other.statuscode,
-                  statuscode,
-                )) &&
-            (identical(other.statusmessage, statusmessage) ||
-                const DeepCollectionEquality().equals(
-                  other.statusmessage,
-                  statusmessage,
-                )) &&
-            (identical(other.accessToken, accessToken) ||
-                const DeepCollectionEquality().equals(
-                  other.accessToken,
-                  accessToken,
-                )) &&
-            (identical(other.expiresIn, expiresIn) ||
-                const DeepCollectionEquality().equals(
-                  other.expiresIn,
-                  expiresIn,
-                )) &&
-            (identical(other.resetpassword, resetpassword) ||
-                const DeepCollectionEquality().equals(
-                  other.resetpassword,
-                  resetpassword,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwCoreControllersFwJwtControllerJwtResponseModel) {
+      return false;
+    }
+    if (!(identical(other.statuscode, statuscode) ||
+        const DeepCollectionEquality().equals(other.statuscode, statuscode))) {
+      return false;
+    }
+    if (!(identical(other.statusmessage, statusmessage) ||
+        const DeepCollectionEquality().equals(
+          other.statusmessage,
+          statusmessage,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.accessToken, accessToken) ||
+        const DeepCollectionEquality().equals(
+          other.accessToken,
+          accessToken,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.expiresIn, expiresIn) ||
+        const DeepCollectionEquality().equals(other.expiresIn, expiresIn))) {
+      return false;
+    }
+    if (!(identical(other.resetpassword, resetpassword) ||
+        const DeepCollectionEquality().equals(
+          other.resetpassword,
+          resetpassword,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -576,13 +583,16 @@ class FwCoreControllersGetServerUtcDateTimeResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwCoreControllersGetServerUtcDateTimeResponse &&
-            (identical(other.serverUtcDateTime, serverUtcDateTime) ||
-                const DeepCollectionEquality().equals(
-                  other.serverUtcDateTime,
-                  serverUtcDateTime,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
+    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.serverUtcDateTime,
+          serverUtcDateTime,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -652,30 +662,29 @@ class FwStandardAppManagerFwAmSecurityTreeNode {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardAppManagerFwAmSecurityTreeNode &&
-            (identical(other.id, id) ||
-                const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.caption, caption) ||
-                const DeepCollectionEquality().equals(
-                  other.caption,
-                  caption,
-                )) &&
-            (identical(other.nodetype, nodetype) ||
-                const DeepCollectionEquality().equals(
-                  other.nodetype,
-                  nodetype,
-                )) &&
-            (identical(other.properties, properties) ||
-                const DeepCollectionEquality().equals(
-                  other.properties,
-                  properties,
-                )) &&
-            (identical(other.children, children) ||
-                const DeepCollectionEquality().equals(
-                  other.children,
-                  children,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardAppManagerFwAmSecurityTreeNode) return false;
+    if (!(identical(other.id, id) ||
+        const DeepCollectionEquality().equals(other.id, id))) {
+      return false;
+    }
+    if (!(identical(other.caption, caption) ||
+        const DeepCollectionEquality().equals(other.caption, caption))) {
+      return false;
+    }
+    if (!(identical(other.nodetype, nodetype) ||
+        const DeepCollectionEquality().equals(other.nodetype, nodetype))) {
+      return false;
+    }
+    if (!(identical(other.properties, properties) ||
+        const DeepCollectionEquality().equals(other.properties, properties))) {
+      return false;
+    }
+    if (!(identical(other.children, children) ||
+        const DeepCollectionEquality().equals(other.children, children))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -757,33 +766,41 @@ class FwStandardDataFwTranslatedValue {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardDataFwTranslatedValue &&
-            (identical(other.fieldName, fieldName) ||
-                const DeepCollectionEquality().equals(
-                  other.fieldName,
-                  fieldName,
-                )) &&
-            (identical(other.translatedValue, translatedValue) ||
-                const DeepCollectionEquality().equals(
-                  other.translatedValue,
-                  translatedValue,
-                )) &&
-            (identical(other.untranslatedValue, untranslatedValue) ||
-                const DeepCollectionEquality().equals(
-                  other.untranslatedValue,
-                  untranslatedValue,
-                )) &&
-            (identical(other.isTranslated, isTranslated) ||
-                const DeepCollectionEquality().equals(
-                  other.isTranslated,
-                  isTranslated,
-                )) &&
-            (identical(other.userIsTranslating, userIsTranslating) ||
-                const DeepCollectionEquality().equals(
-                  other.userIsTranslating,
-                  userIsTranslating,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardDataFwTranslatedValue) return false;
+    if (!(identical(other.fieldName, fieldName) ||
+        const DeepCollectionEquality().equals(other.fieldName, fieldName))) {
+      return false;
+    }
+    if (!(identical(other.translatedValue, translatedValue) ||
+        const DeepCollectionEquality().equals(
+          other.translatedValue,
+          translatedValue,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.untranslatedValue, untranslatedValue) ||
+        const DeepCollectionEquality().equals(
+          other.untranslatedValue,
+          untranslatedValue,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isTranslated, isTranslated) ||
+        const DeepCollectionEquality().equals(
+          other.isTranslated,
+          isTranslated,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.userIsTranslating, userIsTranslating) ||
+        const DeepCollectionEquality().equals(
+          other.userIsTranslating,
+          userIsTranslating,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -866,23 +883,21 @@ class FwStandardModelsFwApiException {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardModelsFwApiException &&
-            (identical(other.statusCode, statusCode) ||
-                const DeepCollectionEquality().equals(
-                  other.statusCode,
-                  statusCode,
-                )) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(
-                  other.message,
-                  message,
-                )) &&
-            (identical(other.stackTrace, stackTrace) ||
-                const DeepCollectionEquality().equals(
-                  other.stackTrace,
-                  stackTrace,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardModelsFwApiException) return false;
+    if (!(identical(other.statusCode, statusCode) ||
+        const DeepCollectionEquality().equals(other.statusCode, statusCode))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    if (!(identical(other.stackTrace, stackTrace) ||
+        const DeepCollectionEquality().equals(other.stackTrace, stackTrace))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -964,45 +979,50 @@ class FwStandardModelsFwApplicationUser {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardModelsFwApplicationUser &&
-            (identical(other.userName, userName) ||
-                const DeepCollectionEquality().equals(
-                  other.userName,
-                  userName,
-                )) &&
-            (identical(other.password, password) ||
-                const DeepCollectionEquality().equals(
-                  other.password,
-                  password,
-                )) &&
-            (identical(other.webApp, webApp) ||
-                const DeepCollectionEquality().equals(other.webApp, webApp)) &&
-            (identical(other.browserApp, browserApp) ||
-                const DeepCollectionEquality().equals(
-                  other.browserApp,
-                  browserApp,
-                )) &&
-            (identical(other.browserAppVersion, browserAppVersion) ||
-                const DeepCollectionEquality().equals(
-                  other.browserAppVersion,
-                  browserAppVersion,
-                )) &&
-            (identical(other.browserDeviceId, browserDeviceId) ||
-                const DeepCollectionEquality().equals(
-                  other.browserDeviceId,
-                  browserDeviceId,
-                )) &&
-            (identical(other.browserUserAgent, browserUserAgent) ||
-                const DeepCollectionEquality().equals(
-                  other.browserUserAgent,
-                  browserUserAgent,
-                )) &&
-            (identical(other.browserUrl, browserUrl) ||
-                const DeepCollectionEquality().equals(
-                  other.browserUrl,
-                  browserUrl,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardModelsFwApplicationUser) return false;
+    if (!(identical(other.userName, userName) ||
+        const DeepCollectionEquality().equals(other.userName, userName))) {
+      return false;
+    }
+    if (!(identical(other.password, password) ||
+        const DeepCollectionEquality().equals(other.password, password))) {
+      return false;
+    }
+    if (!(identical(other.webApp, webApp) ||
+        const DeepCollectionEquality().equals(other.webApp, webApp))) {
+      return false;
+    }
+    if (!(identical(other.browserApp, browserApp) ||
+        const DeepCollectionEquality().equals(other.browserApp, browserApp))) {
+      return false;
+    }
+    if (!(identical(other.browserAppVersion, browserAppVersion) ||
+        const DeepCollectionEquality().equals(
+          other.browserAppVersion,
+          browserAppVersion,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.browserDeviceId, browserDeviceId) ||
+        const DeepCollectionEquality().equals(
+          other.browserDeviceId,
+          browserDeviceId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.browserUserAgent, browserUserAgent) ||
+        const DeepCollectionEquality().equals(
+          other.browserUserAgent,
+          browserUserAgent,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.browserUrl, browserUrl) ||
+        const DeepCollectionEquality().equals(other.browserUrl, browserUrl))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1135,59 +1155,69 @@ class FwStandardSqlServerFwJsonDataTable {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardSqlServerFwJsonDataTable &&
-            (identical(other.columnIndex, columnIndex) ||
-                const DeepCollectionEquality().equals(
-                  other.columnIndex,
-                  columnIndex,
-                )) &&
-            (identical(other.totals, totals) ||
-                const DeepCollectionEquality().equals(other.totals, totals)) &&
-            (identical(other.columns, columns) ||
-                const DeepCollectionEquality().equals(
-                  other.columns,
-                  columns,
-                )) &&
-            (identical(other.rows, rows) ||
-                const DeepCollectionEquality().equals(other.rows, rows)) &&
-            (identical(other.pageNo, pageNo) ||
-                const DeepCollectionEquality().equals(other.pageNo, pageNo)) &&
-            (identical(other.pageSize, pageSize) ||
-                const DeepCollectionEquality().equals(
-                  other.pageSize,
-                  pageSize,
-                )) &&
-            (identical(other.totalPages, totalPages) ||
-                const DeepCollectionEquality().equals(
-                  other.totalPages,
-                  totalPages,
-                )) &&
-            (identical(other.totalRows, totalRows) ||
-                const DeepCollectionEquality().equals(
-                  other.totalRows,
-                  totalRows,
-                )) &&
-            (identical(other.dateFields, dateFields) ||
-                const DeepCollectionEquality().equals(
-                  other.dateFields,
-                  dateFields,
-                )) &&
-            (identical(other.columnNameByIndex, columnNameByIndex) ||
-                const DeepCollectionEquality().equals(
-                  other.columnNameByIndex,
-                  columnNameByIndex,
-                )) &&
-            (identical(other.serverVersion, serverVersion) ||
-                const DeepCollectionEquality().equals(
-                  other.serverVersion,
-                  serverVersion,
-                )) &&
-            (identical(other.translation, translation) ||
-                const DeepCollectionEquality().equals(
-                  other.translation,
-                  translation,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardSqlServerFwJsonDataTable) return false;
+    if (!(identical(other.columnIndex, columnIndex) ||
+        const DeepCollectionEquality().equals(
+          other.columnIndex,
+          columnIndex,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.totals, totals) ||
+        const DeepCollectionEquality().equals(other.totals, totals))) {
+      return false;
+    }
+    if (!(identical(other.columns, columns) ||
+        const DeepCollectionEquality().equals(other.columns, columns))) {
+      return false;
+    }
+    if (!(identical(other.rows, rows) ||
+        const DeepCollectionEquality().equals(other.rows, rows))) {
+      return false;
+    }
+    if (!(identical(other.pageNo, pageNo) ||
+        const DeepCollectionEquality().equals(other.pageNo, pageNo))) {
+      return false;
+    }
+    if (!(identical(other.pageSize, pageSize) ||
+        const DeepCollectionEquality().equals(other.pageSize, pageSize))) {
+      return false;
+    }
+    if (!(identical(other.totalPages, totalPages) ||
+        const DeepCollectionEquality().equals(other.totalPages, totalPages))) {
+      return false;
+    }
+    if (!(identical(other.totalRows, totalRows) ||
+        const DeepCollectionEquality().equals(other.totalRows, totalRows))) {
+      return false;
+    }
+    if (!(identical(other.dateFields, dateFields) ||
+        const DeepCollectionEquality().equals(other.dateFields, dateFields))) {
+      return false;
+    }
+    if (!(identical(other.columnNameByIndex, columnNameByIndex) ||
+        const DeepCollectionEquality().equals(
+          other.columnNameByIndex,
+          columnNameByIndex,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.serverVersion, serverVersion) ||
+        const DeepCollectionEquality().equals(
+          other.serverVersion,
+          serverVersion,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.translation, translation) ||
+        const DeepCollectionEquality().equals(
+          other.translation,
+          translation,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1315,30 +1345,29 @@ class FwStandardSqlServerFwJsonDataTableColumn {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardSqlServerFwJsonDataTableColumn &&
-            (identical(other.name, name) ||
-                const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.dataField, dataField) ||
-                const DeepCollectionEquality().equals(
-                  other.dataField,
-                  dataField,
-                )) &&
-            (identical(other.dataType, dataType) ||
-                const DeepCollectionEquality().equals(
-                  other.dataType,
-                  dataType,
-                )) &&
-            (identical(other.isUniqueId, isUniqueId) ||
-                const DeepCollectionEquality().equals(
-                  other.isUniqueId,
-                  isUniqueId,
-                )) &&
-            (identical(other.isVisible, isVisible) ||
-                const DeepCollectionEquality().equals(
-                  other.isVisible,
-                  isVisible,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardSqlServerFwJsonDataTableColumn) return false;
+    if (!(identical(other.name, name) ||
+        const DeepCollectionEquality().equals(other.name, name))) {
+      return false;
+    }
+    if (!(identical(other.dataField, dataField) ||
+        const DeepCollectionEquality().equals(other.dataField, dataField))) {
+      return false;
+    }
+    if (!(identical(other.dataType, dataType) ||
+        const DeepCollectionEquality().equals(other.dataType, dataType))) {
+      return false;
+    }
+    if (!(identical(other.isUniqueId, isUniqueId) ||
+        const DeepCollectionEquality().equals(other.isUniqueId, isUniqueId))) {
+      return false;
+    }
+    if (!(identical(other.isVisible, isVisible) ||
+        const DeepCollectionEquality().equals(other.isVisible, isVisible))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1423,42 +1452,50 @@ class WebApiLogicAppFuncConsignmentSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncConsignmentSettingsResponse &&
-            (identical(other.enableConsignment, enableConsignment) ||
-                const DeepCollectionEquality().equals(
-                  other.enableConsignment,
-                  enableConsignment,
-                )) &&
-            (identical(
-                  other.defaultConsignorFeeBasedOn,
-                  defaultConsignorFeeBasedOn,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultConsignorFeeBasedOn,
-                  defaultConsignorFeeBasedOn,
-                )) &&
-            (identical(
-                  other.defaultConsignorPercent,
-                  defaultConsignorPercent,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultConsignorPercent,
-                  defaultConsignorPercent,
-                )) &&
-            (identical(other.defaultHousePercent, defaultHousePercent) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultHousePercent,
-                  defaultHousePercent,
-                )) &&
-            (identical(
-                  other.defaultTreatConsignedQtyAsOwned,
-                  defaultTreatConsignedQtyAsOwned,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultTreatConsignedQtyAsOwned,
-                  defaultTreatConsignedQtyAsOwned,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncConsignmentSettingsResponse) return false;
+    if (!(identical(other.enableConsignment, enableConsignment) ||
+        const DeepCollectionEquality().equals(
+          other.enableConsignment,
+          enableConsignment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultConsignorFeeBasedOn,
+          defaultConsignorFeeBasedOn,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultConsignorFeeBasedOn,
+          defaultConsignorFeeBasedOn,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultConsignorPercent, defaultConsignorPercent) ||
+        const DeepCollectionEquality().equals(
+          other.defaultConsignorPercent,
+          defaultConsignorPercent,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultHousePercent, defaultHousePercent) ||
+        const DeepCollectionEquality().equals(
+          other.defaultHousePercent,
+          defaultHousePercent,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultTreatConsignedQtyAsOwned,
+          defaultTreatConsignedQtyAsOwned,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultTreatConsignedQtyAsOwned,
+          defaultTreatConsignedQtyAsOwned,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1542,13 +1579,16 @@ class WebApiLogicAppFuncCustomFieldsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncCustomFieldsResponse &&
-            (identical(other.moduleNames, moduleNames) ||
-                const DeepCollectionEquality().equals(
-                  other.moduleNames,
-                  moduleNames,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncCustomFieldsResponse) return false;
+    if (!(identical(other.moduleNames, moduleNames) ||
+        const DeepCollectionEquality().equals(
+          other.moduleNames,
+          moduleNames,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1617,45 +1657,50 @@ class WebApiLogicAppFuncCustomFormModel {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncCustomFormModel &&
-            (identical(other.baseForm, baseForm) ||
-                const DeepCollectionEquality().equals(
-                  other.baseForm,
-                  baseForm,
-                )) &&
-            (identical(other.customFormId, customFormId) ||
-                const DeepCollectionEquality().equals(
-                  other.customFormId,
-                  customFormId,
-                )) &&
-            (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(
-                  other.description,
-                  description,
-                )) &&
-            (identical(other.thisUserOnly, thisUserOnly) ||
-                const DeepCollectionEquality().equals(
-                  other.thisUserOnly,
-                  thisUserOnly,
-                )) &&
-            (identical(other.html, html) ||
-                const DeepCollectionEquality().equals(other.html, html)) &&
-            (identical(other.assignTo, assignTo) ||
-                const DeepCollectionEquality().equals(
-                  other.assignTo,
-                  assignTo,
-                )) &&
-            (identical(other.metaData1, metaData1) ||
-                const DeepCollectionEquality().equals(
-                  other.metaData1,
-                  metaData1,
-                )) &&
-            (identical(other.metaData2, metaData2) ||
-                const DeepCollectionEquality().equals(
-                  other.metaData2,
-                  metaData2,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncCustomFormModel) return false;
+    if (!(identical(other.baseForm, baseForm) ||
+        const DeepCollectionEquality().equals(other.baseForm, baseForm))) {
+      return false;
+    }
+    if (!(identical(other.customFormId, customFormId) ||
+        const DeepCollectionEquality().equals(
+          other.customFormId,
+          customFormId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.description, description) ||
+        const DeepCollectionEquality().equals(
+          other.description,
+          description,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.thisUserOnly, thisUserOnly) ||
+        const DeepCollectionEquality().equals(
+          other.thisUserOnly,
+          thisUserOnly,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.html, html) ||
+        const DeepCollectionEquality().equals(other.html, html))) {
+      return false;
+    }
+    if (!(identical(other.assignTo, assignTo) ||
+        const DeepCollectionEquality().equals(other.assignTo, assignTo))) {
+      return false;
+    }
+    if (!(identical(other.metaData1, metaData1) ||
+        const DeepCollectionEquality().equals(other.metaData1, metaData1))) {
+      return false;
+    }
+    if (!(identical(other.metaData2, metaData2) ||
+        const DeepCollectionEquality().equals(other.metaData2, metaData2))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1748,13 +1793,16 @@ class WebApiLogicAppFuncCustomFormsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncCustomFormsResponse &&
-            (identical(other.customForms, customForms) ||
-                const DeepCollectionEquality().equals(
-                  other.customForms,
-                  customForms,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncCustomFormsResponse) return false;
+    if (!(identical(other.customForms, customForms) ||
+        const DeepCollectionEquality().equals(
+          other.customForms,
+          customForms,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1935,298 +1983,370 @@ class WebApiLogicAppFuncDefaultSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncDefaultSettingsResponse &&
-            (identical(other.defaultUnitId, defaultUnitId) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultUnitId,
-                  defaultUnitId,
-                )) &&
-            (identical(other.defaultUnit, defaultUnit) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultUnit,
-                  defaultUnit,
-                )) &&
-            (identical(other.defaultDealStatusId, defaultDealStatusId) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultDealStatusId,
-                  defaultDealStatusId,
-                )) &&
-            (identical(other.defaultDealStatus, defaultDealStatus) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultDealStatus,
-                  defaultDealStatus,
-                )) &&
-            (identical(other.defaultDealPoRequired, defaultDealPoRequired) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultDealPoRequired,
-                  defaultDealPoRequired,
-                )) &&
-            (identical(other.defaultDealPoType, defaultDealPoType) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultDealPoType,
-                  defaultDealPoType,
-                )) &&
-            (identical(
-                  other.defaultDealStagingExcludeOrderAfterWrap,
-                  defaultDealStagingExcludeOrderAfterWrap,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultDealStagingExcludeOrderAfterWrap,
-                  defaultDealStagingExcludeOrderAfterWrap,
-                )) &&
-            (identical(
-                  other.defaultCustomerStatusId,
-                  defaultCustomerStatusId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCustomerStatusId,
-                  defaultCustomerStatusId,
-                )) &&
-            (identical(other.defaultCustomerStatus, defaultCustomerStatus) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCustomerStatus,
-                  defaultCustomerStatus,
-                )) &&
-            (identical(
-                  other.defaultCustomerPaymentTypeId,
-                  defaultCustomerPaymentTypeId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCustomerPaymentTypeId,
-                  defaultCustomerPaymentTypeId,
-                )) &&
-            (identical(
-                  other.defaultCustomerPaymentType,
-                  defaultCustomerPaymentType,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCustomerPaymentType,
-                  defaultCustomerPaymentType,
-                )) &&
-            (identical(
-                  other.defaultDealBillingCycleId,
-                  defaultDealBillingCycleId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultDealBillingCycleId,
-                  defaultDealBillingCycleId,
-                )) &&
-            (identical(
-                  other.defaultDealBillingCycle,
-                  defaultDealBillingCycle,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultDealBillingCycle,
-                  defaultDealBillingCycle,
-                )) &&
-            (identical(
-                  other.defaultVendorPaymentTermsId,
-                  defaultVendorPaymentTermsId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorPaymentTermsId,
-                  defaultVendorPaymentTermsId,
-                )) &&
-            (identical(
-                  other.defaultVendorPaymentTerms,
-                  defaultVendorPaymentTerms,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorPaymentTerms,
-                  defaultVendorPaymentTerms,
-                )) &&
-            (identical(
-                  other.defaultVendorOutgoingDeliveryType,
-                  defaultVendorOutgoingDeliveryType,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorOutgoingDeliveryType,
-                  defaultVendorOutgoingDeliveryType,
-                )) &&
-            (identical(
-                  other.defaultVendorIncomingDeliveryType,
-                  defaultVendorIncomingDeliveryType,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorIncomingDeliveryType,
-                  defaultVendorIncomingDeliveryType,
-                )) &&
-            (identical(
-                  other.defaultVendorRentalInventory,
-                  defaultVendorRentalInventory,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorRentalInventory,
-                  defaultVendorRentalInventory,
-                )) &&
-            (identical(
-                  other.defaultVendorSalesPartsInventory,
-                  defaultVendorSalesPartsInventory,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorSalesPartsInventory,
-                  defaultVendorSalesPartsInventory,
-                )) &&
-            (identical(other.defaultVendorRepair, defaultVendorRepair) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorRepair,
-                  defaultVendorRepair,
-                )) &&
-            (identical(
-                  other.defaultVendorManufacturer,
-                  defaultVendorManufacturer,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorManufacturer,
-                  defaultVendorManufacturer,
-                )) &&
-            (identical(other.defaultVendorFreight, defaultVendorFreight) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorFreight,
-                  defaultVendorFreight,
-                )) &&
-            (identical(other.defaultVendorInsurance, defaultVendorInsurance) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorInsurance,
-                  defaultVendorInsurance,
-                )) &&
-            (identical(other.defaultVendorSubRent, defaultVendorSubRent) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorSubRent,
-                  defaultVendorSubRent,
-                )) &&
-            (identical(other.defaultVendorSubSales, defaultVendorSubSales) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorSubSales,
-                  defaultVendorSubSales,
-                )) &&
-            (identical(other.defaultVendorSubMisc, defaultVendorSubMisc) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorSubMisc,
-                  defaultVendorSubMisc,
-                )) &&
-            (identical(other.defaultVendorSubLabor, defaultVendorSubLabor) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorSubLabor,
-                  defaultVendorSubLabor,
-                )) &&
-            (identical(
-                  other.defaultVendorSubVehicle,
-                  defaultVendorSubVehicle,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorSubVehicle,
-                  defaultVendorSubVehicle,
-                )) &&
-            (identical(
-                  other.defaultVendorConsignment,
-                  defaultVendorConsignment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorConsignment,
-                  defaultVendorConsignment,
-                )) &&
-            (identical(
-                  other.defaultNonRecurringBillingCycleId,
-                  defaultNonRecurringBillingCycleId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultNonRecurringBillingCycleId,
-                  defaultNonRecurringBillingCycleId,
-                )) &&
-            (identical(
-                  other.defaultNonRecurringBillingCycle,
-                  defaultNonRecurringBillingCycle,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultNonRecurringBillingCycle,
-                  defaultNonRecurringBillingCycle,
-                )) &&
-            (identical(
-                  other.defaultVendorBillingCycleId,
-                  defaultVendorBillingCycleId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorBillingCycleId,
-                  defaultVendorBillingCycleId,
-                )) &&
-            (identical(
-                  other.defaultVendorBillingCycle,
-                  defaultVendorBillingCycle,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorBillingCycle,
-                  defaultVendorBillingCycle,
-                )) &&
-            (identical(
-                  other.defaultVendorPaymentTypeId,
-                  defaultVendorPaymentTypeId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorPaymentTypeId,
-                  defaultVendorPaymentTypeId,
-                )) &&
-            (identical(
-                  other.defaultVendorPaymentType,
-                  defaultVendorPaymentType,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultVendorPaymentType,
-                  defaultVendorPaymentType,
-                )) &&
-            (identical(
-                  other.defaultCustomerPaymentTermsId,
-                  defaultCustomerPaymentTermsId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCustomerPaymentTermsId,
-                  defaultCustomerPaymentTermsId,
-                )) &&
-            (identical(
-                  other.defaultCustomerPaymentTerms,
-                  defaultCustomerPaymentTerms,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCustomerPaymentTerms,
-                  defaultCustomerPaymentTerms,
-                )) &&
-            (identical(other.defaultRank, defaultRank) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultRank,
-                  defaultRank,
-                )) &&
-            (identical(other.defaultCreditStatusId, defaultCreditStatusId) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCreditStatusId,
-                  defaultCreditStatusId,
-                )) &&
-            (identical(other.defaultCreditStatus, defaultCreditStatus) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultCreditStatus,
-                  defaultCreditStatus,
-                )) &&
-            (identical(other.contactShowAllDeals, contactShowAllDeals) ||
-                const DeepCollectionEquality().equals(
-                  other.contactShowAllDeals,
-                  contactShowAllDeals,
-                )) &&
-            (identical(
-                  other.defaultFulfillStrictPricingMatch,
-                  defaultFulfillStrictPricingMatch,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultFulfillStrictPricingMatch,
-                  defaultFulfillStrictPricingMatch,
-                )) &&
-            (identical(
-                  other.defaultFulfillStrictNestingLvlMatch,
-                  defaultFulfillStrictNestingLvlMatch,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultFulfillStrictNestingLvlMatch,
-                  defaultFulfillStrictNestingLvlMatch,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncDefaultSettingsResponse) return false;
+    if (!(identical(other.defaultUnitId, defaultUnitId) ||
+        const DeepCollectionEquality().equals(
+          other.defaultUnitId,
+          defaultUnitId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultUnit, defaultUnit) ||
+        const DeepCollectionEquality().equals(
+          other.defaultUnit,
+          defaultUnit,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultDealStatusId, defaultDealStatusId) ||
+        const DeepCollectionEquality().equals(
+          other.defaultDealStatusId,
+          defaultDealStatusId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultDealStatus, defaultDealStatus) ||
+        const DeepCollectionEquality().equals(
+          other.defaultDealStatus,
+          defaultDealStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultDealPoRequired, defaultDealPoRequired) ||
+        const DeepCollectionEquality().equals(
+          other.defaultDealPoRequired,
+          defaultDealPoRequired,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultDealPoType, defaultDealPoType) ||
+        const DeepCollectionEquality().equals(
+          other.defaultDealPoType,
+          defaultDealPoType,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultDealStagingExcludeOrderAfterWrap,
+          defaultDealStagingExcludeOrderAfterWrap,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultDealStagingExcludeOrderAfterWrap,
+          defaultDealStagingExcludeOrderAfterWrap,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultCustomerStatusId, defaultCustomerStatusId) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCustomerStatusId,
+          defaultCustomerStatusId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultCustomerStatus, defaultCustomerStatus) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCustomerStatus,
+          defaultCustomerStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultCustomerPaymentTypeId,
+          defaultCustomerPaymentTypeId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCustomerPaymentTypeId,
+          defaultCustomerPaymentTypeId,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultCustomerPaymentType,
+          defaultCustomerPaymentType,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCustomerPaymentType,
+          defaultCustomerPaymentType,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultDealBillingCycleId,
+          defaultDealBillingCycleId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultDealBillingCycleId,
+          defaultDealBillingCycleId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultDealBillingCycle, defaultDealBillingCycle) ||
+        const DeepCollectionEquality().equals(
+          other.defaultDealBillingCycle,
+          defaultDealBillingCycle,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorPaymentTermsId,
+          defaultVendorPaymentTermsId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorPaymentTermsId,
+          defaultVendorPaymentTermsId,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorPaymentTerms,
+          defaultVendorPaymentTerms,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorPaymentTerms,
+          defaultVendorPaymentTerms,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorOutgoingDeliveryType,
+          defaultVendorOutgoingDeliveryType,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorOutgoingDeliveryType,
+          defaultVendorOutgoingDeliveryType,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorIncomingDeliveryType,
+          defaultVendorIncomingDeliveryType,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorIncomingDeliveryType,
+          defaultVendorIncomingDeliveryType,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorRentalInventory,
+          defaultVendorRentalInventory,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorRentalInventory,
+          defaultVendorRentalInventory,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorSalesPartsInventory,
+          defaultVendorSalesPartsInventory,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorSalesPartsInventory,
+          defaultVendorSalesPartsInventory,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorRepair, defaultVendorRepair) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorRepair,
+          defaultVendorRepair,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorManufacturer,
+          defaultVendorManufacturer,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorManufacturer,
+          defaultVendorManufacturer,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorFreight, defaultVendorFreight) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorFreight,
+          defaultVendorFreight,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorInsurance, defaultVendorInsurance) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorInsurance,
+          defaultVendorInsurance,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorSubRent, defaultVendorSubRent) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorSubRent,
+          defaultVendorSubRent,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorSubSales, defaultVendorSubSales) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorSubSales,
+          defaultVendorSubSales,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorSubMisc, defaultVendorSubMisc) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorSubMisc,
+          defaultVendorSubMisc,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorSubLabor, defaultVendorSubLabor) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorSubLabor,
+          defaultVendorSubLabor,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorSubVehicle, defaultVendorSubVehicle) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorSubVehicle,
+          defaultVendorSubVehicle,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorConsignment, defaultVendorConsignment) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorConsignment,
+          defaultVendorConsignment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultNonRecurringBillingCycleId,
+          defaultNonRecurringBillingCycleId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultNonRecurringBillingCycleId,
+          defaultNonRecurringBillingCycleId,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultNonRecurringBillingCycle,
+          defaultNonRecurringBillingCycle,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultNonRecurringBillingCycle,
+          defaultNonRecurringBillingCycle,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorBillingCycleId,
+          defaultVendorBillingCycleId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorBillingCycleId,
+          defaultVendorBillingCycleId,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorBillingCycle,
+          defaultVendorBillingCycle,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorBillingCycle,
+          defaultVendorBillingCycle,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultVendorPaymentTypeId,
+          defaultVendorPaymentTypeId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorPaymentTypeId,
+          defaultVendorPaymentTypeId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultVendorPaymentType, defaultVendorPaymentType) ||
+        const DeepCollectionEquality().equals(
+          other.defaultVendorPaymentType,
+          defaultVendorPaymentType,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultCustomerPaymentTermsId,
+          defaultCustomerPaymentTermsId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCustomerPaymentTermsId,
+          defaultCustomerPaymentTermsId,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultCustomerPaymentTerms,
+          defaultCustomerPaymentTerms,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCustomerPaymentTerms,
+          defaultCustomerPaymentTerms,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultRank, defaultRank) ||
+        const DeepCollectionEquality().equals(
+          other.defaultRank,
+          defaultRank,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultCreditStatusId, defaultCreditStatusId) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCreditStatusId,
+          defaultCreditStatusId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultCreditStatus, defaultCreditStatus) ||
+        const DeepCollectionEquality().equals(
+          other.defaultCreditStatus,
+          defaultCreditStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contactShowAllDeals, contactShowAllDeals) ||
+        const DeepCollectionEquality().equals(
+          other.contactShowAllDeals,
+          contactShowAllDeals,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultFulfillStrictPricingMatch,
+          defaultFulfillStrictPricingMatch,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultFulfillStrictPricingMatch,
+          defaultFulfillStrictPricingMatch,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultFulfillStrictNestingLvlMatch,
+          defaultFulfillStrictNestingLvlMatch,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultFulfillStrictNestingLvlMatch,
+          defaultFulfillStrictNestingLvlMatch,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -2637,34 +2757,43 @@ class WebApiLogicAppFuncDepartmentDefaultActivities {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncDepartmentDefaultActivities &&
-            (identical(other.facilities, facilities) ||
-                const DeepCollectionEquality().equals(
-                  other.facilities,
-                  facilities,
-                )) &&
-            (identical(other.labor, labor) ||
-                const DeepCollectionEquality().equals(other.labor, labor)) &&
-            (identical(other.miscellaneous, miscellaneous) ||
-                const DeepCollectionEquality().equals(
-                  other.miscellaneous,
-                  miscellaneous,
-                )) &&
-            (identical(other.rental, rental) ||
-                const DeepCollectionEquality().equals(other.rental, rental)) &&
-            (identical(other.sales, sales) ||
-                const DeepCollectionEquality().equals(other.sales, sales)) &&
-            (identical(other.transportation, transportation) ||
-                const DeepCollectionEquality().equals(
-                  other.transportation,
-                  transportation,
-                )) &&
-            (identical(other.rentalSale, rentalSale) ||
-                const DeepCollectionEquality().equals(
-                  other.rentalSale,
-                  rentalSale,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncDepartmentDefaultActivities) return false;
+    if (!(identical(other.facilities, facilities) ||
+        const DeepCollectionEquality().equals(other.facilities, facilities))) {
+      return false;
+    }
+    if (!(identical(other.labor, labor) ||
+        const DeepCollectionEquality().equals(other.labor, labor))) {
+      return false;
+    }
+    if (!(identical(other.miscellaneous, miscellaneous) ||
+        const DeepCollectionEquality().equals(
+          other.miscellaneous,
+          miscellaneous,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.rental, rental) ||
+        const DeepCollectionEquality().equals(other.rental, rental))) {
+      return false;
+    }
+    if (!(identical(other.sales, sales) ||
+        const DeepCollectionEquality().equals(other.sales, sales))) {
+      return false;
+    }
+    if (!(identical(other.transportation, transportation) ||
+        const DeepCollectionEquality().equals(
+          other.transportation,
+          transportation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.rentalSale, rentalSale) ||
+        const DeepCollectionEquality().equals(other.rentalSale, rentalSale))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -2754,21 +2883,26 @@ class WebApiLogicAppFuncDepartmentSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncDepartmentSettingsResponse &&
-            (identical(
-                  other.requireContactConfirmation,
-                  requireContactConfirmation,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.requireContactConfirmation,
-                  requireContactConfirmation,
-                )) &&
-            (identical(other.defaultActivities, defaultActivities) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultActivities,
-                  defaultActivities,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncDepartmentSettingsResponse) return false;
+    if (!(identical(
+          other.requireContactConfirmation,
+          requireContactConfirmation,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.requireContactConfirmation,
+          requireContactConfirmation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultActivities, defaultActivities) ||
+        const DeepCollectionEquality().equals(
+          other.defaultActivities,
+          defaultActivities,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -2831,13 +2965,18 @@ class WebApiLogicAppFuncDocumentBarcodeSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncDocumentBarcodeSettingsResponse &&
-            (identical(other.documentBarCodeStyle, documentBarCodeStyle) ||
-                const DeepCollectionEquality().equals(
-                  other.documentBarCodeStyle,
-                  documentBarCodeStyle,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncDocumentBarcodeSettingsResponse) {
+      return false;
+    }
+    if (!(identical(other.documentBarCodeStyle, documentBarCodeStyle) ||
+        const DeepCollectionEquality().equals(
+          other.documentBarCodeStyle,
+          documentBarCodeStyle,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -2934,83 +3073,99 @@ class WebApiLogicAppFuncGetSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncGetSettingsResponse &&
-            (identical(other.userSettings, userSettings) ||
-                const DeepCollectionEquality().equals(
-                  other.userSettings,
-                  userSettings,
-                )) &&
-            (identical(other.customFields, customFields) ||
-                const DeepCollectionEquality().equals(
-                  other.customFields,
-                  customFields,
-                )) &&
-            (identical(other.customForms, customForms) ||
-                const DeepCollectionEquality().equals(
-                  other.customForms,
-                  customForms,
-                )) &&
-            (identical(other.defaultSettings, defaultSettings) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultSettings,
-                  defaultSettings,
-                )) &&
-            (identical(other.inventorySettings, inventorySettings) ||
-                const DeepCollectionEquality().equals(
-                  other.inventorySettings,
-                  inventorySettings,
-                )) &&
-            (identical(other.consignmentSettings, consignmentSettings) ||
-                const DeepCollectionEquality().equals(
-                  other.consignmentSettings,
-                  consignmentSettings,
-                )) &&
-            (identical(other.systemSettings, systemSettings) ||
-                const DeepCollectionEquality().equals(
-                  other.systemSettings,
-                  systemSettings,
-                )) &&
-            (identical(other.securitySettings, securitySettings) ||
-                const DeepCollectionEquality().equals(
-                  other.securitySettings,
-                  securitySettings,
-                )) &&
-            (identical(other.department, department) ||
-                const DeepCollectionEquality().equals(
-                  other.department,
-                  department,
-                )) &&
-            (identical(
-                  other.documentBarcodeSettings,
-                  documentBarcodeSettings,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.documentBarcodeSettings,
-                  documentBarcodeSettings,
-                )) &&
-            (identical(other.systemNumbers, systemNumbers) ||
-                const DeepCollectionEquality().equals(
-                  other.systemNumbers,
-                  systemNumbers,
-                )) &&
-            (identical(other.warehouses, warehouses) ||
-                const DeepCollectionEquality().equals(
-                  other.warehouses,
-                  warehouses,
-                )) &&
-            (identical(other.isTraining, isTraining) ||
-                const DeepCollectionEquality().equals(
-                  other.isTraining,
-                  isTraining,
-                )) &&
-            (identical(other.isQA, isQA) ||
-                const DeepCollectionEquality().equals(other.isQA, isQA)) &&
-            (identical(other.isDefault, isDefault) ||
-                const DeepCollectionEquality().equals(
-                  other.isDefault,
-                  isDefault,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncGetSettingsResponse) return false;
+    if (!(identical(other.userSettings, userSettings) ||
+        const DeepCollectionEquality().equals(
+          other.userSettings,
+          userSettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.customFields, customFields) ||
+        const DeepCollectionEquality().equals(
+          other.customFields,
+          customFields,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.customForms, customForms) ||
+        const DeepCollectionEquality().equals(
+          other.customForms,
+          customForms,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultSettings, defaultSettings) ||
+        const DeepCollectionEquality().equals(
+          other.defaultSettings,
+          defaultSettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.inventorySettings, inventorySettings) ||
+        const DeepCollectionEquality().equals(
+          other.inventorySettings,
+          inventorySettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.consignmentSettings, consignmentSettings) ||
+        const DeepCollectionEquality().equals(
+          other.consignmentSettings,
+          consignmentSettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.systemSettings, systemSettings) ||
+        const DeepCollectionEquality().equals(
+          other.systemSettings,
+          systemSettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.securitySettings, securitySettings) ||
+        const DeepCollectionEquality().equals(
+          other.securitySettings,
+          securitySettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.department, department) ||
+        const DeepCollectionEquality().equals(other.department, department))) {
+      return false;
+    }
+    if (!(identical(other.documentBarcodeSettings, documentBarcodeSettings) ||
+        const DeepCollectionEquality().equals(
+          other.documentBarcodeSettings,
+          documentBarcodeSettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.systemNumbers, systemNumbers) ||
+        const DeepCollectionEquality().equals(
+          other.systemNumbers,
+          systemNumbers,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.warehouses, warehouses) ||
+        const DeepCollectionEquality().equals(other.warehouses, warehouses))) {
+      return false;
+    }
+    if (!(identical(other.isTraining, isTraining) ||
+        const DeepCollectionEquality().equals(other.isTraining, isTraining))) {
+      return false;
+    }
+    if (!(identical(other.isQA, isQA) ||
+        const DeepCollectionEquality().equals(other.isQA, isQA))) {
+      return false;
+    }
+    if (!(identical(other.isDefault, isDefault) ||
+        const DeepCollectionEquality().equals(other.isDefault, isDefault))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -3238,172 +3393,199 @@ class WebApiLogicAppFuncInventorySettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncInventorySettingsResponse &&
-            (identical(other.iCodeMask, iCodeMask) ||
-                const DeepCollectionEquality().equals(
-                  other.iCodeMask,
-                  iCodeMask,
-                )) &&
-            (identical(other.padICodeWithZeros, padICodeWithZeros) ||
-                const DeepCollectionEquality().equals(
-                  other.padICodeWithZeros,
-                  padICodeWithZeros,
-                )) &&
-            (identical(other.userAssignedICodes, userAssignedICodes) ||
-                const DeepCollectionEquality().equals(
-                  other.userAssignedICodes,
-                  userAssignedICodes,
-                )) &&
-            (identical(other.enable3WeekPricing, enable3WeekPricing) ||
-                const DeepCollectionEquality().equals(
-                  other.enable3WeekPricing,
-                  enable3WeekPricing,
-                )) &&
-            (identical(
-                  other.enableTieredWeekPricing,
-                  enableTieredWeekPricing,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.enableTieredWeekPricing,
-                  enableTieredWeekPricing,
-                )) &&
-            (identical(other.tier1Name, tier1Name) ||
-                const DeepCollectionEquality().equals(
-                  other.tier1Name,
-                  tier1Name,
-                )) &&
-            (identical(other.tier2Name, tier2Name) ||
-                const DeepCollectionEquality().equals(
-                  other.tier2Name,
-                  tier2Name,
-                )) &&
-            (identical(other.tier3Name, tier3Name) ||
-                const DeepCollectionEquality().equals(
-                  other.tier3Name,
-                  tier3Name,
-                )) &&
-            (identical(other.tier4Name, tier4Name) ||
-                const DeepCollectionEquality().equals(
-                  other.tier4Name,
-                  tier4Name,
-                )) &&
-            (identical(other.tier5Name, tier5Name) ||
-                const DeepCollectionEquality().equals(
-                  other.tier5Name,
-                  tier5Name,
-                )) &&
-            (identical(
-                  other.autoUpdateInventoryMetricImperialDimensions,
-                  autoUpdateInventoryMetricImperialDimensions,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.autoUpdateInventoryMetricImperialDimensions,
-                  autoUpdateInventoryMetricImperialDimensions,
-                )) &&
-            (identical(
-                  other.convertDimensionsToSmallestUnit,
-                  convertDimensionsToSmallestUnit,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.convertDimensionsToSmallestUnit,
-                  convertDimensionsToSmallestUnit,
-                )) &&
-            (identical(
-                  other.autoSortInventoryByICode,
-                  autoSortInventoryByICode,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.autoSortInventoryByICode,
-                  autoSortInventoryByICode,
-                )) &&
-            (identical(other.enableConsignment, enableConsignment) ||
-                const DeepCollectionEquality().equals(
-                  other.enableConsignment,
-                  enableConsignment,
-                )) &&
-            (identical(other.enableLease, enableLease) ||
-                const DeepCollectionEquality().equals(
-                  other.enableLease,
-                  enableLease,
-                )) &&
-            (identical(
-                  other.defaultRentalSaleRetiredReasonId,
-                  defaultRentalSaleRetiredReasonId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultRentalSaleRetiredReasonId,
-                  defaultRentalSaleRetiredReasonId,
-                )) &&
-            (identical(
-                  other.defaultRentalSaleRetiredReason,
-                  defaultRentalSaleRetiredReason,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultRentalSaleRetiredReason,
-                  defaultRentalSaleRetiredReason,
-                )) &&
-            (identical(
-                  other.defaultLossAndDamageRetiredReasonId,
-                  defaultLossAndDamageRetiredReasonId,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultLossAndDamageRetiredReasonId,
-                  defaultLossAndDamageRetiredReasonId,
-                )) &&
-            (identical(
-                  other.defaultLossAndDamageRetiredReason,
-                  defaultLossAndDamageRetiredReason,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultLossAndDamageRetiredReason,
-                  defaultLossAndDamageRetiredReason,
-                )) &&
-            (identical(
-                  other.defaultRentalQuantityInventoryCostCalculation,
-                  defaultRentalQuantityInventoryCostCalculation,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultRentalQuantityInventoryCostCalculation,
-                  defaultRentalQuantityInventoryCostCalculation,
-                )) &&
-            (identical(
-                  other.defaultSalesQuantityInventoryCostCalculation,
-                  defaultSalesQuantityInventoryCostCalculation,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultSalesQuantityInventoryCostCalculation,
-                  defaultSalesQuantityInventoryCostCalculation,
-                )) &&
-            (identical(
-                  other.defaultPartsQuantityInventoryCostCalculation,
-                  defaultPartsQuantityInventoryCostCalculation,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultPartsQuantityInventoryCostCalculation,
-                  defaultPartsQuantityInventoryCostCalculation,
-                )) &&
-            (identical(
-                  other.fixedAssetTransferOwnership,
-                  fixedAssetTransferOwnership,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.fixedAssetTransferOwnership,
-                  fixedAssetTransferOwnership,
-                )) &&
-            (identical(
-                  other.enableInventoryCertification,
-                  enableInventoryCertification,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.enableInventoryCertification,
-                  enableInventoryCertification,
-                )) &&
-            (identical(other.trackItemsInRooms, trackItemsInRooms) ||
-                const DeepCollectionEquality().equals(
-                  other.trackItemsInRooms,
-                  trackItemsInRooms,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncInventorySettingsResponse) return false;
+    if (!(identical(other.iCodeMask, iCodeMask) ||
+        const DeepCollectionEquality().equals(other.iCodeMask, iCodeMask))) {
+      return false;
+    }
+    if (!(identical(other.padICodeWithZeros, padICodeWithZeros) ||
+        const DeepCollectionEquality().equals(
+          other.padICodeWithZeros,
+          padICodeWithZeros,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.userAssignedICodes, userAssignedICodes) ||
+        const DeepCollectionEquality().equals(
+          other.userAssignedICodes,
+          userAssignedICodes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enable3WeekPricing, enable3WeekPricing) ||
+        const DeepCollectionEquality().equals(
+          other.enable3WeekPricing,
+          enable3WeekPricing,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableTieredWeekPricing, enableTieredWeekPricing) ||
+        const DeepCollectionEquality().equals(
+          other.enableTieredWeekPricing,
+          enableTieredWeekPricing,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.tier1Name, tier1Name) ||
+        const DeepCollectionEquality().equals(other.tier1Name, tier1Name))) {
+      return false;
+    }
+    if (!(identical(other.tier2Name, tier2Name) ||
+        const DeepCollectionEquality().equals(other.tier2Name, tier2Name))) {
+      return false;
+    }
+    if (!(identical(other.tier3Name, tier3Name) ||
+        const DeepCollectionEquality().equals(other.tier3Name, tier3Name))) {
+      return false;
+    }
+    if (!(identical(other.tier4Name, tier4Name) ||
+        const DeepCollectionEquality().equals(other.tier4Name, tier4Name))) {
+      return false;
+    }
+    if (!(identical(other.tier5Name, tier5Name) ||
+        const DeepCollectionEquality().equals(other.tier5Name, tier5Name))) {
+      return false;
+    }
+    if (!(identical(
+          other.autoUpdateInventoryMetricImperialDimensions,
+          autoUpdateInventoryMetricImperialDimensions,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.autoUpdateInventoryMetricImperialDimensions,
+          autoUpdateInventoryMetricImperialDimensions,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.convertDimensionsToSmallestUnit,
+          convertDimensionsToSmallestUnit,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.convertDimensionsToSmallestUnit,
+          convertDimensionsToSmallestUnit,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.autoSortInventoryByICode, autoSortInventoryByICode) ||
+        const DeepCollectionEquality().equals(
+          other.autoSortInventoryByICode,
+          autoSortInventoryByICode,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableConsignment, enableConsignment) ||
+        const DeepCollectionEquality().equals(
+          other.enableConsignment,
+          enableConsignment,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableLease, enableLease) ||
+        const DeepCollectionEquality().equals(
+          other.enableLease,
+          enableLease,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultRentalSaleRetiredReasonId,
+          defaultRentalSaleRetiredReasonId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultRentalSaleRetiredReasonId,
+          defaultRentalSaleRetiredReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultRentalSaleRetiredReason,
+          defaultRentalSaleRetiredReason,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultRentalSaleRetiredReason,
+          defaultRentalSaleRetiredReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultLossAndDamageRetiredReasonId,
+          defaultLossAndDamageRetiredReasonId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultLossAndDamageRetiredReasonId,
+          defaultLossAndDamageRetiredReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultLossAndDamageRetiredReason,
+          defaultLossAndDamageRetiredReason,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultLossAndDamageRetiredReason,
+          defaultLossAndDamageRetiredReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultRentalQuantityInventoryCostCalculation,
+          defaultRentalQuantityInventoryCostCalculation,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultRentalQuantityInventoryCostCalculation,
+          defaultRentalQuantityInventoryCostCalculation,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultSalesQuantityInventoryCostCalculation,
+          defaultSalesQuantityInventoryCostCalculation,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultSalesQuantityInventoryCostCalculation,
+          defaultSalesQuantityInventoryCostCalculation,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultPartsQuantityInventoryCostCalculation,
+          defaultPartsQuantityInventoryCostCalculation,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultPartsQuantityInventoryCostCalculation,
+          defaultPartsQuantityInventoryCostCalculation,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.fixedAssetTransferOwnership,
+          fixedAssetTransferOwnership,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.fixedAssetTransferOwnership,
+          fixedAssetTransferOwnership,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.enableInventoryCertification,
+          enableInventoryCertification,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.enableInventoryCertification,
+          enableInventoryCertification,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.trackItemsInRooms, trackItemsInRooms) ||
+        const DeepCollectionEquality().equals(
+          other.trackItemsInRooms,
+          trackItemsInRooms,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -3669,60 +3851,71 @@ class WebApiLogicAppFuncSecuritySettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSecuritySettingsResponse &&
-            (identical(other.requireDigitInPassword, requireDigitInPassword) ||
-                const DeepCollectionEquality().equals(
-                  other.requireDigitInPassword,
-                  requireDigitInPassword,
-                )) &&
-            (identical(
-                  other.requireSymbolInPassword,
-                  requireSymbolInPassword,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.requireSymbolInPassword,
-                  requireSymbolInPassword,
-                )) &&
-            (identical(
-                  other.requireMinLengthPassword,
-                  requireMinLengthPassword,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.requireMinLengthPassword,
-                  requireMinLengthPassword,
-                )) &&
-            (identical(other.minLengthPassword, minLengthPassword) ||
-                const DeepCollectionEquality().equals(
-                  other.minLengthPassword,
-                  minLengthPassword,
-                )) &&
-            (identical(other.autoLogoutUser, autoLogoutUser) ||
-                const DeepCollectionEquality().equals(
-                  other.autoLogoutUser,
-                  autoLogoutUser,
-                )) &&
-            (identical(other.autoLogoutMinutes, autoLogoutMinutes) ||
-                const DeepCollectionEquality().equals(
-                  other.autoLogoutMinutes,
-                  autoLogoutMinutes,
-                )) &&
-            (identical(
-                  other.lockUserAfterFailedAttempts,
-                  lockUserAfterFailedAttempts,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.lockUserAfterFailedAttempts,
-                  lockUserAfterFailedAttempts,
-                )) &&
-            (identical(
-                  other.lockUserAfterFailedAttemptsNumber,
-                  lockUserAfterFailedAttemptsNumber,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.lockUserAfterFailedAttemptsNumber,
-                  lockUserAfterFailedAttemptsNumber,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSecuritySettingsResponse) return false;
+    if (!(identical(other.requireDigitInPassword, requireDigitInPassword) ||
+        const DeepCollectionEquality().equals(
+          other.requireDigitInPassword,
+          requireDigitInPassword,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.requireSymbolInPassword, requireSymbolInPassword) ||
+        const DeepCollectionEquality().equals(
+          other.requireSymbolInPassword,
+          requireSymbolInPassword,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.requireMinLengthPassword, requireMinLengthPassword) ||
+        const DeepCollectionEquality().equals(
+          other.requireMinLengthPassword,
+          requireMinLengthPassword,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.minLengthPassword, minLengthPassword) ||
+        const DeepCollectionEquality().equals(
+          other.minLengthPassword,
+          minLengthPassword,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.autoLogoutUser, autoLogoutUser) ||
+        const DeepCollectionEquality().equals(
+          other.autoLogoutUser,
+          autoLogoutUser,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.autoLogoutMinutes, autoLogoutMinutes) ||
+        const DeepCollectionEquality().equals(
+          other.autoLogoutMinutes,
+          autoLogoutMinutes,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.lockUserAfterFailedAttempts,
+          lockUserAfterFailedAttempts,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.lockUserAfterFailedAttempts,
+          lockUserAfterFailedAttempts,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.lockUserAfterFailedAttemptsNumber,
+          lockUserAfterFailedAttemptsNumber,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.lockUserAfterFailedAttemptsNumber,
+          lockUserAfterFailedAttemptsNumber,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -3829,12 +4022,17 @@ class WebApiLogicAppFuncSessionDeal {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSessionDeal &&
-            (identical(other.dealid, dealid) ||
-                const DeepCollectionEquality().equals(other.dealid, dealid)) &&
-            (identical(other.deal, deal) ||
-                const DeepCollectionEquality().equals(other.deal, deal)));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSessionDeal) return false;
+    if (!(identical(other.dealid, dealid) ||
+        const DeepCollectionEquality().equals(other.dealid, dealid))) {
+      return false;
+    }
+    if (!(identical(other.deal, deal) ||
+        const DeepCollectionEquality().equals(other.deal, deal))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -3890,18 +4088,20 @@ class WebApiLogicAppFuncSessionDepartment {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSessionDepartment &&
-            (identical(other.departmentid, departmentid) ||
-                const DeepCollectionEquality().equals(
-                  other.departmentid,
-                  departmentid,
-                )) &&
-            (identical(other.department, department) ||
-                const DeepCollectionEquality().equals(
-                  other.department,
-                  department,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSessionDepartment) return false;
+    if (!(identical(other.departmentid, departmentid) ||
+        const DeepCollectionEquality().equals(
+          other.departmentid,
+          departmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.department, department) ||
+        const DeepCollectionEquality().equals(other.department, department))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -4067,238 +4267,292 @@ class WebApiLogicAppFuncSessionLocation {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSessionLocation &&
-            (identical(other.locationid, locationid) ||
-                const DeepCollectionEquality().equals(
-                  other.locationid,
-                  locationid,
-                )) &&
-            (identical(other.location, location) ||
-                const DeepCollectionEquality().equals(
-                  other.location,
-                  location,
-                )) &&
-            (identical(other.locationcode, locationcode) ||
-                const DeepCollectionEquality().equals(
-                  other.locationcode,
-                  locationcode,
-                )) &&
-            (identical(other.companyname, companyname) ||
-                const DeepCollectionEquality().equals(
-                  other.companyname,
-                  companyname,
-                )) &&
-            (identical(other.locationcolor, locationcolor) ||
-                const DeepCollectionEquality().equals(
-                  other.locationcolor,
-                  locationcolor,
-                )) &&
-            (identical(other.ratetype, ratetype) ||
-                const DeepCollectionEquality().equals(
-                  other.ratetype,
-                  ratetype,
-                )) &&
-            (identical(other.ratetypedisplay, ratetypedisplay) ||
-                const DeepCollectionEquality().equals(
-                  other.ratetypedisplay,
-                  ratetypedisplay,
-                )) &&
-            (identical(other.defaultcurrency, defaultcurrency) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultcurrency,
-                  defaultcurrency,
-                )) &&
-            (identical(other.defaultcurrencyid, defaultcurrencyid) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultcurrencyid,
-                  defaultcurrencyid,
-                )) &&
-            (identical(other.defaultcurrencycode, defaultcurrencycode) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultcurrencycode,
-                  defaultcurrencycode,
-                )) &&
-            (identical(other.defaultcurrencysymbol, defaultcurrencysymbol) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultcurrencysymbol,
-                  defaultcurrencysymbol,
-                )) &&
-            (identical(other.defaultpaymentby, defaultpaymentby) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultpaymentby,
-                  defaultpaymentby,
-                )) &&
-            (identical(other.defaulttaxoptionid, defaulttaxoptionid) ||
-                const DeepCollectionEquality().equals(
-                  other.defaulttaxoptionid,
-                  defaulttaxoptionid,
-                )) &&
-            (identical(other.defaulttaxoption, defaulttaxoption) ||
-                const DeepCollectionEquality().equals(
-                  other.defaulttaxoption,
-                  defaulttaxoption,
-                )) &&
-            (identical(other.countryid, countryid) ||
-                const DeepCollectionEquality().equals(
-                  other.countryid,
-                  countryid,
-                )) &&
-            (identical(other.country, country) ||
-                const DeepCollectionEquality().equals(
-                  other.country,
-                  country,
-                )) &&
-            (identical(other.countrycodeisoalpha2, countrycodeisoalpha2) ||
-                const DeepCollectionEquality().equals(
-                  other.countrycodeisoalpha2,
-                  countrycodeisoalpha2,
-                )) &&
-            (identical(other.phone, phone) ||
-                const DeepCollectionEquality().equals(other.phone, phone)) &&
-            (identical(
-                  other.useorderlocationbydefault,
-                  useorderlocationbydefault,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.useorderlocationbydefault,
-                  useorderlocationbydefault,
-                )) &&
-            (identical(other.defaultrepairpotypeid, defaultrepairpotypeid) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultrepairpotypeid,
-                  defaultrepairpotypeid,
-                )) &&
-            (identical(other.defaultrepairpotype, defaultrepairpotype) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultrepairpotype,
-                  defaultrepairpotype,
-                )) &&
-            (identical(
-                  other.emailinvoicetoorderedby,
-                  emailinvoicetoorderedby,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.emailinvoicetoorderedby,
-                  emailinvoicetoorderedby,
-                )) &&
-            (identical(
-                  other.emailinvoicetoaccountspayable,
-                  emailinvoicetoaccountspayable,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.emailinvoicetoaccountspayable,
-                  emailinvoicetoaccountspayable,
-                )) &&
-            (identical(
-                  other.defaultpurchasepotypeid,
-                  defaultpurchasepotypeid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultpurchasepotypeid,
-                  defaultpurchasepotypeid,
-                )) &&
-            (identical(other.defaultpurchasepotype, defaultpurchasepotype) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultpurchasepotype,
-                  defaultpurchasepotype,
-                )) &&
-            (identical(
-                  other.defaultsubrentalpoordertypeid,
-                  defaultsubrentalpoordertypeid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsubrentalpoordertypeid,
-                  defaultsubrentalpoordertypeid,
-                )) &&
-            (identical(
-                  other.defaultsubrentalpoordertype,
-                  defaultsubrentalpoordertype,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsubrentalpoordertype,
-                  defaultsubrentalpoordertype,
-                )) &&
-            (identical(
-                  other.defaultsubsalespoordertypeid,
-                  defaultsubsalespoordertypeid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsubsalespoordertypeid,
-                  defaultsubsalespoordertypeid,
-                )) &&
-            (identical(
-                  other.defaultsubsalespoordertype,
-                  defaultsubsalespoordertype,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsubsalespoordertype,
-                  defaultsubsalespoordertype,
-                )) &&
-            (identical(
-                  other.defaultsubmiscpoordertypeid,
-                  defaultsubmiscpoordertypeid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsubmiscpoordertypeid,
-                  defaultsubmiscpoordertypeid,
-                )) &&
-            (identical(
-                  other.defaultsubmiscpoordertype,
-                  defaultsubmiscpoordertype,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsubmiscpoordertype,
-                  defaultsubmiscpoordertype,
-                )) &&
-            (identical(
-                  other.defaultsublaborpoordertypeid,
-                  defaultsublaborpoordertypeid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsublaborpoordertypeid,
-                  defaultsublaborpoordertypeid,
-                )) &&
-            (identical(
-                  other.defaultsublaborpoordertype,
-                  defaultsublaborpoordertype,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultsublaborpoordertype,
-                  defaultsublaborpoordertype,
-                )) &&
-            (identical(
-                  other.defaultcombinedpoordertypeid,
-                  defaultcombinedpoordertypeid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultcombinedpoordertypeid,
-                  defaultcombinedpoordertypeid,
-                )) &&
-            (identical(
-                  other.defaultcombinedpoordertype,
-                  defaultcombinedpoordertype,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultcombinedpoordertype,
-                  defaultcombinedpoordertype,
-                )) &&
-            (identical(
-                  other.defaultdealoutdeliverytype,
-                  defaultdealoutdeliverytype,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultdealoutdeliverytype,
-                  defaultdealoutdeliverytype,
-                )) &&
-            (identical(
-                  other.defaultdealindeliverytype,
-                  defaultdealindeliverytype,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultdealindeliverytype,
-                  defaultdealindeliverytype,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSessionLocation) return false;
+    if (!(identical(other.locationid, locationid) ||
+        const DeepCollectionEquality().equals(other.locationid, locationid))) {
+      return false;
+    }
+    if (!(identical(other.location, location) ||
+        const DeepCollectionEquality().equals(other.location, location))) {
+      return false;
+    }
+    if (!(identical(other.locationcode, locationcode) ||
+        const DeepCollectionEquality().equals(
+          other.locationcode,
+          locationcode,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.companyname, companyname) ||
+        const DeepCollectionEquality().equals(
+          other.companyname,
+          companyname,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.locationcolor, locationcolor) ||
+        const DeepCollectionEquality().equals(
+          other.locationcolor,
+          locationcolor,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.ratetype, ratetype) ||
+        const DeepCollectionEquality().equals(other.ratetype, ratetype))) {
+      return false;
+    }
+    if (!(identical(other.ratetypedisplay, ratetypedisplay) ||
+        const DeepCollectionEquality().equals(
+          other.ratetypedisplay,
+          ratetypedisplay,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultcurrency, defaultcurrency) ||
+        const DeepCollectionEquality().equals(
+          other.defaultcurrency,
+          defaultcurrency,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultcurrencyid, defaultcurrencyid) ||
+        const DeepCollectionEquality().equals(
+          other.defaultcurrencyid,
+          defaultcurrencyid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultcurrencycode, defaultcurrencycode) ||
+        const DeepCollectionEquality().equals(
+          other.defaultcurrencycode,
+          defaultcurrencycode,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultcurrencysymbol, defaultcurrencysymbol) ||
+        const DeepCollectionEquality().equals(
+          other.defaultcurrencysymbol,
+          defaultcurrencysymbol,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultpaymentby, defaultpaymentby) ||
+        const DeepCollectionEquality().equals(
+          other.defaultpaymentby,
+          defaultpaymentby,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaulttaxoptionid, defaulttaxoptionid) ||
+        const DeepCollectionEquality().equals(
+          other.defaulttaxoptionid,
+          defaulttaxoptionid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaulttaxoption, defaulttaxoption) ||
+        const DeepCollectionEquality().equals(
+          other.defaulttaxoption,
+          defaulttaxoption,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.countryid, countryid) ||
+        const DeepCollectionEquality().equals(other.countryid, countryid))) {
+      return false;
+    }
+    if (!(identical(other.country, country) ||
+        const DeepCollectionEquality().equals(other.country, country))) {
+      return false;
+    }
+    if (!(identical(other.countrycodeisoalpha2, countrycodeisoalpha2) ||
+        const DeepCollectionEquality().equals(
+          other.countrycodeisoalpha2,
+          countrycodeisoalpha2,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.phone, phone) ||
+        const DeepCollectionEquality().equals(other.phone, phone))) {
+      return false;
+    }
+    if (!(identical(
+          other.useorderlocationbydefault,
+          useorderlocationbydefault,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.useorderlocationbydefault,
+          useorderlocationbydefault,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultrepairpotypeid, defaultrepairpotypeid) ||
+        const DeepCollectionEquality().equals(
+          other.defaultrepairpotypeid,
+          defaultrepairpotypeid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultrepairpotype, defaultrepairpotype) ||
+        const DeepCollectionEquality().equals(
+          other.defaultrepairpotype,
+          defaultrepairpotype,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.emailinvoicetoorderedby, emailinvoicetoorderedby) ||
+        const DeepCollectionEquality().equals(
+          other.emailinvoicetoorderedby,
+          emailinvoicetoorderedby,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.emailinvoicetoaccountspayable,
+          emailinvoicetoaccountspayable,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.emailinvoicetoaccountspayable,
+          emailinvoicetoaccountspayable,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultpurchasepotypeid, defaultpurchasepotypeid) ||
+        const DeepCollectionEquality().equals(
+          other.defaultpurchasepotypeid,
+          defaultpurchasepotypeid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultpurchasepotype, defaultpurchasepotype) ||
+        const DeepCollectionEquality().equals(
+          other.defaultpurchasepotype,
+          defaultpurchasepotype,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsubrentalpoordertypeid,
+          defaultsubrentalpoordertypeid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsubrentalpoordertypeid,
+          defaultsubrentalpoordertypeid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsubrentalpoordertype,
+          defaultsubrentalpoordertype,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsubrentalpoordertype,
+          defaultsubrentalpoordertype,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsubsalespoordertypeid,
+          defaultsubsalespoordertypeid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsubsalespoordertypeid,
+          defaultsubsalespoordertypeid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsubsalespoordertype,
+          defaultsubsalespoordertype,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsubsalespoordertype,
+          defaultsubsalespoordertype,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsubmiscpoordertypeid,
+          defaultsubmiscpoordertypeid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsubmiscpoordertypeid,
+          defaultsubmiscpoordertypeid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsubmiscpoordertype,
+          defaultsubmiscpoordertype,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsubmiscpoordertype,
+          defaultsubmiscpoordertype,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsublaborpoordertypeid,
+          defaultsublaborpoordertypeid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsublaborpoordertypeid,
+          defaultsublaborpoordertypeid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultsublaborpoordertype,
+          defaultsublaborpoordertype,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultsublaborpoordertype,
+          defaultsublaborpoordertype,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultcombinedpoordertypeid,
+          defaultcombinedpoordertypeid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultcombinedpoordertypeid,
+          defaultcombinedpoordertypeid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultcombinedpoordertype,
+          defaultcombinedpoordertype,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultcombinedpoordertype,
+          defaultcombinedpoordertype,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultdealoutdeliverytype,
+          defaultdealoutdeliverytype,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultdealoutdeliverytype,
+          defaultdealoutdeliverytype,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultdealindeliverytype,
+          defaultdealindeliverytype,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultdealindeliverytype,
+          defaultdealindeliverytype,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -4747,293 +5001,330 @@ class WebApiLogicAppFuncSessionUser {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSessionUser &&
-            (identical(other.webusersid, webusersid) ||
-                const DeepCollectionEquality().equals(
-                  other.webusersid,
-                  webusersid,
-                )) &&
-            (identical(other.usersid, usersid) ||
-                const DeepCollectionEquality().equals(
-                  other.usersid,
-                  usersid,
-                )) &&
-            (identical(other.contactid, contactid) ||
-                const DeepCollectionEquality().equals(
-                  other.contactid,
-                  contactid,
-                )) &&
-            (identical(other.usertype, usertype) ||
-                const DeepCollectionEquality().equals(
-                  other.usertype,
-                  usertype,
-                )) &&
-            (identical(other.email, email) ||
-                const DeepCollectionEquality().equals(other.email, email)) &&
-            (identical(other.emailapp, emailapp) ||
-                const DeepCollectionEquality().equals(
-                  other.emailapp,
-                  emailapp,
-                )) &&
-            (identical(other.addsignaturetodraft, addsignaturetodraft) ||
-                const DeepCollectionEquality().equals(
-                  other.addsignaturetodraft,
-                  addsignaturetodraft,
-                )) &&
-            (identical(other.fullname, fullname) ||
-                const DeepCollectionEquality().equals(
-                  other.fullname,
-                  fullname,
-                )) &&
-            (identical(other.name, name) ||
-                const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.browsedefaultrows, browsedefaultrows) ||
-                const DeepCollectionEquality().equals(
-                  other.browsedefaultrows,
-                  browsedefaultrows,
-                )) &&
-            (identical(other.griddefaultrows, griddefaultrows) ||
-                const DeepCollectionEquality().equals(
-                  other.griddefaultrows,
-                  griddefaultrows,
-                )) &&
-            (identical(
-                  other.lastusedbrowsetemplatesjson,
-                  lastusedbrowsetemplatesjson,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.lastusedbrowsetemplatesjson,
-                  lastusedbrowsetemplatesjson,
-                )) &&
-            (identical(other.applicationtheme, applicationtheme) ||
-                const DeepCollectionEquality().equals(
-                  other.applicationtheme,
-                  applicationtheme,
-                )) &&
-            (identical(other.locale, locale) ||
-                const DeepCollectionEquality().equals(other.locale, locale)) &&
-            (identical(other.locationid, locationid) ||
-                const DeepCollectionEquality().equals(
-                  other.locationid,
-                  locationid,
-                )) &&
-            (identical(other.location, location) ||
-                const DeepCollectionEquality().equals(
-                  other.location,
-                  location,
-                )) &&
-            (identical(other.languageid, languageid) ||
-                const DeepCollectionEquality().equals(
-                  other.languageid,
-                  languageid,
-                )) &&
-            (identical(other.language, language) ||
-                const DeepCollectionEquality().equals(
-                  other.language,
-                  language,
-                )) &&
-            (identical(other.warehouseid, warehouseid) ||
-                const DeepCollectionEquality().equals(
-                  other.warehouseid,
-                  warehouseid,
-                )) &&
-            (identical(other.warehouse, warehouse) ||
-                const DeepCollectionEquality().equals(
-                  other.warehouse,
-                  warehouse,
-                )) &&
-            (identical(other.departmentid, departmentid) ||
-                const DeepCollectionEquality().equals(
-                  other.departmentid,
-                  departmentid,
-                )) &&
-            (identical(other.department, department) ||
-                const DeepCollectionEquality().equals(
-                  other.department,
-                  department,
-                )) &&
-            (identical(other.webadministrator, webadministrator) ||
-                const DeepCollectionEquality().equals(
-                  other.webadministrator,
-                  webadministrator,
-                )) &&
-            (identical(other.firstdayofweek, firstdayofweek) ||
-                const DeepCollectionEquality().equals(
-                  other.firstdayofweek,
-                  firstdayofweek,
-                )) &&
-            (identical(
-                  other.rentalinventorydepartmentid,
-                  rentalinventorydepartmentid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.rentalinventorydepartmentid,
-                  rentalinventorydepartmentid,
-                )) &&
-            (identical(
-                  other.rentalinventorydepartment,
-                  rentalinventorydepartment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.rentalinventorydepartment,
-                  rentalinventorydepartment,
-                )) &&
-            (identical(
-                  other.salesinventorydepartmentid,
-                  salesinventorydepartmentid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.salesinventorydepartmentid,
-                  salesinventorydepartmentid,
-                )) &&
-            (identical(
-                  other.salesinventorydepartment,
-                  salesinventorydepartment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.salesinventorydepartment,
-                  salesinventorydepartment,
-                )) &&
-            (identical(
-                  other.partsinventorydepartmentid,
-                  partsinventorydepartmentid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.partsinventorydepartmentid,
-                  partsinventorydepartmentid,
-                )) &&
-            (identical(
-                  other.partsinventorydepartment,
-                  partsinventorydepartment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.partsinventorydepartment,
-                  partsinventorydepartment,
-                )) &&
-            (identical(
-                  other.transportationinvdepartmentid,
-                  transportationinvdepartmentid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.transportationinvdepartmentid,
-                  transportationinvdepartmentid,
-                )) &&
-            (identical(
-                  other.transportationinvdepartment,
-                  transportationinvdepartment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.transportationinvdepartment,
-                  transportationinvdepartment,
-                )) &&
-            (identical(
-                  other.laborinventorydepartmentid,
-                  laborinventorydepartmentid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.laborinventorydepartmentid,
-                  laborinventorydepartmentid,
-                )) &&
-            (identical(
-                  other.laborinventorydepartment,
-                  laborinventorydepartment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.laborinventorydepartment,
-                  laborinventorydepartment,
-                )) &&
-            (identical(
-                  other.miscinventorydepartmentid,
-                  miscinventorydepartmentid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.miscinventorydepartmentid,
-                  miscinventorydepartmentid,
-                )) &&
-            (identical(
-                  other.miscinventorydepartment,
-                  miscinventorydepartment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.miscinventorydepartment,
-                  miscinventorydepartment,
-                )) &&
-            (identical(
-                  other.spaceinventorydepartmentid,
-                  spaceinventorydepartmentid,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.spaceinventorydepartmentid,
-                  spaceinventorydepartmentid,
-                )) &&
-            (identical(
-                  other.spaceinventorydepartment,
-                  spaceinventorydepartment,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.spaceinventorydepartment,
-                  spaceinventorydepartment,
-                )) &&
-            (identical(other.iscrew, iscrew) ||
-                const DeepCollectionEquality().equals(other.iscrew, iscrew)) &&
-            (identical(other.enablecreatecontract, enablecreatecontract) ||
-                const DeepCollectionEquality().equals(
-                  other.enablecreatecontract,
-                  enablecreatecontract,
-                )) &&
-            (identical(
-                  other.qsallowapplyallqtyitems,
-                  qsallowapplyallqtyitems,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.qsallowapplyallqtyitems,
-                  qsallowapplyallqtyitems,
-                )) &&
-            (identical(
-                  other.allowcontractwithexceptions,
-                  allowcontractwithexceptions,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.allowcontractwithexceptions,
-                  allowcontractwithexceptions,
-                )) &&
-            (identical(other.allowswapitems, allowswapitems) ||
-                const DeepCollectionEquality().equals(
-                  other.allowswapitems,
-                  allowswapitems,
-                )) &&
-            (identical(
-                  other.stagingallowdecreaseqty,
-                  stagingallowdecreaseqty,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.stagingallowdecreaseqty,
-                  stagingallowdecreaseqty,
-                )) &&
-            (identical(other.stagemiscitems, stagemiscitems) ||
-                const DeepCollectionEquality().equals(
-                  other.stagemiscitems,
-                  stagemiscitems,
-                )) &&
-            (identical(
-                  other.canInsertIntoActiveOrder,
-                  canInsertIntoActiveOrder,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.canInsertIntoActiveOrder,
-                  canInsertIntoActiveOrder,
-                )) &&
-            (identical(other.creditCardPinPadId, creditCardPinPadId) ||
-                const DeepCollectionEquality().equals(
-                  other.creditCardPinPadId,
-                  creditCardPinPadId,
-                )) &&
-            (identical(other.creditCardPinPad, creditCardPinPad) ||
-                const DeepCollectionEquality().equals(
-                  other.creditCardPinPad,
-                  creditCardPinPad,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSessionUser) return false;
+    if (!(identical(other.webusersid, webusersid) ||
+        const DeepCollectionEquality().equals(other.webusersid, webusersid))) {
+      return false;
+    }
+    if (!(identical(other.usersid, usersid) ||
+        const DeepCollectionEquality().equals(other.usersid, usersid))) {
+      return false;
+    }
+    if (!(identical(other.contactid, contactid) ||
+        const DeepCollectionEquality().equals(other.contactid, contactid))) {
+      return false;
+    }
+    if (!(identical(other.usertype, usertype) ||
+        const DeepCollectionEquality().equals(other.usertype, usertype))) {
+      return false;
+    }
+    if (!(identical(other.email, email) ||
+        const DeepCollectionEquality().equals(other.email, email))) {
+      return false;
+    }
+    if (!(identical(other.emailapp, emailapp) ||
+        const DeepCollectionEquality().equals(other.emailapp, emailapp))) {
+      return false;
+    }
+    if (!(identical(other.addsignaturetodraft, addsignaturetodraft) ||
+        const DeepCollectionEquality().equals(
+          other.addsignaturetodraft,
+          addsignaturetodraft,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fullname, fullname) ||
+        const DeepCollectionEquality().equals(other.fullname, fullname))) {
+      return false;
+    }
+    if (!(identical(other.name, name) ||
+        const DeepCollectionEquality().equals(other.name, name))) {
+      return false;
+    }
+    if (!(identical(other.browsedefaultrows, browsedefaultrows) ||
+        const DeepCollectionEquality().equals(
+          other.browsedefaultrows,
+          browsedefaultrows,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.griddefaultrows, griddefaultrows) ||
+        const DeepCollectionEquality().equals(
+          other.griddefaultrows,
+          griddefaultrows,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.lastusedbrowsetemplatesjson,
+          lastusedbrowsetemplatesjson,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.lastusedbrowsetemplatesjson,
+          lastusedbrowsetemplatesjson,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.applicationtheme, applicationtheme) ||
+        const DeepCollectionEquality().equals(
+          other.applicationtheme,
+          applicationtheme,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.locale, locale) ||
+        const DeepCollectionEquality().equals(other.locale, locale))) {
+      return false;
+    }
+    if (!(identical(other.locationid, locationid) ||
+        const DeepCollectionEquality().equals(other.locationid, locationid))) {
+      return false;
+    }
+    if (!(identical(other.location, location) ||
+        const DeepCollectionEquality().equals(other.location, location))) {
+      return false;
+    }
+    if (!(identical(other.languageid, languageid) ||
+        const DeepCollectionEquality().equals(other.languageid, languageid))) {
+      return false;
+    }
+    if (!(identical(other.language, language) ||
+        const DeepCollectionEquality().equals(other.language, language))) {
+      return false;
+    }
+    if (!(identical(other.warehouseid, warehouseid) ||
+        const DeepCollectionEquality().equals(
+          other.warehouseid,
+          warehouseid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.warehouse, warehouse) ||
+        const DeepCollectionEquality().equals(other.warehouse, warehouse))) {
+      return false;
+    }
+    if (!(identical(other.departmentid, departmentid) ||
+        const DeepCollectionEquality().equals(
+          other.departmentid,
+          departmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.department, department) ||
+        const DeepCollectionEquality().equals(other.department, department))) {
+      return false;
+    }
+    if (!(identical(other.webadministrator, webadministrator) ||
+        const DeepCollectionEquality().equals(
+          other.webadministrator,
+          webadministrator,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.firstdayofweek, firstdayofweek) ||
+        const DeepCollectionEquality().equals(
+          other.firstdayofweek,
+          firstdayofweek,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.rentalinventorydepartmentid,
+          rentalinventorydepartmentid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.rentalinventorydepartmentid,
+          rentalinventorydepartmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.rentalinventorydepartment,
+          rentalinventorydepartment,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.rentalinventorydepartment,
+          rentalinventorydepartment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.salesinventorydepartmentid,
+          salesinventorydepartmentid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.salesinventorydepartmentid,
+          salesinventorydepartmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.salesinventorydepartment, salesinventorydepartment) ||
+        const DeepCollectionEquality().equals(
+          other.salesinventorydepartment,
+          salesinventorydepartment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.partsinventorydepartmentid,
+          partsinventorydepartmentid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.partsinventorydepartmentid,
+          partsinventorydepartmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.partsinventorydepartment, partsinventorydepartment) ||
+        const DeepCollectionEquality().equals(
+          other.partsinventorydepartment,
+          partsinventorydepartment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.transportationinvdepartmentid,
+          transportationinvdepartmentid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.transportationinvdepartmentid,
+          transportationinvdepartmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.transportationinvdepartment,
+          transportationinvdepartment,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.transportationinvdepartment,
+          transportationinvdepartment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.laborinventorydepartmentid,
+          laborinventorydepartmentid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.laborinventorydepartmentid,
+          laborinventorydepartmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.laborinventorydepartment, laborinventorydepartment) ||
+        const DeepCollectionEquality().equals(
+          other.laborinventorydepartment,
+          laborinventorydepartment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.miscinventorydepartmentid,
+          miscinventorydepartmentid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.miscinventorydepartmentid,
+          miscinventorydepartmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.miscinventorydepartment, miscinventorydepartment) ||
+        const DeepCollectionEquality().equals(
+          other.miscinventorydepartment,
+          miscinventorydepartment,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.spaceinventorydepartmentid,
+          spaceinventorydepartmentid,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.spaceinventorydepartmentid,
+          spaceinventorydepartmentid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.spaceinventorydepartment, spaceinventorydepartment) ||
+        const DeepCollectionEquality().equals(
+          other.spaceinventorydepartment,
+          spaceinventorydepartment,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.iscrew, iscrew) ||
+        const DeepCollectionEquality().equals(other.iscrew, iscrew))) {
+      return false;
+    }
+    if (!(identical(other.enablecreatecontract, enablecreatecontract) ||
+        const DeepCollectionEquality().equals(
+          other.enablecreatecontract,
+          enablecreatecontract,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.qsallowapplyallqtyitems, qsallowapplyallqtyitems) ||
+        const DeepCollectionEquality().equals(
+          other.qsallowapplyallqtyitems,
+          qsallowapplyallqtyitems,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.allowcontractwithexceptions,
+          allowcontractwithexceptions,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.allowcontractwithexceptions,
+          allowcontractwithexceptions,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.allowswapitems, allowswapitems) ||
+        const DeepCollectionEquality().equals(
+          other.allowswapitems,
+          allowswapitems,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.stagingallowdecreaseqty, stagingallowdecreaseqty) ||
+        const DeepCollectionEquality().equals(
+          other.stagingallowdecreaseqty,
+          stagingallowdecreaseqty,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.stagemiscitems, stagemiscitems) ||
+        const DeepCollectionEquality().equals(
+          other.stagemiscitems,
+          stagemiscitems,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.canInsertIntoActiveOrder, canInsertIntoActiveOrder) ||
+        const DeepCollectionEquality().equals(
+          other.canInsertIntoActiveOrder,
+          canInsertIntoActiveOrder,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.creditCardPinPadId, creditCardPinPadId) ||
+        const DeepCollectionEquality().equals(
+          other.creditCardPinPadId,
+          creditCardPinPadId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.creditCardPinPad, creditCardPinPad) ||
+        const DeepCollectionEquality().equals(
+          other.creditCardPinPad,
+          creditCardPinPad,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -5448,114 +5739,140 @@ class WebApiLogicAppFuncSessionWarehouse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSessionWarehouse &&
-            (identical(other.warehouseid, warehouseid) ||
-                const DeepCollectionEquality().equals(
-                  other.warehouseid,
-                  warehouseid,
-                )) &&
-            (identical(other.warehouse, warehouse) ||
-                const DeepCollectionEquality().equals(
-                  other.warehouse,
-                  warehouse,
-                )) &&
-            (identical(other.warehousecode, warehousecode) ||
-                const DeepCollectionEquality().equals(
-                  other.warehousecode,
-                  warehousecode,
-                )) &&
-            (identical(
-                  other.promptforcheckoutexceptions,
-                  promptforcheckoutexceptions,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.promptforcheckoutexceptions,
-                  promptforcheckoutexceptions,
-                )) &&
-            (identical(
-                  other.promptforcheckinexceptions,
-                  promptforcheckinexceptions,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.promptforcheckinexceptions,
-                  promptforcheckinexceptions,
-                )) &&
-            (identical(
-                  other.storagecontainerstagingenable,
-                  storagecontainerstagingenable,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.storagecontainerstagingenable,
-                  storagecontainerstagingenable,
-                )) &&
-            (identical(
-                  other.storagecontainerrescanrequired,
-                  storagecontainerrescanrequired,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.storagecontainerrescanrequired,
-                  storagecontainerrescanrequired,
-                )) &&
-            (identical(other.quikreceiptenable, quikreceiptenable) ||
-                const DeepCollectionEquality().equals(
-                  other.quikreceiptenable,
-                  quikreceiptenable,
-                )) &&
-            (identical(
-                  other.transferavailabilitydays,
-                  transferavailabilitydays,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.transferavailabilitydays,
-                  transferavailabilitydays,
-                )) &&
-            (identical(other.regionid, regionid) ||
-                const DeepCollectionEquality().equals(
-                  other.regionid,
-                  regionid,
-                )) &&
-            (identical(other.region, region) ||
-                const DeepCollectionEquality().equals(other.region, region)) &&
-            (identical(other.regionwarehouseids, regionwarehouseids) ||
-                const DeepCollectionEquality().equals(
-                  other.regionwarehouseids,
-                  regionwarehouseids,
-                )) &&
-            (identical(other.regionwarehouses, regionwarehouses) ||
-                const DeepCollectionEquality().equals(
-                  other.regionwarehouses,
-                  regionwarehouses,
-                )) &&
-            (identical(other.internalorderdealid, internalorderdealid) ||
-                const DeepCollectionEquality().equals(
-                  other.internalorderdealid,
-                  internalorderdealid,
-                )) &&
-            (identical(
-                  other.checkinenablescanningtoaisleshelf,
-                  checkinenablescanningtoaisleshelf,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.checkinenablescanningtoaisleshelf,
-                  checkinenablescanningtoaisleshelf,
-                )) &&
-            (identical(
-                  other.automaticallyassignshippingcaseno,
-                  automaticallyassignshippingcaseno,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.automaticallyassignshippingcaseno,
-                  automaticallyassignshippingcaseno,
-                )) &&
-            (identical(
-                  other.defaultshippingcaseweight,
-                  defaultshippingcaseweight,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultshippingcaseweight,
-                  defaultshippingcaseweight,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSessionWarehouse) return false;
+    if (!(identical(other.warehouseid, warehouseid) ||
+        const DeepCollectionEquality().equals(
+          other.warehouseid,
+          warehouseid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.warehouse, warehouse) ||
+        const DeepCollectionEquality().equals(other.warehouse, warehouse))) {
+      return false;
+    }
+    if (!(identical(other.warehousecode, warehousecode) ||
+        const DeepCollectionEquality().equals(
+          other.warehousecode,
+          warehousecode,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.promptforcheckoutexceptions,
+          promptforcheckoutexceptions,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.promptforcheckoutexceptions,
+          promptforcheckoutexceptions,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.promptforcheckinexceptions,
+          promptforcheckinexceptions,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.promptforcheckinexceptions,
+          promptforcheckinexceptions,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.storagecontainerstagingenable,
+          storagecontainerstagingenable,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.storagecontainerstagingenable,
+          storagecontainerstagingenable,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.storagecontainerrescanrequired,
+          storagecontainerrescanrequired,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.storagecontainerrescanrequired,
+          storagecontainerrescanrequired,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.quikreceiptenable, quikreceiptenable) ||
+        const DeepCollectionEquality().equals(
+          other.quikreceiptenable,
+          quikreceiptenable,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.transferavailabilitydays, transferavailabilitydays) ||
+        const DeepCollectionEquality().equals(
+          other.transferavailabilitydays,
+          transferavailabilitydays,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.regionid, regionid) ||
+        const DeepCollectionEquality().equals(other.regionid, regionid))) {
+      return false;
+    }
+    if (!(identical(other.region, region) ||
+        const DeepCollectionEquality().equals(other.region, region))) {
+      return false;
+    }
+    if (!(identical(other.regionwarehouseids, regionwarehouseids) ||
+        const DeepCollectionEquality().equals(
+          other.regionwarehouseids,
+          regionwarehouseids,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.regionwarehouses, regionwarehouses) ||
+        const DeepCollectionEquality().equals(
+          other.regionwarehouses,
+          regionwarehouses,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.internalorderdealid, internalorderdealid) ||
+        const DeepCollectionEquality().equals(
+          other.internalorderdealid,
+          internalorderdealid,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.checkinenablescanningtoaisleshelf,
+          checkinenablescanningtoaisleshelf,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.checkinenablescanningtoaisleshelf,
+          checkinenablescanningtoaisleshelf,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.automaticallyassignshippingcaseno,
+          automaticallyassignshippingcaseno,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.automaticallyassignshippingcaseno,
+          automaticallyassignshippingcaseno,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultshippingcaseweight,
+          defaultshippingcaseweight,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultshippingcaseweight,
+          defaultshippingcaseweight,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -5727,15 +6044,20 @@ class WebApiLogicAppFuncSystemNumbersModel {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSystemNumbersModel &&
-            (identical(other.module, module) ||
-                const DeepCollectionEquality().equals(other.module, module)) &&
-            (identical(other.isAssignedByUser, isAssignedByUser) ||
-                const DeepCollectionEquality().equals(
-                  other.isAssignedByUser,
-                  isAssignedByUser,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSystemNumbersModel) return false;
+    if (!(identical(other.module, module) ||
+        const DeepCollectionEquality().equals(other.module, module))) {
+      return false;
+    }
+    if (!(identical(other.isAssignedByUser, isAssignedByUser) ||
+        const DeepCollectionEquality().equals(
+          other.isAssignedByUser,
+          isAssignedByUser,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -5796,13 +6118,16 @@ class WebApiLogicAppFuncSystemNumbersResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSystemNumbersResponse &&
-            (identical(other.systemNumbers, systemNumbers) ||
-                const DeepCollectionEquality().equals(
-                  other.systemNumbers,
-                  systemNumbers,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSystemNumbersResponse) return false;
+    if (!(identical(other.systemNumbers, systemNumbers) ||
+        const DeepCollectionEquality().equals(
+          other.systemNumbers,
+          systemNumbers,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -5948,188 +6273,237 @@ class WebApiLogicAppFuncSystemSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncSystemSettingsResponse &&
-            (identical(other.allowDeleteInvoices, allowDeleteInvoices) ||
-                const DeepCollectionEquality().equals(
-                  other.allowDeleteInvoices,
-                  allowDeleteInvoices,
-                )) &&
-            (identical(other.allowInvoiceDateChange, allowInvoiceDateChange) ||
-                const DeepCollectionEquality().equals(
-                  other.allowInvoiceDateChange,
-                  allowInvoiceDateChange,
-                )) &&
-            (identical(other.enableReceipts, enableReceipts) ||
-                const DeepCollectionEquality().equals(
-                  other.enableReceipts,
-                  enableReceipts,
-                )) &&
-            (identical(other.enableOriginalShow, enableOriginalShow) ||
-                const DeepCollectionEquality().equals(
-                  other.enableOriginalShow,
-                  enableOriginalShow,
-                )) &&
-            (identical(other.enablePayments, enablePayments) ||
-                const DeepCollectionEquality().equals(
-                  other.enablePayments,
-                  enablePayments,
-                )) &&
-            (identical(other.enableVendorInvoice, enableVendorInvoice) ||
-                const DeepCollectionEquality().equals(
-                  other.enableVendorInvoice,
-                  enableVendorInvoice,
-                )) &&
-            (identical(other.enablePropsWardrobe, enablePropsWardrobe) ||
-                const DeepCollectionEquality().equals(
-                  other.enablePropsWardrobe,
-                  enablePropsWardrobe,
-                )) &&
-            (identical(other.enableSetsWalls, enableSetsWalls) ||
-                const DeepCollectionEquality().equals(
-                  other.enableSetsWalls,
-                  enableSetsWalls,
-                )) &&
-            (identical(
-                  other.shareDealsAcrossOfficeLocations,
-                  shareDealsAcrossOfficeLocations,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.shareDealsAcrossOfficeLocations,
-                  shareDealsAcrossOfficeLocations,
-                )) &&
-            (identical(
-                  other.synchronizeCustomerStatusAndCreditStatus,
-                  synchronizeCustomerStatusAndCreditStatus,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.synchronizeCustomerStatusAndCreditStatus,
-                  synchronizeCustomerStatusAndCreditStatus,
-                )) &&
-            (identical(
-                  other.synchronizeDealStatusAndCreditStatus,
-                  synchronizeDealStatusAndCreditStatus,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.synchronizeDealStatusAndCreditStatus,
-                  synchronizeDealStatusAndCreditStatus,
-                )) &&
-            (identical(other.systemName, systemName) ||
-                const DeepCollectionEquality().equals(
-                  other.systemName,
-                  systemName,
-                )) &&
-            (identical(other.companyName, companyName) ||
-                const DeepCollectionEquality().equals(
-                  other.companyName,
-                  companyName,
-                )) &&
-            (identical(
-                  other.isVendorNumberAssignedByUser,
-                  isVendorNumberAssignedByUser,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.isVendorNumberAssignedByUser,
-                  isVendorNumberAssignedByUser,
-                )) &&
-            (identical(
-                  other.quoteOrderMessageFormat,
-                  quoteOrderMessageFormat,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.quoteOrderMessageFormat,
-                  quoteOrderMessageFormat,
-                )) &&
-            (identical(other.dataLanguageId, dataLanguageId) ||
-                const DeepCollectionEquality().equals(
-                  other.dataLanguageId,
-                  dataLanguageId,
-                )) &&
-            (identical(other.dataLanguage, dataLanguage) ||
-                const DeepCollectionEquality().equals(
-                  other.dataLanguage,
-                  dataLanguage,
-                )) &&
-            (identical(other.allCaps, allCaps) ||
-                const DeepCollectionEquality().equals(
-                  other.allCaps,
-                  allCaps,
-                )) &&
-            (identical(other.enableQuikLocate, enableQuikLocate) ||
-                const DeepCollectionEquality().equals(
-                  other.enableQuikLocate,
-                  enableQuikLocate,
-                )) &&
-            (identical(other.enableOrderItemViews, enableOrderItemViews) ||
-                const DeepCollectionEquality().equals(
-                  other.enableOrderItemViews,
-                  enableOrderItemViews,
-                )) &&
-            (identical(other.departmentFilter, departmentFilter) ||
-                const DeepCollectionEquality().equals(
-                  other.departmentFilter,
-                  departmentFilter,
-                )) &&
-            (identical(
-                  other.defaultBillingSelectAllOrders,
-                  defaultBillingSelectAllOrders,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultBillingSelectAllOrders,
-                  defaultBillingSelectAllOrders,
-                )) &&
-            (identical(
-                  other.defaultProcessConsignmentSelectAllInvoices,
-                  defaultProcessConsignmentSelectAllInvoices,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultProcessConsignmentSelectAllInvoices,
-                  defaultProcessConsignmentSelectAllInvoices,
-                )) &&
-            (identical(other.enableCrew, enableCrew) ||
-                const DeepCollectionEquality().equals(
-                  other.enableCrew,
-                  enableCrew,
-                )) &&
-            (identical(other.disableHelpIcon, disableHelpIcon) ||
-                const DeepCollectionEquality().equals(
-                  other.disableHelpIcon,
-                  disableHelpIcon,
-                )) &&
-            (identical(
-                  other.consolidateOwnedAndSubbedLineItems,
-                  consolidateOwnedAndSubbedLineItems,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.consolidateOwnedAndSubbedLineItems,
-                  consolidateOwnedAndSubbedLineItems,
-                )) &&
-            (identical(other.setSubQuantityToZero, setSubQuantityToZero) ||
-                const DeepCollectionEquality().equals(
-                  other.setSubQuantityToZero,
-                  setSubQuantityToZero,
-                )) &&
-            (identical(
-                  other.promptUserOnPasteLineItems,
-                  promptUserOnPasteLineItems,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.promptUserOnPasteLineItems,
-                  promptUserOnPasteLineItems,
-                )) &&
-            (identical(other.overrideHelpURL, overrideHelpURL) ||
-                const DeepCollectionEquality().equals(
-                  other.overrideHelpURL,
-                  overrideHelpURL,
-                )) &&
-            (identical(
-                  other.defaultSalesRepresentativeFilter,
-                  defaultSalesRepresentativeFilter,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultSalesRepresentativeFilter,
-                  defaultSalesRepresentativeFilter,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncSystemSettingsResponse) return false;
+    if (!(identical(other.allowDeleteInvoices, allowDeleteInvoices) ||
+        const DeepCollectionEquality().equals(
+          other.allowDeleteInvoices,
+          allowDeleteInvoices,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.allowInvoiceDateChange, allowInvoiceDateChange) ||
+        const DeepCollectionEquality().equals(
+          other.allowInvoiceDateChange,
+          allowInvoiceDateChange,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableReceipts, enableReceipts) ||
+        const DeepCollectionEquality().equals(
+          other.enableReceipts,
+          enableReceipts,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableOriginalShow, enableOriginalShow) ||
+        const DeepCollectionEquality().equals(
+          other.enableOriginalShow,
+          enableOriginalShow,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enablePayments, enablePayments) ||
+        const DeepCollectionEquality().equals(
+          other.enablePayments,
+          enablePayments,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableVendorInvoice, enableVendorInvoice) ||
+        const DeepCollectionEquality().equals(
+          other.enableVendorInvoice,
+          enableVendorInvoice,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enablePropsWardrobe, enablePropsWardrobe) ||
+        const DeepCollectionEquality().equals(
+          other.enablePropsWardrobe,
+          enablePropsWardrobe,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableSetsWalls, enableSetsWalls) ||
+        const DeepCollectionEquality().equals(
+          other.enableSetsWalls,
+          enableSetsWalls,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.shareDealsAcrossOfficeLocations,
+          shareDealsAcrossOfficeLocations,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.shareDealsAcrossOfficeLocations,
+          shareDealsAcrossOfficeLocations,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.synchronizeCustomerStatusAndCreditStatus,
+          synchronizeCustomerStatusAndCreditStatus,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.synchronizeCustomerStatusAndCreditStatus,
+          synchronizeCustomerStatusAndCreditStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.synchronizeDealStatusAndCreditStatus,
+          synchronizeDealStatusAndCreditStatus,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.synchronizeDealStatusAndCreditStatus,
+          synchronizeDealStatusAndCreditStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.systemName, systemName) ||
+        const DeepCollectionEquality().equals(other.systemName, systemName))) {
+      return false;
+    }
+    if (!(identical(other.companyName, companyName) ||
+        const DeepCollectionEquality().equals(
+          other.companyName,
+          companyName,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.isVendorNumberAssignedByUser,
+          isVendorNumberAssignedByUser,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.isVendorNumberAssignedByUser,
+          isVendorNumberAssignedByUser,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.quoteOrderMessageFormat, quoteOrderMessageFormat) ||
+        const DeepCollectionEquality().equals(
+          other.quoteOrderMessageFormat,
+          quoteOrderMessageFormat,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.dataLanguageId, dataLanguageId) ||
+        const DeepCollectionEquality().equals(
+          other.dataLanguageId,
+          dataLanguageId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.dataLanguage, dataLanguage) ||
+        const DeepCollectionEquality().equals(
+          other.dataLanguage,
+          dataLanguage,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.allCaps, allCaps) ||
+        const DeepCollectionEquality().equals(other.allCaps, allCaps))) {
+      return false;
+    }
+    if (!(identical(other.enableQuikLocate, enableQuikLocate) ||
+        const DeepCollectionEquality().equals(
+          other.enableQuikLocate,
+          enableQuikLocate,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableOrderItemViews, enableOrderItemViews) ||
+        const DeepCollectionEquality().equals(
+          other.enableOrderItemViews,
+          enableOrderItemViews,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.departmentFilter, departmentFilter) ||
+        const DeepCollectionEquality().equals(
+          other.departmentFilter,
+          departmentFilter,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultBillingSelectAllOrders,
+          defaultBillingSelectAllOrders,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultBillingSelectAllOrders,
+          defaultBillingSelectAllOrders,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultProcessConsignmentSelectAllInvoices,
+          defaultProcessConsignmentSelectAllInvoices,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultProcessConsignmentSelectAllInvoices,
+          defaultProcessConsignmentSelectAllInvoices,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableCrew, enableCrew) ||
+        const DeepCollectionEquality().equals(other.enableCrew, enableCrew))) {
+      return false;
+    }
+    if (!(identical(other.disableHelpIcon, disableHelpIcon) ||
+        const DeepCollectionEquality().equals(
+          other.disableHelpIcon,
+          disableHelpIcon,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.consolidateOwnedAndSubbedLineItems,
+          consolidateOwnedAndSubbedLineItems,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.consolidateOwnedAndSubbedLineItems,
+          consolidateOwnedAndSubbedLineItems,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.setSubQuantityToZero, setSubQuantityToZero) ||
+        const DeepCollectionEquality().equals(
+          other.setSubQuantityToZero,
+          setSubQuantityToZero,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.promptUserOnPasteLineItems,
+          promptUserOnPasteLineItems,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.promptUserOnPasteLineItems,
+          promptUserOnPasteLineItems,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.overrideHelpURL, overrideHelpURL) ||
+        const DeepCollectionEquality().equals(
+          other.overrideHelpURL,
+          overrideHelpURL,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultSalesRepresentativeFilter,
+          defaultSalesRepresentativeFilter,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultSalesRepresentativeFilter,
+          defaultSalesRepresentativeFilter,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -6451,97 +6825,130 @@ class WebApiLogicAppFuncUserSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncUserSettingsResponse &&
-            (identical(other.soundProfileId, soundProfileId) ||
-                const DeepCollectionEquality().equals(
-                  other.soundProfileId,
-                  soundProfileId,
-                )) &&
-            (identical(other.webAdministrator, webAdministrator) ||
-                const DeepCollectionEquality().equals(
-                  other.webAdministrator,
-                  webAdministrator,
-                )) &&
-            (identical(other.homeMenuGuid, homeMenuGuid) ||
-                const DeepCollectionEquality().equals(
-                  other.homeMenuGuid,
-                  homeMenuGuid,
-                )) &&
-            (identical(other.homeMenuPath, homeMenuPath) ||
-                const DeepCollectionEquality().equals(
-                  other.homeMenuPath,
-                  homeMenuPath,
-                )) &&
-            (identical(
-                  other.reportsNavigationMenuVisible,
-                  reportsNavigationMenuVisible,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.reportsNavigationMenuVisible,
-                  reportsNavigationMenuVisible,
-                )) &&
-            (identical(
-                  other.settingsNavigationMenuVisible,
-                  settingsNavigationMenuVisible,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.settingsNavigationMenuVisible,
-                  settingsNavigationMenuVisible,
-                )) &&
-            (identical(other.showUnreservedQuotes, showUnreservedQuotes) ||
-                const DeepCollectionEquality().equals(
-                  other.showUnreservedQuotes,
-                  showUnreservedQuotes,
-                )) &&
-            (identical(other.mainMenuPinned, mainMenuPinned) ||
-                const DeepCollectionEquality().equals(
-                  other.mainMenuPinned,
-                  mainMenuPinned,
-                )) &&
-            (identical(other.quikActivitySetting, quikActivitySetting) ||
-                const DeepCollectionEquality().equals(
-                  other.quikActivitySetting,
-                  quikActivitySetting,
-                )) &&
-            (identical(other.favoritesJson, favoritesJson) ||
-                const DeepCollectionEquality().equals(
-                  other.favoritesJson,
-                  favoritesJson,
-                )) &&
-            (identical(other.emailSignature, emailSignature) ||
-                const DeepCollectionEquality().equals(
-                  other.emailSignature,
-                  emailSignature,
-                )) &&
-            (identical(other.availabilityPreference, availabilityPreference) ||
-                const DeepCollectionEquality().equals(
-                  other.availabilityPreference,
-                  availabilityPreference,
-                )) &&
-            (identical(
-                  other.availabilityAllWarehouses,
-                  availabilityAllWarehouses,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.availabilityAllWarehouses,
-                  availabilityAllWarehouses,
-                )) &&
-            (identical(other.quikSearchMode, quikSearchMode) ||
-                const DeepCollectionEquality().equals(
-                  other.quikSearchMode,
-                  quikSearchMode,
-                )) &&
-            (identical(other.showRentalItemsOutOnly, showRentalItemsOutOnly) ||
-                const DeepCollectionEquality().equals(
-                  other.showRentalItemsOutOnly,
-                  showRentalItemsOutOnly,
-                )) &&
-            (identical(other.autoPrintContract, autoPrintContract) ||
-                const DeepCollectionEquality().equals(
-                  other.autoPrintContract,
-                  autoPrintContract,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncUserSettingsResponse) return false;
+    if (!(identical(other.soundProfileId, soundProfileId) ||
+        const DeepCollectionEquality().equals(
+          other.soundProfileId,
+          soundProfileId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.webAdministrator, webAdministrator) ||
+        const DeepCollectionEquality().equals(
+          other.webAdministrator,
+          webAdministrator,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.homeMenuGuid, homeMenuGuid) ||
+        const DeepCollectionEquality().equals(
+          other.homeMenuGuid,
+          homeMenuGuid,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.homeMenuPath, homeMenuPath) ||
+        const DeepCollectionEquality().equals(
+          other.homeMenuPath,
+          homeMenuPath,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.reportsNavigationMenuVisible,
+          reportsNavigationMenuVisible,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.reportsNavigationMenuVisible,
+          reportsNavigationMenuVisible,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.settingsNavigationMenuVisible,
+          settingsNavigationMenuVisible,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.settingsNavigationMenuVisible,
+          settingsNavigationMenuVisible,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.showUnreservedQuotes, showUnreservedQuotes) ||
+        const DeepCollectionEquality().equals(
+          other.showUnreservedQuotes,
+          showUnreservedQuotes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.mainMenuPinned, mainMenuPinned) ||
+        const DeepCollectionEquality().equals(
+          other.mainMenuPinned,
+          mainMenuPinned,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.quikActivitySetting, quikActivitySetting) ||
+        const DeepCollectionEquality().equals(
+          other.quikActivitySetting,
+          quikActivitySetting,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.favoritesJson, favoritesJson) ||
+        const DeepCollectionEquality().equals(
+          other.favoritesJson,
+          favoritesJson,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.emailSignature, emailSignature) ||
+        const DeepCollectionEquality().equals(
+          other.emailSignature,
+          emailSignature,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.availabilityPreference, availabilityPreference) ||
+        const DeepCollectionEquality().equals(
+          other.availabilityPreference,
+          availabilityPreference,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.availabilityAllWarehouses,
+          availabilityAllWarehouses,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.availabilityAllWarehouses,
+          availabilityAllWarehouses,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.quikSearchMode, quikSearchMode) ||
+        const DeepCollectionEquality().equals(
+          other.quikSearchMode,
+          quikSearchMode,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.showRentalItemsOutOnly, showRentalItemsOutOnly) ||
+        const DeepCollectionEquality().equals(
+          other.showRentalItemsOutOnly,
+          showRentalItemsOutOnly,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.autoPrintContract, autoPrintContract) ||
+        const DeepCollectionEquality().equals(
+          other.autoPrintContract,
+          autoPrintContract,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -6702,13 +7109,16 @@ class WebApiLogicAppFuncWarehouseResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiLogicAppFuncWarehouseResponse &&
-            (identical(other.multiWarehouse, multiWarehouse) ||
-                const DeepCollectionEquality().equals(
-                  other.multiWarehouse,
-                  multiWarehouse,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncWarehouseResponse) return false;
+    if (!(identical(other.multiWarehouse, multiWarehouse) ||
+        const DeepCollectionEquality().equals(
+          other.multiWarehouse,
+          multiWarehouse,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -6772,24 +7182,24 @@ class WebApiModulesAccountServicesAccountAccountControllerGetOfficeLocationRespo
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other
-                is WebApiModulesAccountServicesAccountAccountControllerGetOfficeLocationResponse &&
-            (identical(other.location, location) ||
-                const DeepCollectionEquality().equals(
-                  other.location,
-                  location,
-                )) &&
-            (identical(other.warehouse, warehouse) ||
-                const DeepCollectionEquality().equals(
-                  other.warehouse,
-                  warehouse,
-                )) &&
-            (identical(other.department, department) ||
-                const DeepCollectionEquality().equals(
-                  other.department,
-                  department,
-                )));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAccountServicesAccountAccountControllerGetOfficeLocationResponse) {
+      return false;
+    }
+    if (!(identical(other.location, location) ||
+        const DeepCollectionEquality().equals(other.location, location))) {
+      return false;
+    }
+    if (!(identical(other.warehouse, warehouse) ||
+        const DeepCollectionEquality().equals(other.warehouse, warehouse))) {
+      return false;
+    }
+    if (!(identical(other.department, department) ||
+        const DeepCollectionEquality().equals(other.department, department))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -6890,57 +7300,68 @@ class WebApiModulesAccountServicesAccountAccountControllerGetSessionResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountAccountControllerGetSessionResponse &&
-            (identical(other.location, location) ||
-                const DeepCollectionEquality().equals(
-                  other.location,
-                  location,
-                )) &&
-            (identical(other.warehouse, warehouse) ||
-                const DeepCollectionEquality().equals(
-                  other.warehouse,
-                  warehouse,
-                )) &&
-            (identical(other.department, department) ||
-                const DeepCollectionEquality().equals(
-                  other.department,
-                  department,
-                )) &&
-            (identical(other.webUser, webUser) ||
-                const DeepCollectionEquality().equals(
-                  other.webUser,
-                  webUser,
-                )) &&
-            (identical(other.deal, deal) ||
-                const DeepCollectionEquality().equals(other.deal, deal)) &&
-            (identical(other.applicationtree, applicationtree) ||
-                const DeepCollectionEquality().equals(
-                  other.applicationtree,
-                  applicationtree,
-                )) &&
-            (identical(other.applicationOptions, applicationOptions) ||
-                const DeepCollectionEquality().equals(
-                  other.applicationOptions,
-                  applicationOptions,
-                )) &&
-            (identical(other.clientcode, clientcode) ||
-                const DeepCollectionEquality().equals(
-                  other.clientcode,
-                  clientcode,
-                )) &&
-            (identical(other.serverVersion, serverVersion) ||
-                const DeepCollectionEquality().equals(
-                  other.serverVersion,
-                  serverVersion,
-                )) &&
-            (identical(other.systemSettings, systemSettings) ||
-                const DeepCollectionEquality().equals(
-                  other.systemSettings,
-                  systemSettings,
-                )) &&
-            (identical(other.plugins, plugins) ||
-                const DeepCollectionEquality().equals(other.plugins, plugins)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAccountServicesAccountAccountControllerGetSessionResponse) {
+      return false;
+    }
+    if (!(identical(other.location, location) ||
+        const DeepCollectionEquality().equals(other.location, location))) {
+      return false;
+    }
+    if (!(identical(other.warehouse, warehouse) ||
+        const DeepCollectionEquality().equals(other.warehouse, warehouse))) {
+      return false;
+    }
+    if (!(identical(other.department, department) ||
+        const DeepCollectionEquality().equals(other.department, department))) {
+      return false;
+    }
+    if (!(identical(other.webUser, webUser) ||
+        const DeepCollectionEquality().equals(other.webUser, webUser))) {
+      return false;
+    }
+    if (!(identical(other.deal, deal) ||
+        const DeepCollectionEquality().equals(other.deal, deal))) {
+      return false;
+    }
+    if (!(identical(other.applicationtree, applicationtree) ||
+        const DeepCollectionEquality().equals(
+          other.applicationtree,
+          applicationtree,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.applicationOptions, applicationOptions) ||
+        const DeepCollectionEquality().equals(
+          other.applicationOptions,
+          applicationOptions,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.clientcode, clientcode) ||
+        const DeepCollectionEquality().equals(other.clientcode, clientcode))) {
+      return false;
+    }
+    if (!(identical(other.serverVersion, serverVersion) ||
+        const DeepCollectionEquality().equals(
+          other.serverVersion,
+          serverVersion,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.systemSettings, systemSettings) ||
+        const DeepCollectionEquality().equals(
+          other.systemSettings,
+          systemSettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.plugins, plugins) ||
+        const DeepCollectionEquality().equals(other.plugins, plugins))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7052,10 +7473,15 @@ class WebApiModulesAccountServicesAccountForgotPasswordRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountForgotPasswordRequest &&
-            (identical(other.email, email) ||
-                const DeepCollectionEquality().equals(other.email, email)));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesAccountForgotPasswordRequest) {
+      return false;
+    }
+    if (!(identical(other.email, email) ||
+        const DeepCollectionEquality().equals(other.email, email))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7111,12 +7537,19 @@ class WebApiModulesAccountServicesAccountForgotPasswordResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountForgotPasswordResponse &&
-            (identical(other.status, status) ||
-                const DeepCollectionEquality().equals(other.status, status)) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(other.message, message)));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesAccountForgotPasswordResponse) {
+      return false;
+    }
+    if (!(identical(other.status, status) ||
+        const DeepCollectionEquality().equals(other.status, status))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7180,23 +7613,26 @@ class WebApiModulesAccountServicesAccountGetSettingsRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountGetSettingsRequest &&
-            (identical(other.webUsersId, webUsersId) ||
-                const DeepCollectionEquality().equals(
-                  other.webUsersId,
-                  webUsersId,
-                )) &&
-            (identical(other.departmentId, departmentId) ||
-                const DeepCollectionEquality().equals(
-                  other.departmentId,
-                  departmentId,
-                )) &&
-            (identical(other.locationId, locationId) ||
-                const DeepCollectionEquality().equals(
-                  other.locationId,
-                  locationId,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesAccountGetSettingsRequest) {
+      return false;
+    }
+    if (!(identical(other.webUsersId, webUsersId) ||
+        const DeepCollectionEquality().equals(other.webUsersId, webUsersId))) {
+      return false;
+    }
+    if (!(identical(other.departmentId, departmentId) ||
+        const DeepCollectionEquality().equals(
+          other.departmentId,
+          departmentId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.locationId, locationId) ||
+        const DeepCollectionEquality().equals(other.locationId, locationId))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7269,15 +7705,23 @@ class WebApiModulesAccountServicesAccountResetPasswordExternalRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountResetPasswordExternalRequest &&
-            (identical(other.newPassword, newPassword) ||
-                const DeepCollectionEquality().equals(
-                  other.newPassword,
-                  newPassword,
-                )) &&
-            (identical(other.token, token) ||
-                const DeepCollectionEquality().equals(other.token, token)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAccountServicesAccountResetPasswordExternalRequest) {
+      return false;
+    }
+    if (!(identical(other.newPassword, newPassword) ||
+        const DeepCollectionEquality().equals(
+          other.newPassword,
+          newPassword,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.token, token) ||
+        const DeepCollectionEquality().equals(other.token, token))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7341,12 +7785,20 @@ class WebApiModulesAccountServicesAccountResetPasswordExternalResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountResetPasswordExternalResponse &&
-            (identical(other.status, status) ||
-                const DeepCollectionEquality().equals(other.status, status)) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(other.message, message)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAccountServicesAccountResetPasswordExternalResponse) {
+      return false;
+    }
+    if (!(identical(other.status, status) ||
+        const DeepCollectionEquality().equals(other.status, status))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7402,13 +7854,15 @@ class WebApiModulesAccountServicesAccountResetPasswordRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountResetPasswordRequest &&
-            (identical(other.password, password) ||
-                const DeepCollectionEquality().equals(
-                  other.password,
-                  password,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesAccountResetPasswordRequest) {
+      return false;
+    }
+    if (!(identical(other.password, password) ||
+        const DeepCollectionEquality().equals(other.password, password))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7463,12 +7917,19 @@ class WebApiModulesAccountServicesAccountResetPasswordResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountResetPasswordResponse &&
-            (identical(other.status, status) ||
-                const DeepCollectionEquality().equals(other.status, status)) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(other.message, message)));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesAccountResetPasswordResponse) {
+      return false;
+    }
+    if (!(identical(other.status, status) ||
+        const DeepCollectionEquality().equals(other.status, status))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7566,78 +8027,109 @@ class WebApiModulesAccountServicesAccountSystemSettingsResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesAccountSystemSettingsResponse &&
-            (identical(other.defaultUnitId, defaultUnitId) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultUnitId,
-                  defaultUnitId,
-                )) &&
-            (identical(other.defaultRank, defaultRank) ||
-                const DeepCollectionEquality().equals(
-                  other.defaultRank,
-                  defaultRank,
-                )) &&
-            (identical(other.userAssignedICodes, userAssignedICodes) ||
-                const DeepCollectionEquality().equals(
-                  other.userAssignedICodes,
-                  userAssignedICodes,
-                )) &&
-            (identical(other.quikScanStageBySession, quikScanStageBySession) ||
-                const DeepCollectionEquality().equals(
-                  other.quikScanStageBySession,
-                  quikScanStageBySession,
-                )) &&
-            (identical(other.barcodeSkipPrefixes, barcodeSkipPrefixes) ||
-                const DeepCollectionEquality().equals(
-                  other.barcodeSkipPrefixes,
-                  barcodeSkipPrefixes,
-                )) &&
-            (identical(other.enableOriginalShow, enableOriginalShow) ||
-                const DeepCollectionEquality().equals(
-                  other.enableOriginalShow,
-                  enableOriginalShow,
-                )) &&
-            (identical(other.enablePropsWardrobe, enablePropsWardrobe) ||
-                const DeepCollectionEquality().equals(
-                  other.enablePropsWardrobe,
-                  enablePropsWardrobe,
-                )) &&
-            (identical(other.enableSetsWalls, enableSetsWalls) ||
-                const DeepCollectionEquality().equals(
-                  other.enableSetsWalls,
-                  enableSetsWalls,
-                )) &&
-            (identical(other.isStorefrontHosted, isStorefrontHosted) ||
-                const DeepCollectionEquality().equals(
-                  other.isStorefrontHosted,
-                  isStorefrontHosted,
-                )) &&
-            (identical(other.isStorefrontApiEnabled, isStorefrontApiEnabled) ||
-                const DeepCollectionEquality().equals(
-                  other.isStorefrontApiEnabled,
-                  isStorefrontApiEnabled,
-                )) &&
-            (identical(other.isPortalHosted, isPortalHosted) ||
-                const DeepCollectionEquality().equals(
-                  other.isPortalHosted,
-                  isPortalHosted,
-                )) &&
-            (identical(other.isPortalApiEnabled, isPortalApiEnabled) ||
-                const DeepCollectionEquality().equals(
-                  other.isPortalApiEnabled,
-                  isPortalApiEnabled,
-                )) &&
-            (identical(other.isUniversity, isUniversity) ||
-                const DeepCollectionEquality().equals(
-                  other.isUniversity,
-                  isUniversity,
-                )) &&
-            (identical(other.systemUTCDateTime, systemUTCDateTime) ||
-                const DeepCollectionEquality().equals(
-                  other.systemUTCDateTime,
-                  systemUTCDateTime,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesAccountSystemSettingsResponse) {
+      return false;
+    }
+    if (!(identical(other.defaultUnitId, defaultUnitId) ||
+        const DeepCollectionEquality().equals(
+          other.defaultUnitId,
+          defaultUnitId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.defaultRank, defaultRank) ||
+        const DeepCollectionEquality().equals(
+          other.defaultRank,
+          defaultRank,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.userAssignedICodes, userAssignedICodes) ||
+        const DeepCollectionEquality().equals(
+          other.userAssignedICodes,
+          userAssignedICodes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.quikScanStageBySession, quikScanStageBySession) ||
+        const DeepCollectionEquality().equals(
+          other.quikScanStageBySession,
+          quikScanStageBySession,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.barcodeSkipPrefixes, barcodeSkipPrefixes) ||
+        const DeepCollectionEquality().equals(
+          other.barcodeSkipPrefixes,
+          barcodeSkipPrefixes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableOriginalShow, enableOriginalShow) ||
+        const DeepCollectionEquality().equals(
+          other.enableOriginalShow,
+          enableOriginalShow,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enablePropsWardrobe, enablePropsWardrobe) ||
+        const DeepCollectionEquality().equals(
+          other.enablePropsWardrobe,
+          enablePropsWardrobe,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.enableSetsWalls, enableSetsWalls) ||
+        const DeepCollectionEquality().equals(
+          other.enableSetsWalls,
+          enableSetsWalls,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isStorefrontHosted, isStorefrontHosted) ||
+        const DeepCollectionEquality().equals(
+          other.isStorefrontHosted,
+          isStorefrontHosted,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isStorefrontApiEnabled, isStorefrontApiEnabled) ||
+        const DeepCollectionEquality().equals(
+          other.isStorefrontApiEnabled,
+          isStorefrontApiEnabled,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isPortalHosted, isPortalHosted) ||
+        const DeepCollectionEquality().equals(
+          other.isPortalHosted,
+          isPortalHosted,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isPortalApiEnabled, isPortalApiEnabled) ||
+        const DeepCollectionEquality().equals(
+          other.isPortalApiEnabled,
+          isPortalApiEnabled,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isUniversity, isUniversity) ||
+        const DeepCollectionEquality().equals(
+          other.isUniversity,
+          isUniversity,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.systemUTCDateTime, systemUTCDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.systemUTCDateTime,
+          systemUTCDateTime,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7795,21 +8287,29 @@ class WebApiModulesAccountServicesJwtAzureADRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesJwtAzureADRequest &&
-            (identical(other.email, email) ||
-                const DeepCollectionEquality().equals(other.email, email)) &&
-            (identical(other.token, token) ||
-                const DeepCollectionEquality().equals(other.token, token)) &&
-            (identical(other.tenant, tenant) ||
-                const DeepCollectionEquality().equals(other.tenant, tenant)) &&
-            (identical(other.audience, audience) ||
-                const DeepCollectionEquality().equals(
-                  other.audience,
-                  audience,
-                )) &&
-            (identical(other.issuer, issuer) ||
-                const DeepCollectionEquality().equals(other.issuer, issuer)));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesJwtAzureADRequest) return false;
+    if (!(identical(other.email, email) ||
+        const DeepCollectionEquality().equals(other.email, email))) {
+      return false;
+    }
+    if (!(identical(other.token, token) ||
+        const DeepCollectionEquality().equals(other.token, token))) {
+      return false;
+    }
+    if (!(identical(other.tenant, tenant) ||
+        const DeepCollectionEquality().equals(other.tenant, tenant))) {
+      return false;
+    }
+    if (!(identical(other.audience, audience) ||
+        const DeepCollectionEquality().equals(other.audience, audience))) {
+      return false;
+    }
+    if (!(identical(other.issuer, issuer) ||
+        const DeepCollectionEquality().equals(other.issuer, issuer))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -7888,17 +8388,21 @@ class WebApiModulesAccountServicesJwtOktaRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesAccountServicesJwtOktaRequest &&
-            (identical(other.token, token) ||
-                const DeepCollectionEquality().equals(other.token, token)) &&
-            (identical(other.issuer, issuer) ||
-                const DeepCollectionEquality().equals(other.issuer, issuer)) &&
-            (identical(other.audience, audience) ||
-                const DeepCollectionEquality().equals(
-                  other.audience,
-                  audience,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAccountServicesJwtOktaRequest) return false;
+    if (!(identical(other.token, token) ||
+        const DeepCollectionEquality().equals(other.token, token))) {
+      return false;
+    }
+    if (!(identical(other.issuer, issuer) ||
+        const DeepCollectionEquality().equals(other.issuer, issuer))) {
+      return false;
+    }
+    if (!(identical(other.audience, audience) ||
+        const DeepCollectionEquality().equals(other.audience, audience))) {
+      return false;
+    }
+    return true;
   }
 
   @override

@@ -341,13 +341,16 @@ class FwCoreControllersGetServerUtcDateTimeResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwCoreControllersGetServerUtcDateTimeResponse &&
-            (identical(other.serverUtcDateTime, serverUtcDateTime) ||
-                const DeepCollectionEquality().equals(
-                  other.serverUtcDateTime,
-                  serverUtcDateTime,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
+    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.serverUtcDateTime,
+          serverUtcDateTime,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -411,33 +414,41 @@ class FwStandardDataFwTranslatedValue {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardDataFwTranslatedValue &&
-            (identical(other.fieldName, fieldName) ||
-                const DeepCollectionEquality().equals(
-                  other.fieldName,
-                  fieldName,
-                )) &&
-            (identical(other.translatedValue, translatedValue) ||
-                const DeepCollectionEquality().equals(
-                  other.translatedValue,
-                  translatedValue,
-                )) &&
-            (identical(other.untranslatedValue, untranslatedValue) ||
-                const DeepCollectionEquality().equals(
-                  other.untranslatedValue,
-                  untranslatedValue,
-                )) &&
-            (identical(other.isTranslated, isTranslated) ||
-                const DeepCollectionEquality().equals(
-                  other.isTranslated,
-                  isTranslated,
-                )) &&
-            (identical(other.userIsTranslating, userIsTranslating) ||
-                const DeepCollectionEquality().equals(
-                  other.userIsTranslating,
-                  userIsTranslating,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardDataFwTranslatedValue) return false;
+    if (!(identical(other.fieldName, fieldName) ||
+        const DeepCollectionEquality().equals(other.fieldName, fieldName))) {
+      return false;
+    }
+    if (!(identical(other.translatedValue, translatedValue) ||
+        const DeepCollectionEquality().equals(
+          other.translatedValue,
+          translatedValue,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.untranslatedValue, untranslatedValue) ||
+        const DeepCollectionEquality().equals(
+          other.untranslatedValue,
+          untranslatedValue,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isTranslated, isTranslated) ||
+        const DeepCollectionEquality().equals(
+          other.isTranslated,
+          isTranslated,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.userIsTranslating, userIsTranslating) ||
+        const DeepCollectionEquality().equals(
+          other.userIsTranslating,
+          userIsTranslating,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -520,23 +531,21 @@ class FwStandardModelsFwApiException {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardModelsFwApiException &&
-            (identical(other.statusCode, statusCode) ||
-                const DeepCollectionEquality().equals(
-                  other.statusCode,
-                  statusCode,
-                )) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(
-                  other.message,
-                  message,
-                )) &&
-            (identical(other.stackTrace, stackTrace) ||
-                const DeepCollectionEquality().equals(
-                  other.stackTrace,
-                  stackTrace,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardModelsFwApiException) return false;
+    if (!(identical(other.statusCode, statusCode) ||
+        const DeepCollectionEquality().equals(other.statusCode, statusCode))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    if (!(identical(other.stackTrace, stackTrace) ||
+        const DeepCollectionEquality().equals(other.stackTrace, stackTrace))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -638,59 +647,69 @@ class FwStandardSqlServerFwJsonDataTable {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardSqlServerFwJsonDataTable &&
-            (identical(other.columnIndex, columnIndex) ||
-                const DeepCollectionEquality().equals(
-                  other.columnIndex,
-                  columnIndex,
-                )) &&
-            (identical(other.totals, totals) ||
-                const DeepCollectionEquality().equals(other.totals, totals)) &&
-            (identical(other.columns, columns) ||
-                const DeepCollectionEquality().equals(
-                  other.columns,
-                  columns,
-                )) &&
-            (identical(other.rows, rows) ||
-                const DeepCollectionEquality().equals(other.rows, rows)) &&
-            (identical(other.pageNo, pageNo) ||
-                const DeepCollectionEquality().equals(other.pageNo, pageNo)) &&
-            (identical(other.pageSize, pageSize) ||
-                const DeepCollectionEquality().equals(
-                  other.pageSize,
-                  pageSize,
-                )) &&
-            (identical(other.totalPages, totalPages) ||
-                const DeepCollectionEquality().equals(
-                  other.totalPages,
-                  totalPages,
-                )) &&
-            (identical(other.totalRows, totalRows) ||
-                const DeepCollectionEquality().equals(
-                  other.totalRows,
-                  totalRows,
-                )) &&
-            (identical(other.dateFields, dateFields) ||
-                const DeepCollectionEquality().equals(
-                  other.dateFields,
-                  dateFields,
-                )) &&
-            (identical(other.columnNameByIndex, columnNameByIndex) ||
-                const DeepCollectionEquality().equals(
-                  other.columnNameByIndex,
-                  columnNameByIndex,
-                )) &&
-            (identical(other.serverVersion, serverVersion) ||
-                const DeepCollectionEquality().equals(
-                  other.serverVersion,
-                  serverVersion,
-                )) &&
-            (identical(other.translation, translation) ||
-                const DeepCollectionEquality().equals(
-                  other.translation,
-                  translation,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardSqlServerFwJsonDataTable) return false;
+    if (!(identical(other.columnIndex, columnIndex) ||
+        const DeepCollectionEquality().equals(
+          other.columnIndex,
+          columnIndex,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.totals, totals) ||
+        const DeepCollectionEquality().equals(other.totals, totals))) {
+      return false;
+    }
+    if (!(identical(other.columns, columns) ||
+        const DeepCollectionEquality().equals(other.columns, columns))) {
+      return false;
+    }
+    if (!(identical(other.rows, rows) ||
+        const DeepCollectionEquality().equals(other.rows, rows))) {
+      return false;
+    }
+    if (!(identical(other.pageNo, pageNo) ||
+        const DeepCollectionEquality().equals(other.pageNo, pageNo))) {
+      return false;
+    }
+    if (!(identical(other.pageSize, pageSize) ||
+        const DeepCollectionEquality().equals(other.pageSize, pageSize))) {
+      return false;
+    }
+    if (!(identical(other.totalPages, totalPages) ||
+        const DeepCollectionEquality().equals(other.totalPages, totalPages))) {
+      return false;
+    }
+    if (!(identical(other.totalRows, totalRows) ||
+        const DeepCollectionEquality().equals(other.totalRows, totalRows))) {
+      return false;
+    }
+    if (!(identical(other.dateFields, dateFields) ||
+        const DeepCollectionEquality().equals(other.dateFields, dateFields))) {
+      return false;
+    }
+    if (!(identical(other.columnNameByIndex, columnNameByIndex) ||
+        const DeepCollectionEquality().equals(
+          other.columnNameByIndex,
+          columnNameByIndex,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.serverVersion, serverVersion) ||
+        const DeepCollectionEquality().equals(
+          other.serverVersion,
+          serverVersion,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.translation, translation) ||
+        const DeepCollectionEquality().equals(
+          other.translation,
+          translation,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -818,30 +837,29 @@ class FwStandardSqlServerFwJsonDataTableColumn {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is FwStandardSqlServerFwJsonDataTableColumn &&
-            (identical(other.name, name) ||
-                const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.dataField, dataField) ||
-                const DeepCollectionEquality().equals(
-                  other.dataField,
-                  dataField,
-                )) &&
-            (identical(other.dataType, dataType) ||
-                const DeepCollectionEquality().equals(
-                  other.dataType,
-                  dataType,
-                )) &&
-            (identical(other.isUniqueId, isUniqueId) ||
-                const DeepCollectionEquality().equals(
-                  other.isUniqueId,
-                  isUniqueId,
-                )) &&
-            (identical(other.isVisible, isVisible) ||
-                const DeepCollectionEquality().equals(
-                  other.isVisible,
-                  isVisible,
-                )));
+    if (identical(this, other)) return true;
+    if (other is! FwStandardSqlServerFwJsonDataTableColumn) return false;
+    if (!(identical(other.name, name) ||
+        const DeepCollectionEquality().equals(other.name, name))) {
+      return false;
+    }
+    if (!(identical(other.dataField, dataField) ||
+        const DeepCollectionEquality().equals(other.dataField, dataField))) {
+      return false;
+    }
+    if (!(identical(other.dataType, dataType) ||
+        const DeepCollectionEquality().equals(other.dataType, dataType))) {
+      return false;
+    }
+    if (!(identical(other.isUniqueId, isUniqueId) ||
+        const DeepCollectionEquality().equals(other.isUniqueId, isUniqueId))) {
+      return false;
+    }
+    if (!(identical(other.isVisible, isVisible) ||
+        const DeepCollectionEquality().equals(other.isVisible, isVisible))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -940,46 +958,53 @@ class WebApiModulesExportsInvoiceBatchExportInvoiceBatchExportRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other
-                is WebApiModulesExportsInvoiceBatchExportInvoiceBatchExportRequest &&
-            (identical(other.batchId, batchId) ||
-                const DeepCollectionEquality().equals(
-                  other.batchId,
-                  batchId,
-                )) &&
-            (identical(other.fromBatchNumber, fromBatchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.fromBatchNumber,
-                  fromBatchNumber,
-                )) &&
-            (identical(other.toBatchNumber, toBatchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.toBatchNumber,
-                  toBatchNumber,
-                )) &&
-            (identical(other.fromDate, fromDate) ||
-                const DeepCollectionEquality().equals(
-                  other.fromDate,
-                  fromDate,
-                )) &&
-            (identical(other.toDate, toDate) ||
-                const DeepCollectionEquality().equals(other.toDate, toDate)) &&
-            (identical(other.batchRange, batchRange) ||
-                const DeepCollectionEquality().equals(
-                  other.batchRange,
-                  batchRange,
-                )) &&
-            (identical(other.locationId, locationId) ||
-                const DeepCollectionEquality().equals(
-                  other.locationId,
-                  locationId,
-                )) &&
-            (identical(other.dataExportFormatId, dataExportFormatId) ||
-                const DeepCollectionEquality().equals(
-                  other.dataExportFormatId,
-                  dataExportFormatId,
-                )));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesExportsInvoiceBatchExportInvoiceBatchExportRequest) {
+      return false;
+    }
+    if (!(identical(other.batchId, batchId) ||
+        const DeepCollectionEquality().equals(other.batchId, batchId))) {
+      return false;
+    }
+    if (!(identical(other.fromBatchNumber, fromBatchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.fromBatchNumber,
+          fromBatchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.toBatchNumber, toBatchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.toBatchNumber,
+          toBatchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fromDate, fromDate) ||
+        const DeepCollectionEquality().equals(other.fromDate, fromDate))) {
+      return false;
+    }
+    if (!(identical(other.toDate, toDate) ||
+        const DeepCollectionEquality().equals(other.toDate, toDate))) {
+      return false;
+    }
+    if (!(identical(other.batchRange, batchRange) ||
+        const DeepCollectionEquality().equals(other.batchRange, batchRange))) {
+      return false;
+    }
+    if (!(identical(other.locationId, locationId) ||
+        const DeepCollectionEquality().equals(other.locationId, locationId))) {
+      return false;
+    }
+    if (!(identical(other.dataExportFormatId, dataExportFormatId) ||
+        const DeepCollectionEquality().equals(
+          other.dataExportFormatId,
+          dataExportFormatId,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1091,30 +1116,38 @@ class WebApiModulesExportsInvoiceBatchExportInvoiceBatchExportResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesExportsInvoiceBatchExportInvoiceBatchExportResponse &&
-            (identical(other.batchId, batchId) ||
-                const DeepCollectionEquality().equals(
-                  other.batchId,
-                  batchId,
-                )) &&
-            (identical(other.batchNumber, batchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.batchNumber,
-                  batchNumber,
-                )) &&
-            (identical(other.downloadUrl, downloadUrl) ||
-                const DeepCollectionEquality().equals(
-                  other.downloadUrl,
-                  downloadUrl,
-                )) &&
-            (identical(other.success, success) ||
-                const DeepCollectionEquality().equals(
-                  other.success,
-                  success,
-                )) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(other.message, message)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesExportsInvoiceBatchExportInvoiceBatchExportResponse) {
+      return false;
+    }
+    if (!(identical(other.batchId, batchId) ||
+        const DeepCollectionEquality().equals(other.batchId, batchId))) {
+      return false;
+    }
+    if (!(identical(other.batchNumber, batchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.batchNumber,
+          batchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.downloadUrl, downloadUrl) ||
+        const DeepCollectionEquality().equals(
+          other.downloadUrl,
+          downloadUrl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1214,46 +1247,53 @@ class WebApiModulesExportsReceiptBatchExportReceiptBatchExportRequest {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other
-                is WebApiModulesExportsReceiptBatchExportReceiptBatchExportRequest &&
-            (identical(other.batchId, batchId) ||
-                const DeepCollectionEquality().equals(
-                  other.batchId,
-                  batchId,
-                )) &&
-            (identical(other.fromBatchNumber, fromBatchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.fromBatchNumber,
-                  fromBatchNumber,
-                )) &&
-            (identical(other.toBatchNumber, toBatchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.toBatchNumber,
-                  toBatchNumber,
-                )) &&
-            (identical(other.fromDate, fromDate) ||
-                const DeepCollectionEquality().equals(
-                  other.fromDate,
-                  fromDate,
-                )) &&
-            (identical(other.toDate, toDate) ||
-                const DeepCollectionEquality().equals(other.toDate, toDate)) &&
-            (identical(other.batchRange, batchRange) ||
-                const DeepCollectionEquality().equals(
-                  other.batchRange,
-                  batchRange,
-                )) &&
-            (identical(other.locationId, locationId) ||
-                const DeepCollectionEquality().equals(
-                  other.locationId,
-                  locationId,
-                )) &&
-            (identical(other.dataExportFormatId, dataExportFormatId) ||
-                const DeepCollectionEquality().equals(
-                  other.dataExportFormatId,
-                  dataExportFormatId,
-                )));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesExportsReceiptBatchExportReceiptBatchExportRequest) {
+      return false;
+    }
+    if (!(identical(other.batchId, batchId) ||
+        const DeepCollectionEquality().equals(other.batchId, batchId))) {
+      return false;
+    }
+    if (!(identical(other.fromBatchNumber, fromBatchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.fromBatchNumber,
+          fromBatchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.toBatchNumber, toBatchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.toBatchNumber,
+          toBatchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fromDate, fromDate) ||
+        const DeepCollectionEquality().equals(other.fromDate, fromDate))) {
+      return false;
+    }
+    if (!(identical(other.toDate, toDate) ||
+        const DeepCollectionEquality().equals(other.toDate, toDate))) {
+      return false;
+    }
+    if (!(identical(other.batchRange, batchRange) ||
+        const DeepCollectionEquality().equals(other.batchRange, batchRange))) {
+      return false;
+    }
+    if (!(identical(other.locationId, locationId) ||
+        const DeepCollectionEquality().equals(other.locationId, locationId))) {
+      return false;
+    }
+    if (!(identical(other.dataExportFormatId, dataExportFormatId) ||
+        const DeepCollectionEquality().equals(
+          other.dataExportFormatId,
+          dataExportFormatId,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1365,30 +1405,38 @@ class WebApiModulesExportsReceiptBatchExportReceiptBatchExportResponse {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesExportsReceiptBatchExportReceiptBatchExportResponse &&
-            (identical(other.batchId, batchId) ||
-                const DeepCollectionEquality().equals(
-                  other.batchId,
-                  batchId,
-                )) &&
-            (identical(other.batchNumber, batchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.batchNumber,
-                  batchNumber,
-                )) &&
-            (identical(other.downloadUrl, downloadUrl) ||
-                const DeepCollectionEquality().equals(
-                  other.downloadUrl,
-                  downloadUrl,
-                )) &&
-            (identical(other.success, success) ||
-                const DeepCollectionEquality().equals(
-                  other.success,
-                  success,
-                )) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(other.message, message)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesExportsReceiptBatchExportReceiptBatchExportResponse) {
+      return false;
+    }
+    if (!(identical(other.batchId, batchId) ||
+        const DeepCollectionEquality().equals(other.batchId, batchId))) {
+      return false;
+    }
+    if (!(identical(other.batchNumber, batchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.batchNumber,
+          batchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.downloadUrl, downloadUrl) ||
+        const DeepCollectionEquality().equals(
+          other.downloadUrl,
+          downloadUrl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1488,46 +1536,53 @@ class WebApiModulesExportsVendorInvoiceBatchExportVendorInvoiceBatchExportReques
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other
-                is WebApiModulesExportsVendorInvoiceBatchExportVendorInvoiceBatchExportRequest &&
-            (identical(other.batchId, batchId) ||
-                const DeepCollectionEquality().equals(
-                  other.batchId,
-                  batchId,
-                )) &&
-            (identical(other.fromBatchNumber, fromBatchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.fromBatchNumber,
-                  fromBatchNumber,
-                )) &&
-            (identical(other.toBatchNumber, toBatchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.toBatchNumber,
-                  toBatchNumber,
-                )) &&
-            (identical(other.fromDate, fromDate) ||
-                const DeepCollectionEquality().equals(
-                  other.fromDate,
-                  fromDate,
-                )) &&
-            (identical(other.toDate, toDate) ||
-                const DeepCollectionEquality().equals(other.toDate, toDate)) &&
-            (identical(other.batchRange, batchRange) ||
-                const DeepCollectionEquality().equals(
-                  other.batchRange,
-                  batchRange,
-                )) &&
-            (identical(other.locationId, locationId) ||
-                const DeepCollectionEquality().equals(
-                  other.locationId,
-                  locationId,
-                )) &&
-            (identical(other.dataExportFormatId, dataExportFormatId) ||
-                const DeepCollectionEquality().equals(
-                  other.dataExportFormatId,
-                  dataExportFormatId,
-                )));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesExportsVendorInvoiceBatchExportVendorInvoiceBatchExportRequest) {
+      return false;
+    }
+    if (!(identical(other.batchId, batchId) ||
+        const DeepCollectionEquality().equals(other.batchId, batchId))) {
+      return false;
+    }
+    if (!(identical(other.fromBatchNumber, fromBatchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.fromBatchNumber,
+          fromBatchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.toBatchNumber, toBatchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.toBatchNumber,
+          toBatchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fromDate, fromDate) ||
+        const DeepCollectionEquality().equals(other.fromDate, fromDate))) {
+      return false;
+    }
+    if (!(identical(other.toDate, toDate) ||
+        const DeepCollectionEquality().equals(other.toDate, toDate))) {
+      return false;
+    }
+    if (!(identical(other.batchRange, batchRange) ||
+        const DeepCollectionEquality().equals(other.batchRange, batchRange))) {
+      return false;
+    }
+    if (!(identical(other.locationId, locationId) ||
+        const DeepCollectionEquality().equals(other.locationId, locationId))) {
+      return false;
+    }
+    if (!(identical(other.dataExportFormatId, dataExportFormatId) ||
+        const DeepCollectionEquality().equals(
+          other.dataExportFormatId,
+          dataExportFormatId,
+        ))) {
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -1640,30 +1695,38 @@ class WebApiModulesExportsVendorInvoiceBatchExportVendorInvoiceBatchExportRespon
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is WebApiModulesExportsVendorInvoiceBatchExportVendorInvoiceBatchExportResponse &&
-            (identical(other.batchId, batchId) ||
-                const DeepCollectionEquality().equals(
-                  other.batchId,
-                  batchId,
-                )) &&
-            (identical(other.batchNumber, batchNumber) ||
-                const DeepCollectionEquality().equals(
-                  other.batchNumber,
-                  batchNumber,
-                )) &&
-            (identical(other.downloadUrl, downloadUrl) ||
-                const DeepCollectionEquality().equals(
-                  other.downloadUrl,
-                  downloadUrl,
-                )) &&
-            (identical(other.success, success) ||
-                const DeepCollectionEquality().equals(
-                  other.success,
-                  success,
-                )) &&
-            (identical(other.message, message) ||
-                const DeepCollectionEquality().equals(other.message, message)));
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesExportsVendorInvoiceBatchExportVendorInvoiceBatchExportResponse) {
+      return false;
+    }
+    if (!(identical(other.batchId, batchId) ||
+        const DeepCollectionEquality().equals(other.batchId, batchId))) {
+      return false;
+    }
+    if (!(identical(other.batchNumber, batchNumber) ||
+        const DeepCollectionEquality().equals(
+          other.batchNumber,
+          batchNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.downloadUrl, downloadUrl) ||
+        const DeepCollectionEquality().equals(
+          other.downloadUrl,
+          downloadUrl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.message, message) ||
+        const DeepCollectionEquality().equals(other.message, message))) {
+      return false;
+    }
+    return true;
   }
 
   @override
