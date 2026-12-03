@@ -104,7 +104,13 @@ final _fieldCheck = RegExp(
   String source,
   int at,
 ) {
-  final open = source.indexOf('(', at + _chainStart.length);
+  final opening = RegExp(
+    r'\s*\(',
+  ).matchAsPrefix(source, at + _chainStart.length);
+  if (opening == null) {
+    throw FormatException('unexpected operator == at offset $at');
+  }
+  final open = opening.end - 1;
   final close = _matchingParen(source, open);
   final tail = RegExp(r';\s*\}').matchAsPrefix(source, close + 1);
   if (tail == null) {

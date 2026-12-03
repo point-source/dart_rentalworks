@@ -18,10 +18,15 @@ void main() {
         'lib/generated_code',
       ).listSync().whereType<File>().where((f) => f.path.endsWith('.dart'));
       for (final file in files) {
-        final count = 'return identical(this, other) ||'
-            .allMatches(file.readAsStringSync())
-            .length;
-        if (count > 0) offenders.add('${file.path}: $count');
+        final source = file.readAsStringSync();
+        final overrides = RegExp(r'operator\s*==').allMatches(source).length;
+        final flat = RegExp(
+          r'operator ==\(Object other\) \{\s*'
+          r'if \(identical\(this, other\)\) return true;',
+        ).allMatches(source).length;
+        if (flat != overrides) {
+          offenders.add('${file.path}: ${overrides - flat} of $overrides');
+        }
       }
       expect(
         offenders,
