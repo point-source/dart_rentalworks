@@ -4504,6 +4504,47 @@ abstract class Administrator extends ChopperService {
   });
 
   ///
+  ///@param id
+  Future<
+    chopper.Response<WebApiModulesAdministratorDataHealthDataHealthFixResponse>
+  >
+  datahealthIdFixPost({
+    required String? id,
+    required WebApiModulesAdministratorDataHealthDataHealthFixRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesAdministratorDataHealthDataHealthFixResponse,
+      () => WebApiModulesAdministratorDataHealthDataHealthFixResponse
+          .fromJsonFactory,
+    );
+
+    return _datahealthIdFixPost(id: id, body: body);
+  }
+
+  ///
+  ///@param id
+  @POST(path: '/datahealth/{id}/fix', optionalBody: true)
+  Future<
+    chopper.Response<WebApiModulesAdministratorDataHealthDataHealthFixResponse>
+  >
+  _datahealthIdFixPost({
+    @Path('id') required String? id,
+    @Body()
+    required WebApiModulesAdministratorDataHealthDataHealthFixRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["DataHealth"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   duplicateruleBrowsePost({required FwStandardModelsBrowseRequest? body}) {
     generatedMapping.putIfAbsent(
@@ -5555,34 +5596,6 @@ abstract class Administrator extends ChopperService {
       produces: [],
       security: [],
       tags: ["EmailTemplate"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  fwutilityServerutcdatetimeGet() {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      () => FwCoreControllersGetServerUtcDateTimeResponse.fromJsonFactory,
-    );
-
-    return _fwutilityServerutcdatetimeGet();
-  }
-
-  ///
-  @GET(path: '/fwutility/serverutcdatetime')
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
       deprecated: false,
     ),
   });
@@ -10094,68 +10107,6 @@ extension $FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResu
   copyWithWrapped({Wrapped<String?>? downloadUrl}) {
     return FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult(
       downloadUrl: (downloadUrl != null ? downloadUrl.value : this.downloadUrl),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class FwCoreControllersGetServerUtcDateTimeResponse {
-  const FwCoreControllersGetServerUtcDateTimeResponse({this.serverUtcDateTime});
-
-  factory FwCoreControllersGetServerUtcDateTimeResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$FwCoreControllersGetServerUtcDateTimeResponseFromJson(json);
-
-  static const toJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson;
-  Map<String, dynamic> toJson() =>
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson(this);
-
-  @JsonKey(name: 'ServerUtcDateTime', includeIfNull: false)
-  final DateTime? serverUtcDateTime;
-  static const fromJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
-    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.serverUtcDateTime,
-          serverUtcDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(serverUtcDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $FwCoreControllersGetServerUtcDateTimeResponseExtension
-    on FwCoreControllersGetServerUtcDateTimeResponse {
-  FwCoreControllersGetServerUtcDateTimeResponse copyWith({
-    DateTime? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: serverUtcDateTime ?? this.serverUtcDateTime,
-    );
-  }
-
-  FwCoreControllersGetServerUtcDateTimeResponse copyWithWrapped({
-    Wrapped<DateTime?>? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: (serverUtcDateTime != null
-          ? serverUtcDateTime.value
-          : this.serverUtcDateTime),
     );
   }
 }
@@ -19454,6 +19405,7 @@ class FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLogic {
     this.inactive,
     this.assignTo,
     this.dateStamp,
+    this.previewAppImageId,
     this.auditNote,
     this.recordTitle,
     this.urlIdentifier,
@@ -19516,6 +19468,8 @@ class FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLogic {
   final String? assignTo;
   @JsonKey(name: 'DateStamp', includeIfNull: false)
   final String? dateStamp;
+  @JsonKey(name: 'PreviewAppImageId', includeIfNull: false)
+  final String? previewAppImageId;
   @JsonKey(name: 'AuditNote', includeIfNull: false)
   final String? auditNote;
   @JsonKey(name: 'RecordTitle', includeIfNull: false)
@@ -19658,6 +19612,13 @@ class FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLogic {
         const DeepCollectionEquality().equals(other.dateStamp, dateStamp))) {
       return false;
     }
+    if (!(identical(other.previewAppImageId, previewAppImageId) ||
+        const DeepCollectionEquality().equals(
+          other.previewAppImageId,
+          previewAppImageId,
+        ))) {
+      return false;
+    }
     if (!(identical(other.auditNote, auditNote) ||
         const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
       return false;
@@ -19778,6 +19739,7 @@ class FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLogic {
       const DeepCollectionEquality().hash(inactive) ^
       const DeepCollectionEquality().hash(assignTo) ^
       const DeepCollectionEquality().hash(dateStamp) ^
+      const DeepCollectionEquality().hash(previewAppImageId) ^
       const DeepCollectionEquality().hash(auditNote) ^
       const DeepCollectionEquality().hash(recordTitle) ^
       const DeepCollectionEquality().hash(urlIdentifier) ^
@@ -19816,6 +19778,7 @@ extension $FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLog
     bool? inactive,
     String? assignTo,
     String? dateStamp,
+    String? previewAppImageId,
     String? auditNote,
     String? recordTitle,
     dynamic urlIdentifier,
@@ -19851,6 +19814,7 @@ extension $FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLog
       inactive: inactive ?? this.inactive,
       assignTo: assignTo ?? this.assignTo,
       dateStamp: dateStamp ?? this.dateStamp,
+      previewAppImageId: previewAppImageId ?? this.previewAppImageId,
       auditNote: auditNote ?? this.auditNote,
       recordTitle: recordTitle ?? this.recordTitle,
       urlIdentifier: urlIdentifier ?? this.urlIdentifier,
@@ -19888,6 +19852,7 @@ extension $FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLog
     Wrapped<bool?>? inactive,
     Wrapped<String?>? assignTo,
     Wrapped<String?>? dateStamp,
+    Wrapped<String?>? previewAppImageId,
     Wrapped<String?>? auditNote,
     Wrapped<String?>? recordTitle,
     Wrapped<dynamic>? urlIdentifier,
@@ -19932,6 +19897,9 @@ extension $FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLog
       inactive: (inactive != null ? inactive.value : this.inactive),
       assignTo: (assignTo != null ? assignTo.value : this.assignTo),
       dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
+      previewAppImageId: (previewAppImageId != null
+          ? previewAppImageId.value
+          : this.previewAppImageId),
       auditNote: (auditNote != null ? auditNote.value : this.auditNote),
       recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
       urlIdentifier: (urlIdentifier != null
@@ -27634,6 +27602,7 @@ class WebApiModulesAdministratorDataHealthDataHealth {
     this.captureDateTime,
     this.captureDate,
     this.json,
+    this.fixedRowNumbers,
     this.severity,
     this.severityColor,
     this.notes,
@@ -27679,6 +27648,8 @@ class WebApiModulesAdministratorDataHealthDataHealth {
   final String? captureDate;
   @JsonKey(name: 'Json', includeIfNull: false)
   final String? json;
+  @JsonKey(name: 'FixedRowNumbers', includeIfNull: false)
+  final String? fixedRowNumbers;
   @JsonKey(name: 'Severity', includeIfNull: false)
   final String? severity;
   @JsonKey(name: 'SeverityColor', includeIfNull: false)
@@ -27780,6 +27751,13 @@ class WebApiModulesAdministratorDataHealthDataHealth {
     }
     if (!(identical(other.json, json) ||
         const DeepCollectionEquality().equals(other.json, json))) {
+      return false;
+    }
+    if (!(identical(other.fixedRowNumbers, fixedRowNumbers) ||
+        const DeepCollectionEquality().equals(
+          other.fixedRowNumbers,
+          fixedRowNumbers,
+        ))) {
       return false;
     }
     if (!(identical(other.severity, severity) ||
@@ -27933,6 +27911,7 @@ class WebApiModulesAdministratorDataHealthDataHealth {
       const DeepCollectionEquality().hash(captureDateTime) ^
       const DeepCollectionEquality().hash(captureDate) ^
       const DeepCollectionEquality().hash(json) ^
+      const DeepCollectionEquality().hash(fixedRowNumbers) ^
       const DeepCollectionEquality().hash(severity) ^
       const DeepCollectionEquality().hash(severityColor) ^
       const DeepCollectionEquality().hash(notes) ^
@@ -27968,6 +27947,7 @@ extension $WebApiModulesAdministratorDataHealthDataHealthExtension
     String? captureDateTime,
     String? captureDate,
     String? json,
+    String? fixedRowNumbers,
     String? severity,
     String? severityColor,
     String? notes,
@@ -27999,6 +27979,7 @@ extension $WebApiModulesAdministratorDataHealthDataHealthExtension
       captureDateTime: captureDateTime ?? this.captureDateTime,
       captureDate: captureDate ?? this.captureDate,
       json: json ?? this.json,
+      fixedRowNumbers: fixedRowNumbers ?? this.fixedRowNumbers,
       severity: severity ?? this.severity,
       severityColor: severityColor ?? this.severityColor,
       notes: notes ?? this.notes,
@@ -28035,6 +28016,7 @@ extension $WebApiModulesAdministratorDataHealthDataHealthExtension
     Wrapped<String?>? captureDateTime,
     Wrapped<String?>? captureDate,
     Wrapped<String?>? json,
+    Wrapped<String?>? fixedRowNumbers,
     Wrapped<String?>? severity,
     Wrapped<String?>? severityColor,
     Wrapped<String?>? notes,
@@ -28073,6 +28055,9 @@ extension $WebApiModulesAdministratorDataHealthDataHealthExtension
           : this.captureDateTime),
       captureDate: (captureDate != null ? captureDate.value : this.captureDate),
       json: (json != null ? json.value : this.json),
+      fixedRowNumbers: (fixedRowNumbers != null
+          ? fixedRowNumbers.value
+          : this.fixedRowNumbers),
       severity: (severity != null ? severity.value : this.severity),
       severityColor: (severityColor != null
           ? severityColor.value
@@ -28121,6 +28106,145 @@ extension $WebApiModulesAdministratorDataHealthDataHealthExtension
       modifiedDateTime: (modifiedDateTime != null
           ? modifiedDateTime.value
           : this.modifiedDateTime),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesAdministratorDataHealthDataHealthFixRequest {
+  const WebApiModulesAdministratorDataHealthDataHealthFixRequest({
+    this.rowIndex,
+  });
+
+  factory WebApiModulesAdministratorDataHealthDataHealthFixRequest.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiModulesAdministratorDataHealthDataHealthFixRequestFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiModulesAdministratorDataHealthDataHealthFixRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAdministratorDataHealthDataHealthFixRequestToJson(this);
+
+  @JsonKey(name: 'RowIndex', includeIfNull: false)
+  final int? rowIndex;
+  static const fromJsonFactory =
+      _$WebApiModulesAdministratorDataHealthDataHealthFixRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAdministratorDataHealthDataHealthFixRequest) {
+      return false;
+    }
+    if (!(identical(other.rowIndex, rowIndex) ||
+        const DeepCollectionEquality().equals(other.rowIndex, rowIndex))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(rowIndex) ^ runtimeType.hashCode;
+}
+
+extension $WebApiModulesAdministratorDataHealthDataHealthFixRequestExtension
+    on WebApiModulesAdministratorDataHealthDataHealthFixRequest {
+  WebApiModulesAdministratorDataHealthDataHealthFixRequest copyWith({
+    int? rowIndex,
+  }) {
+    return WebApiModulesAdministratorDataHealthDataHealthFixRequest(
+      rowIndex: rowIndex ?? this.rowIndex,
+    );
+  }
+
+  WebApiModulesAdministratorDataHealthDataHealthFixRequest copyWithWrapped({
+    Wrapped<int?>? rowIndex,
+  }) {
+    return WebApiModulesAdministratorDataHealthDataHealthFixRequest(
+      rowIndex: (rowIndex != null ? rowIndex.value : this.rowIndex),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesAdministratorDataHealthDataHealthFixResponse {
+  const WebApiModulesAdministratorDataHealthDataHealthFixResponse({
+    this.success,
+    this.errorMessage,
+  });
+
+  factory WebApiModulesAdministratorDataHealthDataHealthFixResponse.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesAdministratorDataHealthDataHealthFixResponseFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiModulesAdministratorDataHealthDataHealthFixResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAdministratorDataHealthDataHealthFixResponseToJson(this);
+
+  @JsonKey(name: 'Success', includeIfNull: false)
+  final bool? success;
+  @JsonKey(name: 'ErrorMessage', includeIfNull: false)
+  final String? errorMessage;
+  static const fromJsonFactory =
+      _$WebApiModulesAdministratorDataHealthDataHealthFixResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAdministratorDataHealthDataHealthFixResponse) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.errorMessage, errorMessage) ||
+        const DeepCollectionEquality().equals(
+          other.errorMessage,
+          errorMessage,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(success) ^
+      const DeepCollectionEquality().hash(errorMessage) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesAdministratorDataHealthDataHealthFixResponseExtension
+    on WebApiModulesAdministratorDataHealthDataHealthFixResponse {
+  WebApiModulesAdministratorDataHealthDataHealthFixResponse copyWith({
+    bool? success,
+    String? errorMessage,
+  }) {
+    return WebApiModulesAdministratorDataHealthDataHealthFixResponse(
+      success: success ?? this.success,
+      errorMessage: errorMessage ?? this.errorMessage,
+    );
+  }
+
+  WebApiModulesAdministratorDataHealthDataHealthFixResponse copyWithWrapped({
+    Wrapped<bool?>? success,
+    Wrapped<String?>? errorMessage,
+  }) {
+    return WebApiModulesAdministratorDataHealthDataHealthFixResponse(
+      success: (success != null ? success.value : this.success),
+      errorMessage: (errorMessage != null
+          ? errorMessage.value
+          : this.errorMessage),
     );
   }
 }
@@ -38249,6 +38373,7 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
     this.filterCatalogsByLocation,
     this.phoneNoRequiredOnRegistrationForm,
     this.showDescriptionOnCheckout,
+    this.makeRequestNotePrintableByDefault,
     this.isUniversity,
     this.studentIdRequiredOnRegistrationForm,
     this.autoplaySpeed,
@@ -38267,6 +38392,7 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
     this.homepageShowFooter,
     this.homepageFooterText,
     this.landingPageShowCategoryBrowser,
+    this.landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
     this.landingPageCategoryBrowserItemWidth,
     this.showReservationHourFields,
     this.toDateAdjustmentDays,
@@ -38281,6 +38407,7 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
     this.openThursday,
     this.openFriday,
     this.openSaturday,
+    this.hideAvailabilityForAccessoryItems,
     this.showOwnedQty,
     this.showAvailabilityCalendar,
     this.initialAvailabilityCalendarView,
@@ -38311,6 +38438,8 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
   final bool? phoneNoRequiredOnRegistrationForm;
   @JsonKey(name: 'ShowDescriptionOnCheckout', includeIfNull: false)
   final bool? showDescriptionOnCheckout;
+  @JsonKey(name: 'MakeRequestNotePrintableByDefault', includeIfNull: false)
+  final bool? makeRequestNotePrintableByDefault;
   @JsonKey(name: 'IsUniversity', includeIfNull: false)
   final bool? isUniversity;
   @JsonKey(name: 'StudentIdRequiredOnRegistrationForm', includeIfNull: false)
@@ -38351,6 +38480,12 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
   homepageFooterText;
   @JsonKey(name: 'LandingPageShowCategoryBrowser', includeIfNull: false)
   final bool? landingPageShowCategoryBrowser;
+  @JsonKey(
+    name: 'LandingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault',
+    includeIfNull: false,
+  )
+  final bool?
+  landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault;
   @JsonKey(name: 'LandingPageCategoryBrowserItemWidth', includeIfNull: false)
   final String? landingPageCategoryBrowserItemWidth;
   @JsonKey(name: 'ShowReservationHourFields', includeIfNull: false)
@@ -38379,6 +38514,8 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
   final bool? openFriday;
   @JsonKey(name: 'OpenSaturday', includeIfNull: false)
   final bool? openSaturday;
+  @JsonKey(name: 'HideAvailabilityForAccessoryItems', includeIfNull: false)
+  final bool? hideAvailabilityForAccessoryItems;
   @JsonKey(name: 'ShowOwnedQty', includeIfNull: false)
   final bool? showOwnedQty;
   @JsonKey(name: 'ShowAvailabilityCalendar', includeIfNull: false)
@@ -38459,6 +38596,16 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
         const DeepCollectionEquality().equals(
           other.showDescriptionOnCheckout,
           showDescriptionOnCheckout,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.makeRequestNotePrintableByDefault,
+          makeRequestNotePrintableByDefault,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.makeRequestNotePrintableByDefault,
+          makeRequestNotePrintableByDefault,
         ))) {
       return false;
     }
@@ -38616,6 +38763,18 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
       return false;
     }
     if (!(identical(
+          other
+              .landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
+          landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other
+              .landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
+          landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
+        ))) {
+      return false;
+    }
+    if (!(identical(
           other.landingPageCategoryBrowserItemWidth,
           landingPageCategoryBrowserItemWidth,
         ) ||
@@ -38704,6 +38863,16 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
         ))) {
       return false;
     }
+    if (!(identical(
+          other.hideAvailabilityForAccessoryItems,
+          hideAvailabilityForAccessoryItems,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.hideAvailabilityForAccessoryItems,
+          hideAvailabilityForAccessoryItems,
+        ))) {
+      return false;
+    }
     if (!(identical(other.showOwnedQty, showOwnedQty) ||
         const DeepCollectionEquality().equals(
           other.showOwnedQty,
@@ -38746,6 +38915,7 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
       const DeepCollectionEquality().hash(filterCatalogsByLocation) ^
       const DeepCollectionEquality().hash(phoneNoRequiredOnRegistrationForm) ^
       const DeepCollectionEquality().hash(showDescriptionOnCheckout) ^
+      const DeepCollectionEquality().hash(makeRequestNotePrintableByDefault) ^
       const DeepCollectionEquality().hash(isUniversity) ^
       const DeepCollectionEquality().hash(studentIdRequiredOnRegistrationForm) ^
       const DeepCollectionEquality().hash(autoplaySpeed) ^
@@ -38764,6 +38934,9 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
       const DeepCollectionEquality().hash(homepageShowFooter) ^
       const DeepCollectionEquality().hash(homepageFooterText) ^
       const DeepCollectionEquality().hash(landingPageShowCategoryBrowser) ^
+      const DeepCollectionEquality().hash(
+        landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
+      ) ^
       const DeepCollectionEquality().hash(landingPageCategoryBrowserItemWidth) ^
       const DeepCollectionEquality().hash(showReservationHourFields) ^
       const DeepCollectionEquality().hash(toDateAdjustmentDays) ^
@@ -38778,6 +38951,7 @@ class WebApiModulesIntegrationsStorefrontStorefrontSettings {
       const DeepCollectionEquality().hash(openThursday) ^
       const DeepCollectionEquality().hash(openFriday) ^
       const DeepCollectionEquality().hash(openSaturday) ^
+      const DeepCollectionEquality().hash(hideAvailabilityForAccessoryItems) ^
       const DeepCollectionEquality().hash(showOwnedQty) ^
       const DeepCollectionEquality().hash(showAvailabilityCalendar) ^
       const DeepCollectionEquality().hash(initialAvailabilityCalendarView) ^
@@ -38795,6 +38969,7 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
     bool? filterCatalogsByLocation,
     bool? phoneNoRequiredOnRegistrationForm,
     bool? showDescriptionOnCheckout,
+    bool? makeRequestNotePrintableByDefault,
     bool? isUniversity,
     bool? studentIdRequiredOnRegistrationForm,
     double? autoplaySpeed,
@@ -38817,6 +38992,7 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
     WebApiModulesIntegrationsStorefrontStorefrontTranslatedText?
     homepageFooterText,
     bool? landingPageShowCategoryBrowser,
+    bool? landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
     String? landingPageCategoryBrowserItemWidth,
     bool? showReservationHourFields,
     double? toDateAdjustmentDays,
@@ -38831,6 +39007,7 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
     bool? openThursday,
     bool? openFriday,
     bool? openSaturday,
+    bool? hideAvailabilityForAccessoryItems,
     bool? showOwnedQty,
     bool? showAvailabilityCalendar,
     String? initialAvailabilityCalendarView,
@@ -38852,6 +39029,9 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
           this.phoneNoRequiredOnRegistrationForm,
       showDescriptionOnCheckout:
           showDescriptionOnCheckout ?? this.showDescriptionOnCheckout,
+      makeRequestNotePrintableByDefault:
+          makeRequestNotePrintableByDefault ??
+          this.makeRequestNotePrintableByDefault,
       isUniversity: isUniversity ?? this.isUniversity,
       studentIdRequiredOnRegistrationForm:
           studentIdRequiredOnRegistrationForm ??
@@ -38885,6 +39065,9 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
       homepageFooterText: homepageFooterText ?? this.homepageFooterText,
       landingPageShowCategoryBrowser:
           landingPageShowCategoryBrowser ?? this.landingPageShowCategoryBrowser,
+      landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault:
+          landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault ??
+          this.landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
       landingPageCategoryBrowserItemWidth:
           landingPageCategoryBrowserItemWidth ??
           this.landingPageCategoryBrowserItemWidth,
@@ -38903,6 +39086,9 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
       openThursday: openThursday ?? this.openThursday,
       openFriday: openFriday ?? this.openFriday,
       openSaturday: openSaturday ?? this.openSaturday,
+      hideAvailabilityForAccessoryItems:
+          hideAvailabilityForAccessoryItems ??
+          this.hideAvailabilityForAccessoryItems,
       showOwnedQty: showOwnedQty ?? this.showOwnedQty,
       showAvailabilityCalendar:
           showAvailabilityCalendar ?? this.showAvailabilityCalendar,
@@ -38921,6 +39107,7 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
     Wrapped<bool?>? filterCatalogsByLocation,
     Wrapped<bool?>? phoneNoRequiredOnRegistrationForm,
     Wrapped<bool?>? showDescriptionOnCheckout,
+    Wrapped<bool?>? makeRequestNotePrintableByDefault,
     Wrapped<bool?>? isUniversity,
     Wrapped<bool?>? studentIdRequiredOnRegistrationForm,
     Wrapped<double?>? autoplaySpeed,
@@ -38943,6 +39130,8 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
     Wrapped<WebApiModulesIntegrationsStorefrontStorefrontTranslatedText?>?
     homepageFooterText,
     Wrapped<bool?>? landingPageShowCategoryBrowser,
+    Wrapped<bool?>?
+    landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
     Wrapped<String?>? landingPageCategoryBrowserItemWidth,
     Wrapped<bool?>? showReservationHourFields,
     Wrapped<double?>? toDateAdjustmentDays,
@@ -38957,6 +39146,7 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
     Wrapped<bool?>? openThursday,
     Wrapped<bool?>? openFriday,
     Wrapped<bool?>? openSaturday,
+    Wrapped<bool?>? hideAvailabilityForAccessoryItems,
     Wrapped<bool?>? showOwnedQty,
     Wrapped<bool?>? showAvailabilityCalendar,
     Wrapped<String?>? initialAvailabilityCalendarView,
@@ -38988,6 +39178,10 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
       showDescriptionOnCheckout: (showDescriptionOnCheckout != null
           ? showDescriptionOnCheckout.value
           : this.showDescriptionOnCheckout),
+      makeRequestNotePrintableByDefault:
+          (makeRequestNotePrintableByDefault != null
+          ? makeRequestNotePrintableByDefault.value
+          : this.makeRequestNotePrintableByDefault),
       isUniversity: (isUniversity != null
           ? isUniversity.value
           : this.isUniversity),
@@ -39043,6 +39237,12 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
       landingPageShowCategoryBrowser: (landingPageShowCategoryBrowser != null
           ? landingPageShowCategoryBrowser.value
           : this.landingPageShowCategoryBrowser),
+      landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault:
+          (landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault !=
+              null
+          ? landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault
+                .value
+          : this.landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault),
       landingPageCategoryBrowserItemWidth:
           (landingPageCategoryBrowserItemWidth != null
           ? landingPageCategoryBrowserItemWidth.value
@@ -39074,6 +39274,10 @@ extension $WebApiModulesIntegrationsStorefrontStorefrontSettingsExtension
       openSaturday: (openSaturday != null
           ? openSaturday.value
           : this.openSaturday),
+      hideAvailabilityForAccessoryItems:
+          (hideAvailabilityForAccessoryItems != null
+          ? hideAvailabilityForAccessoryItems.value
+          : this.hideAvailabilityForAccessoryItems),
       showOwnedQty: (showOwnedQty != null
           ? showOwnedQty.value
           : this.showOwnedQty),

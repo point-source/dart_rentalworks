@@ -919,7 +919,7 @@ final class _$Utilities extends Utilities {
   @override
   Future<Response<FwStandardModulesSettingsWidgetSettingsWidgetWidget>>
   _dashboardLoadwidgetbynameWidgetapinameGet({
-    required String? widgetApiName,
+    required String? widgetapiname,
     int? dataPoints,
     String? filters,
     String? filterValues,
@@ -942,7 +942,7 @@ final class _$Utilities extends Utilities {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/dashboard/loadwidgetbyname/{widgetapiname}');
+    final Uri $url = Uri.parse('/dashboard/loadwidgetbyname/${widgetapiname}');
     final Map<String, dynamic> $params = <String, dynamic>{
       'dataPoints': dataPoints,
       'filters': filters,
@@ -4581,6 +4581,29 @@ final class _$Utilities extends Utilities {
   }
 
   @override
+  Future<Response<Object>> _quikactivityLegendGet({
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["QuikActivity"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/quikactivity/legend');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<Object, Object>($request);
+  }
+
+  @override
   Future<Response<FwStandardSqlServerFwJsonDataTable>> _quikactivityBrowsePost({
     required FwStandardModelsBrowseRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -4690,6 +4713,36 @@ final class _$Utilities extends Utilities {
     ),
   }) {
     final Uri $url = Uri.parse('/quikactivity/validatewarehouse/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _quikactivityValidateofficelocationBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["QuikActivity"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/quikactivity/validateofficelocation/browse');
     final $body = body;
     final Request $request = Request(
       'POST',
@@ -6421,6 +6474,262 @@ final class _$Utilities extends Utilities {
   }
 
   @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _userprofileshortcutBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<Response<Object>> _userprofileshortcutLegendGet({
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut/legend');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<Object, Object>($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _userprofileshortcutExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut/exportexcelxlsx');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+    >
+  >
+  _userprofileshortcutGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'pageno': pageno,
+      'pagesize': pagesize,
+      'sort': sort,
+      'filter': filter,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic,
+      FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  _userprofileshortcutPost({
+    required WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut,
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  _userprofileshortcutIdGet({
+    required String? id,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut/${id}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut,
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  _userprofileshortcutIdPut({
+    required String? id,
+    required WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut/${id}');
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut,
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >($request);
+  }
+
+  @override
+  Future<Response<bool>> _userprofileshortcutIdDelete({
+    required String? id,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/userprofileshortcut/${id}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<bool, bool>($request);
+  }
+
+  @override
   Future<
     Response<WebApiModulesUtilitiesControlsUtilityFunctionsNewSessionIdResponse>
   >
@@ -6452,7 +6761,7 @@ final class _$Utilities extends Utilities {
   @override
   Future<Response<FwCoreServicesJobFwJobStatusResponse>>
   _utilityfunctionsJobstatusJobidGet({
-    required String? jobId,
+    required String? jobid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -6464,7 +6773,7 @@ final class _$Utilities extends Utilities {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/utilityfunctions/jobstatus/{jobid}');
+    final Uri $url = Uri.parse('/utilityfunctions/jobstatus/${jobid}');
     final Request $request = Request(
       'GET',
       $url,

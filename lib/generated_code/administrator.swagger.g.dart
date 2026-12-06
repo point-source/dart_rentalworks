@@ -27,21 +27,6 @@ _$FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResultToJson(
   instance,
 ) => <String, dynamic>{'downloadUrl': ?instance.downloadUrl};
 
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
-
 FwStandardAppManagerFwAmSecurityTreeNode
 _$FwStandardAppManagerFwAmSecurityTreeNodeFromJson(Map<String, dynamic> json) =>
     FwStandardAppManagerFwAmSecurityTreeNode(
@@ -2225,6 +2210,7 @@ _$FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLogicFromJso
   inactive: json['Inactive'] as bool?,
   assignTo: json['AssignTo'] as String?,
   dateStamp: json['DateStamp'] as String?,
+  previewAppImageId: json['PreviewAppImageId'] as String?,
   auditNote: json['AuditNote'] as String?,
   recordTitle: json['RecordTitle'] as String?,
   urlIdentifier: json['UrlIdentifier'],
@@ -2299,6 +2285,7 @@ _$FwStandardModulesAdministratorCustomReportLayoutCustomReportLayoutLogicToJson(
   'Inactive': ?instance.inactive,
   'AssignTo': ?instance.assignTo,
   'DateStamp': ?instance.dateStamp,
+  'PreviewAppImageId': ?instance.previewAppImageId,
   'AuditNote': ?instance.auditNote,
   'RecordTitle': ?instance.recordTitle,
   'UrlIdentifier': ?instance.urlIdentifier,
@@ -4020,6 +4007,7 @@ _$WebApiModulesAdministratorDataHealthDataHealthFromJson(
   captureDateTime: json['CaptureDateTime'] as String?,
   captureDate: json['CaptureDate'] as String?,
   json: json['Json'] as String?,
+  fixedRowNumbers: json['FixedRowNumbers'] as String?,
   severity: json['Severity'] as String?,
   severityColor: json['SeverityColor'] as String?,
   notes: json['Notes'] as String?,
@@ -4090,6 +4078,7 @@ Map<String, dynamic> _$WebApiModulesAdministratorDataHealthDataHealthToJson(
   'CaptureDateTime': ?instance.captureDateTime,
   'CaptureDate': ?instance.captureDate,
   'Json': ?instance.json,
+  'FixedRowNumbers': ?instance.fixedRowNumbers,
   'Severity': ?instance.severity,
   'SeverityColor': ?instance.severityColor,
   'Notes': ?instance.notes,
@@ -4116,6 +4105,34 @@ Map<String, dynamic> _$WebApiModulesAdministratorDataHealthDataHealthToJson(
   'ModifiedByUserId': ?instance.modifiedByUserId,
   'ModifiedByUserName': ?instance.modifiedByUserName,
   'ModifiedDateTime': ?instance.modifiedDateTime,
+};
+
+WebApiModulesAdministratorDataHealthDataHealthFixRequest
+_$WebApiModulesAdministratorDataHealthDataHealthFixRequestFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAdministratorDataHealthDataHealthFixRequest(
+  rowIndex: (json['RowIndex'] as num?)?.toInt(),
+);
+
+Map<String, dynamic>
+_$WebApiModulesAdministratorDataHealthDataHealthFixRequestToJson(
+  WebApiModulesAdministratorDataHealthDataHealthFixRequest instance,
+) => <String, dynamic>{'RowIndex': ?instance.rowIndex};
+
+WebApiModulesAdministratorDataHealthDataHealthFixResponse
+_$WebApiModulesAdministratorDataHealthDataHealthFixResponseFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAdministratorDataHealthDataHealthFixResponse(
+  success: json['Success'] as bool?,
+  errorMessage: json['ErrorMessage'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesAdministratorDataHealthDataHealthFixResponseToJson(
+  WebApiModulesAdministratorDataHealthDataHealthFixResponse instance,
+) => <String, dynamic>{
+  'Success': ?instance.success,
+  'ErrorMessage': ?instance.errorMessage,
 };
 
 WebApiModulesAdministratorDuplicateRuleFieldDuplicateRuleField
@@ -5990,6 +6007,8 @@ _$WebApiModulesIntegrationsStorefrontStorefrontSettingsFromJson(
   phoneNoRequiredOnRegistrationForm:
       json['PhoneNoRequiredOnRegistrationForm'] as bool?,
   showDescriptionOnCheckout: json['ShowDescriptionOnCheckout'] as bool?,
+  makeRequestNotePrintableByDefault:
+      json['MakeRequestNotePrintableByDefault'] as bool?,
   isUniversity: json['IsUniversity'] as bool?,
   studentIdRequiredOnRegistrationForm:
       json['StudentIdRequiredOnRegistrationForm'] as bool?,
@@ -6028,6 +6047,9 @@ _$WebApiModulesIntegrationsStorefrontStorefrontSettingsFromJson(
         ),
   landingPageShowCategoryBrowser:
       json['LandingPageShowCategoryBrowser'] as bool?,
+  landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault:
+      json['LandingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault']
+          as bool?,
   landingPageCategoryBrowserItemWidth:
       json['LandingPageCategoryBrowserItemWidth'] as String?,
   showReservationHourFields: json['ShowReservationHourFields'] as bool?,
@@ -6043,6 +6065,8 @@ _$WebApiModulesIntegrationsStorefrontStorefrontSettingsFromJson(
   openThursday: json['OpenThursday'] as bool?,
   openFriday: json['OpenFriday'] as bool?,
   openSaturday: json['OpenSaturday'] as bool?,
+  hideAvailabilityForAccessoryItems:
+      json['HideAvailabilityForAccessoryItems'] as bool?,
   showOwnedQty: json['ShowOwnedQty'] as bool?,
   showAvailabilityCalendar: json['ShowAvailabilityCalendar'] as bool?,
   initialAvailabilityCalendarView:
@@ -6063,6 +6087,8 @@ _$WebApiModulesIntegrationsStorefrontStorefrontSettingsToJson(
   'PhoneNoRequiredOnRegistrationForm':
       ?instance.phoneNoRequiredOnRegistrationForm,
   'ShowDescriptionOnCheckout': ?instance.showDescriptionOnCheckout,
+  'MakeRequestNotePrintableByDefault':
+      ?instance.makeRequestNotePrintableByDefault,
   'IsUniversity': ?instance.isUniversity,
   'StudentIdRequiredOnRegistrationForm':
       ?instance.studentIdRequiredOnRegistrationForm,
@@ -6085,6 +6111,9 @@ _$WebApiModulesIntegrationsStorefrontStorefrontSettingsToJson(
   'HomepageShowFooter': ?instance.homepageShowFooter,
   'HomepageFooterText': ?instance.homepageFooterText?.toJson(),
   'LandingPageShowCategoryBrowser': ?instance.landingPageShowCategoryBrowser,
+  'LandingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault':
+      ?instance
+          .landingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault,
   'LandingPageCategoryBrowserItemWidth':
       ?instance.landingPageCategoryBrowserItemWidth,
   'ShowReservationHourFields': ?instance.showReservationHourFields,
@@ -6100,6 +6129,8 @@ _$WebApiModulesIntegrationsStorefrontStorefrontSettingsToJson(
   'OpenThursday': ?instance.openThursday,
   'OpenFriday': ?instance.openFriday,
   'OpenSaturday': ?instance.openSaturday,
+  'HideAvailabilityForAccessoryItems':
+      ?instance.hideAvailabilityForAccessoryItems,
   'ShowOwnedQty': ?instance.showOwnedQty,
   'ShowAvailabilityCalendar': ?instance.showAvailabilityCalendar,
   'InitialAvailabilityCalendarView': ?instance.initialAvailabilityCalendarView,

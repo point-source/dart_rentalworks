@@ -4,6 +4,66 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:collection/collection.dart';
 
+enum AmazonRuntimeChecksumValidationStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('NOT_VALIDATED')
+  notValidated('NOT_VALIDATED'),
+  @JsonValue('PENDING_RESPONSE_READ')
+  pendingResponseRead('PENDING_RESPONSE_READ'),
+  @JsonValue('SUCCESSFUL')
+  successful('SUCCESSFUL'),
+  @JsonValue('INVALID')
+  invalid('INVALID');
+
+  final String? value;
+
+  const AmazonRuntimeChecksumValidationStatus(this.value);
+}
+
+enum AmazonRuntimeCoreChecksumAlgorithm {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('NONE')
+  none('NONE'),
+  @JsonValue('CRC32C')
+  crc32c('CRC32C'),
+  @JsonValue('CRC32')
+  crc32('CRC32'),
+  @JsonValue('SHA256')
+  sha256('SHA256'),
+  @JsonValue('SHA1')
+  sha1('SHA1'),
+  @JsonValue('CRC64NVME')
+  crc64nvme('CRC64NVME');
+
+  final String? value;
+
+  const AmazonRuntimeCoreChecksumAlgorithm(this.value);
+}
+
+enum FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('Unknown')
+  unknown('Unknown'),
+  @JsonValue('Available')
+  available('Available'),
+  @JsonValue('OwnedByUs')
+  ownedbyus('OwnedByUs'),
+  @JsonValue('OwnedByOther')
+  ownedbyother('OwnedByOther');
+
+  final String? value;
+
+  const FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus(
+    this.value,
+  );
+}
+
 enum FwStandardSqlServerAttributesFwExcelOptions {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -90,6 +150,138 @@ enum FwStandardSqlServerFwDataTypes {
   final String? value;
 
   const FwStandardSqlServerFwDataTypes(this.value);
+}
+
+enum SystemNetHttpStatusCode {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('Continue')
+  $continue('Continue'),
+  @JsonValue('SwitchingProtocols')
+  switchingprotocols('SwitchingProtocols'),
+  @JsonValue('Processing')
+  processing('Processing'),
+  @JsonValue('EarlyHints')
+  earlyhints('EarlyHints'),
+  @JsonValue('OK')
+  ok('OK'),
+  @JsonValue('Created')
+  created('Created'),
+  @JsonValue('Accepted')
+  accepted('Accepted'),
+  @JsonValue('NonAuthoritativeInformation')
+  nonauthoritativeinformation('NonAuthoritativeInformation'),
+  @JsonValue('NoContent')
+  nocontent('NoContent'),
+  @JsonValue('ResetContent')
+  resetcontent('ResetContent'),
+  @JsonValue('PartialContent')
+  partialcontent('PartialContent'),
+  @JsonValue('MultiStatus')
+  multistatus('MultiStatus'),
+  @JsonValue('AlreadyReported')
+  alreadyreported('AlreadyReported'),
+  @JsonValue('IMUsed')
+  imused('IMUsed'),
+  @JsonValue('MultipleChoices')
+  multiplechoices('MultipleChoices'),
+  @JsonValue('MovedPermanently')
+  movedpermanently('MovedPermanently'),
+  @JsonValue('Found')
+  found('Found'),
+  @JsonValue('SeeOther')
+  seeother('SeeOther'),
+  @JsonValue('NotModified')
+  notmodified('NotModified'),
+  @JsonValue('UseProxy')
+  useproxy('UseProxy'),
+  @JsonValue('Unused')
+  unused('Unused'),
+  @JsonValue('RedirectKeepVerb')
+  redirectkeepverb('RedirectKeepVerb'),
+  @JsonValue('PermanentRedirect')
+  permanentredirect('PermanentRedirect'),
+  @JsonValue('BadRequest')
+  badrequest('BadRequest'),
+  @JsonValue('Unauthorized')
+  unauthorized('Unauthorized'),
+  @JsonValue('PaymentRequired')
+  paymentrequired('PaymentRequired'),
+  @JsonValue('Forbidden')
+  forbidden('Forbidden'),
+  @JsonValue('NotFound')
+  notfound('NotFound'),
+  @JsonValue('MethodNotAllowed')
+  methodnotallowed('MethodNotAllowed'),
+  @JsonValue('NotAcceptable')
+  notacceptable('NotAcceptable'),
+  @JsonValue('ProxyAuthenticationRequired')
+  proxyauthenticationrequired('ProxyAuthenticationRequired'),
+  @JsonValue('RequestTimeout')
+  requesttimeout('RequestTimeout'),
+  @JsonValue('Conflict')
+  conflict('Conflict'),
+  @JsonValue('Gone')
+  gone('Gone'),
+  @JsonValue('LengthRequired')
+  lengthrequired('LengthRequired'),
+  @JsonValue('PreconditionFailed')
+  preconditionfailed('PreconditionFailed'),
+  @JsonValue('RequestEntityTooLarge')
+  requestentitytoolarge('RequestEntityTooLarge'),
+  @JsonValue('RequestUriTooLong')
+  requesturitoolong('RequestUriTooLong'),
+  @JsonValue('UnsupportedMediaType')
+  unsupportedmediatype('UnsupportedMediaType'),
+  @JsonValue('RequestedRangeNotSatisfiable')
+  requestedrangenotsatisfiable('RequestedRangeNotSatisfiable'),
+  @JsonValue('ExpectationFailed')
+  expectationfailed('ExpectationFailed'),
+  @JsonValue('MisdirectedRequest')
+  misdirectedrequest('MisdirectedRequest'),
+  @JsonValue('UnprocessableEntity')
+  unprocessableentity('UnprocessableEntity'),
+  @JsonValue('Locked')
+  locked('Locked'),
+  @JsonValue('FailedDependency')
+  faileddependency('FailedDependency'),
+  @JsonValue('UpgradeRequired')
+  upgraderequired('UpgradeRequired'),
+  @JsonValue('PreconditionRequired')
+  preconditionrequired('PreconditionRequired'),
+  @JsonValue('TooManyRequests')
+  toomanyrequests('TooManyRequests'),
+  @JsonValue('RequestHeaderFieldsTooLarge')
+  requestheaderfieldstoolarge('RequestHeaderFieldsTooLarge'),
+  @JsonValue('UnavailableForLegalReasons')
+  unavailableforlegalreasons('UnavailableForLegalReasons'),
+  @JsonValue('InternalServerError')
+  internalservererror('InternalServerError'),
+  @JsonValue('NotImplemented')
+  notimplemented('NotImplemented'),
+  @JsonValue('BadGateway')
+  badgateway('BadGateway'),
+  @JsonValue('ServiceUnavailable')
+  serviceunavailable('ServiceUnavailable'),
+  @JsonValue('GatewayTimeout')
+  gatewaytimeout('GatewayTimeout'),
+  @JsonValue('HttpVersionNotSupported')
+  httpversionnotsupported('HttpVersionNotSupported'),
+  @JsonValue('VariantAlsoNegotiates')
+  variantalsonegotiates('VariantAlsoNegotiates'),
+  @JsonValue('InsufficientStorage')
+  insufficientstorage('InsufficientStorage'),
+  @JsonValue('LoopDetected')
+  loopdetected('LoopDetected'),
+  @JsonValue('NotExtended')
+  notextended('NotExtended'),
+  @JsonValue('NetworkAuthenticationRequired')
+  networkauthenticationrequired('NetworkAuthenticationRequired');
+
+  final String? value;
+
+  const SystemNetHttpStatusCode(this.value);
 }
 
 enum WebApiModulesPluginsCreditCardCreditCardOrderDepositRequestPayWithTypes {

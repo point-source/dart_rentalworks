@@ -27,21 +27,6 @@ _$FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResultToJson(
   instance,
 ) => <String, dynamic>{'downloadUrl': ?instance.downloadUrl};
 
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
-
 FwStandardBusinessLogicFwBusinessLogic
 _$FwStandardBusinessLogicFwBusinessLogicFromJson(
   Map<String, dynamic> json,
@@ -846,6 +831,7 @@ WebApiModulesBillingInvoiceInvoice _$WebApiModulesBillingInvoiceInvoiceFromJson(
   status: json['Status'] as String?,
   statusDate: json['StatusDate'] as String?,
   isNoCharge: json['IsNoCharge'] as bool?,
+  isDepositInvoice: json['IsDepositInvoice'] as bool?,
   isAdjusted: json['IsAdjusted'] as bool?,
   isBilledHiatus: json['IsBilledHiatus'] as bool?,
   episodeNumber: (json['EpisodeNumber'] as num?)?.toInt(),
@@ -1076,6 +1062,7 @@ Map<String, dynamic> _$WebApiModulesBillingInvoiceInvoiceToJson(
   'Status': ?instance.status,
   'StatusDate': ?instance.statusDate,
   'IsNoCharge': ?instance.isNoCharge,
+  'IsDepositInvoice': ?instance.isDepositInvoice,
   'IsAdjusted': ?instance.isAdjusted,
   'IsBilledHiatus': ?instance.isBilledHiatus,
   'EpisodeNumber': ?instance.episodeNumber,
@@ -1248,6 +1235,9 @@ _$WebApiModulesReportsAccountingReportsArAgingReportArAgingReportRequestFromJson
   csrId: json['CsrId'] as String?,
   agentId: json['AgentId'] as String?,
   pastDueTermsType: json['PastDueTermsType'] as String?,
+  depositInvoice: webApiIncludeExcludeAllNullableFromJson(
+    json['DepositInvoice'],
+  ),
   userDepartmentId: json['UserDepartmentId'] as String?,
   userLocationId: json['UserLocationId'] as String?,
   userWarehouseId: json['UserWarehouseId'] as String?,
@@ -1284,6 +1274,9 @@ _$WebApiModulesReportsAccountingReportsArAgingReportArAgingReportRequestToJson(
   'CsrId': ?instance.csrId,
   'AgentId': ?instance.agentId,
   'PastDueTermsType': ?instance.pastDueTermsType,
+  'DepositInvoice': ?webApiIncludeExcludeAllNullableToJson(
+    instance.depositInvoice,
+  ),
   'UserDepartmentId': ?instance.userDepartmentId,
   'UserLocationId': ?instance.userLocationId,
   'UserWarehouseId': ?instance.userWarehouseId,

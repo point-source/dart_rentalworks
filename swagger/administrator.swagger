@@ -6634,6 +6634,70 @@
         }
       }
     },
+    "/datahealth/{id}/fix": {
+      "post": {
+        "tags": [
+          "DataHealth"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebApi.Modules.Administrator.DataHealth.DataHealthFixRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebApi.Modules.Administrator.DataHealth.DataHealthFixResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/duplicaterule/browse": {
       "post": {
         "tags": [
@@ -8119,51 +8183,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FwStandard.Modules.Administrator.EmailTemplate.EmailTemplateFieldsResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/fwutility/serverutcdatetime": {
-      "get": {
-        "tags": [
-          "FwUtility"
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Controllers.GetServerUtcDateTimeResponse"
                 }
               }
             }
@@ -15272,16 +15291,6 @@
         },
         "additionalProperties": false
       },
-      "FwCore.Controllers.GetServerUtcDateTimeResponse": {
-        "type": "object",
-        "properties": {
-          "ServerUtcDateTime": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "additionalProperties": false
-      },
       "FwStandard.AppManager.FwAmSecurityTreeNode": {
         "type": "object",
         "properties": {
@@ -17631,6 +17640,10 @@
             "type": "string",
             "nullable": true
           },
+          "PreviewAppImageId": {
+            "type": "string",
+            "nullable": true
+          },
           "AuditNote": {
             "type": "string",
             "nullable": true
@@ -19724,6 +19737,10 @@
             "description": "Format: Text",
             "nullable": true
           },
+          "FixedRowNumbers": {
+            "type": "string",
+            "nullable": true
+          },
           "Severity": {
             "maxLength": 20,
             "type": "string",
@@ -19837,6 +19854,29 @@
             "nullable": true
           },
           "ModifiedDateTime": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Administrator.DataHealth.DataHealthFixRequest": {
+        "type": "object",
+        "properties": {
+          "RowIndex": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Administrator.DataHealth.DataHealthFixResponse": {
+        "type": "object",
+        "properties": {
+          "Success": {
+            "type": "boolean"
+          },
+          "ErrorMessage": {
             "type": "string",
             "nullable": true
           }
@@ -22635,6 +22675,10 @@
             "type": "boolean",
             "nullable": true
           },
+          "MakeRequestNotePrintableByDefault": {
+            "type": "boolean",
+            "nullable": true
+          },
           "IsUniversity": {
             "type": "boolean",
             "nullable": true
@@ -22704,6 +22748,10 @@
             "type": "boolean",
             "nullable": true
           },
+          "LandingPageExpandInventoryTypesCategoriesAndSubCategoriesByDefault": {
+            "type": "boolean",
+            "nullable": true
+          },
           "LandingPageCategoryBrowserItemWidth": {
             "type": "string",
             "nullable": true
@@ -22758,6 +22806,10 @@
             "nullable": true
           },
           "OpenSaturday": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "HideAvailabilityForAccessoryItems": {
             "type": "boolean",
             "nullable": true
           },

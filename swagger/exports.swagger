@@ -5,51 +5,6 @@
     "version": "v1"
   },
   "paths": {
-    "/fwutility/serverutcdatetime": {
-      "get": {
-        "tags": [
-          "FwUtility"
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Controllers.GetServerUtcDateTimeResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/invoicebatchexport/export": {
       "post": {
         "tags": [
@@ -358,16 +313,6 @@
             "type": "string"
           }
         }
-      },
-      "FwCore.Controllers.GetServerUtcDateTimeResponse": {
-        "type": "object",
-        "properties": {
-          "ServerUtcDateTime": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "additionalProperties": false
       },
       "FwStandard.Data.FwTranslatedValue": {
         "type": "object",

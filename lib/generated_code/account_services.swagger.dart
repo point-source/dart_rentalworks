@@ -302,34 +302,6 @@ abstract class AccountServices extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  fwutilityServerutcdatetimeGet() {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      () => FwCoreControllersGetServerUtcDateTimeResponse.fromJsonFactory,
-    );
-
-    return _fwutilityServerutcdatetimeGet();
-  }
-
-  ///
-  @GET(path: '/fwutility/serverutcdatetime')
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  });
-
-  ///
   Future<chopper.Response<FwCoreControllersFwJwtControllerJwtResponseModel>>
   jwtPost({required FwStandardModelsFwApplicationUser? body}) {
     generatedMapping.putIfAbsent(
@@ -559,68 +531,6 @@ extension $FwCoreControllersFwJwtControllerJwtResponseModelExtension
       resetpassword: (resetpassword != null
           ? resetpassword.value
           : this.resetpassword),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class FwCoreControllersGetServerUtcDateTimeResponse {
-  const FwCoreControllersGetServerUtcDateTimeResponse({this.serverUtcDateTime});
-
-  factory FwCoreControllersGetServerUtcDateTimeResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$FwCoreControllersGetServerUtcDateTimeResponseFromJson(json);
-
-  static const toJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson;
-  Map<String, dynamic> toJson() =>
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson(this);
-
-  @JsonKey(name: 'ServerUtcDateTime', includeIfNull: false)
-  final DateTime? serverUtcDateTime;
-  static const fromJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
-    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.serverUtcDateTime,
-          serverUtcDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(serverUtcDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $FwCoreControllersGetServerUtcDateTimeResponseExtension
-    on FwCoreControllersGetServerUtcDateTimeResponse {
-  FwCoreControllersGetServerUtcDateTimeResponse copyWith({
-    DateTime? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: serverUtcDateTime ?? this.serverUtcDateTime,
-    );
-  }
-
-  FwCoreControllersGetServerUtcDateTimeResponse copyWithWrapped({
-    Wrapped<DateTime?>? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: (serverUtcDateTime != null
-          ? serverUtcDateTime.value
-          : this.serverUtcDateTime),
     );
   }
 }
@@ -3027,6 +2937,8 @@ class WebApiLogicAppFuncGetSettingsResponse {
     this.isTraining,
     this.isQA,
     this.isDefault,
+    this.hasProjects,
+    this.keyboardShortcuts,
   });
 
   factory WebApiLogicAppFuncGetSettingsResponse.fromJson(
@@ -3068,6 +2980,10 @@ class WebApiLogicAppFuncGetSettingsResponse {
   final bool? isQA;
   @JsonKey(name: 'isDefault', includeIfNull: false)
   final bool? isDefault;
+  @JsonKey(name: 'hasProjects', includeIfNull: false)
+  final bool? hasProjects;
+  @JsonKey(name: 'keyboardShortcuts', includeIfNull: false)
+  final WebApiLogicAppFuncKeyboardShortcutsResponse? keyboardShortcuts;
   static const fromJsonFactory =
       _$WebApiLogicAppFuncGetSettingsResponseFromJson;
 
@@ -3165,6 +3081,20 @@ class WebApiLogicAppFuncGetSettingsResponse {
         const DeepCollectionEquality().equals(other.isDefault, isDefault))) {
       return false;
     }
+    if (!(identical(other.hasProjects, hasProjects) ||
+        const DeepCollectionEquality().equals(
+          other.hasProjects,
+          hasProjects,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.keyboardShortcuts, keyboardShortcuts) ||
+        const DeepCollectionEquality().equals(
+          other.keyboardShortcuts,
+          keyboardShortcuts,
+        ))) {
+      return false;
+    }
     return true;
   }
 
@@ -3188,6 +3118,8 @@ class WebApiLogicAppFuncGetSettingsResponse {
       const DeepCollectionEquality().hash(isTraining) ^
       const DeepCollectionEquality().hash(isQA) ^
       const DeepCollectionEquality().hash(isDefault) ^
+      const DeepCollectionEquality().hash(hasProjects) ^
+      const DeepCollectionEquality().hash(keyboardShortcuts) ^
       runtimeType.hashCode;
 }
 
@@ -3209,6 +3141,8 @@ extension $WebApiLogicAppFuncGetSettingsResponseExtension
     bool? isTraining,
     bool? isQA,
     bool? isDefault,
+    bool? hasProjects,
+    WebApiLogicAppFuncKeyboardShortcutsResponse? keyboardShortcuts,
   }) {
     return WebApiLogicAppFuncGetSettingsResponse(
       userSettings: userSettings ?? this.userSettings,
@@ -3227,6 +3161,8 @@ extension $WebApiLogicAppFuncGetSettingsResponseExtension
       isTraining: isTraining ?? this.isTraining,
       isQA: isQA ?? this.isQA,
       isDefault: isDefault ?? this.isDefault,
+      hasProjects: hasProjects ?? this.hasProjects,
+      keyboardShortcuts: keyboardShortcuts ?? this.keyboardShortcuts,
     );
   }
 
@@ -3248,6 +3184,8 @@ extension $WebApiLogicAppFuncGetSettingsResponseExtension
     Wrapped<bool?>? isTraining,
     Wrapped<bool?>? isQA,
     Wrapped<bool?>? isDefault,
+    Wrapped<bool?>? hasProjects,
+    Wrapped<WebApiLogicAppFuncKeyboardShortcutsResponse?>? keyboardShortcuts,
   }) {
     return WebApiLogicAppFuncGetSettingsResponse(
       userSettings: (userSettings != null
@@ -3283,6 +3221,10 @@ extension $WebApiLogicAppFuncGetSettingsResponseExtension
       isTraining: (isTraining != null ? isTraining.value : this.isTraining),
       isQA: (isQA != null ? isQA.value : this.isQA),
       isDefault: (isDefault != null ? isDefault.value : this.isDefault),
+      hasProjects: (hasProjects != null ? hasProjects.value : this.hasProjects),
+      keyboardShortcuts: (keyboardShortcuts != null
+          ? keyboardShortcuts.value
+          : this.keyboardShortcuts),
     );
   }
 }
@@ -3315,6 +3257,7 @@ class WebApiLogicAppFuncInventorySettingsResponse {
     this.fixedAssetTransferOwnership,
     this.enableInventoryCertification,
     this.trackItemsInRooms,
+    this.purchaseUtilityDefaultCost,
   });
 
   factory WebApiLogicAppFuncInventorySettingsResponse.fromJson(
@@ -3388,6 +3331,8 @@ class WebApiLogicAppFuncInventorySettingsResponse {
   final bool? enableInventoryCertification;
   @JsonKey(name: 'TrackItemsInRooms', includeIfNull: false)
   final bool? trackItemsInRooms;
+  @JsonKey(name: 'PurchaseUtilityDefaultCost', includeIfNull: false)
+  final String? purchaseUtilityDefaultCost;
   static const fromJsonFactory =
       _$WebApiLogicAppFuncInventorySettingsResponseFromJson;
 
@@ -3585,6 +3530,16 @@ class WebApiLogicAppFuncInventorySettingsResponse {
         ))) {
       return false;
     }
+    if (!(identical(
+          other.purchaseUtilityDefaultCost,
+          purchaseUtilityDefaultCost,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.purchaseUtilityDefaultCost,
+          purchaseUtilityDefaultCost,
+        ))) {
+      return false;
+    }
     return true;
   }
 
@@ -3626,6 +3581,7 @@ class WebApiLogicAppFuncInventorySettingsResponse {
       const DeepCollectionEquality().hash(fixedAssetTransferOwnership) ^
       const DeepCollectionEquality().hash(enableInventoryCertification) ^
       const DeepCollectionEquality().hash(trackItemsInRooms) ^
+      const DeepCollectionEquality().hash(purchaseUtilityDefaultCost) ^
       runtimeType.hashCode;
 }
 
@@ -3657,6 +3613,7 @@ extension $WebApiLogicAppFuncInventorySettingsResponseExtension
     bool? fixedAssetTransferOwnership,
     bool? enableInventoryCertification,
     bool? trackItemsInRooms,
+    String? purchaseUtilityDefaultCost,
   }) {
     return WebApiLogicAppFuncInventorySettingsResponse(
       iCodeMask: iCodeMask ?? this.iCodeMask,
@@ -3705,6 +3662,8 @@ extension $WebApiLogicAppFuncInventorySettingsResponseExtension
       enableInventoryCertification:
           enableInventoryCertification ?? this.enableInventoryCertification,
       trackItemsInRooms: trackItemsInRooms ?? this.trackItemsInRooms,
+      purchaseUtilityDefaultCost:
+          purchaseUtilityDefaultCost ?? this.purchaseUtilityDefaultCost,
     );
   }
 
@@ -3734,6 +3693,7 @@ extension $WebApiLogicAppFuncInventorySettingsResponseExtension
     Wrapped<bool?>? fixedAssetTransferOwnership,
     Wrapped<bool?>? enableInventoryCertification,
     Wrapped<bool?>? trackItemsInRooms,
+    Wrapped<String?>? purchaseUtilityDefaultCost,
   }) {
     return WebApiLogicAppFuncInventorySettingsResponse(
       iCodeMask: (iCodeMask != null ? iCodeMask.value : this.iCodeMask),
@@ -3804,6 +3764,172 @@ extension $WebApiLogicAppFuncInventorySettingsResponseExtension
       trackItemsInRooms: (trackItemsInRooms != null
           ? trackItemsInRooms.value
           : this.trackItemsInRooms),
+      purchaseUtilityDefaultCost: (purchaseUtilityDefaultCost != null
+          ? purchaseUtilityDefaultCost.value
+          : this.purchaseUtilityDefaultCost),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiLogicAppFuncKeyboardShortcutSettingsItem {
+  const WebApiLogicAppFuncKeyboardShortcutSettingsItem({
+    this.shortcutKey,
+    this.actionType,
+    this.action,
+    this.actionDescription,
+  });
+
+  factory WebApiLogicAppFuncKeyboardShortcutSettingsItem.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiLogicAppFuncKeyboardShortcutSettingsItemFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiLogicAppFuncKeyboardShortcutSettingsItemToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiLogicAppFuncKeyboardShortcutSettingsItemToJson(this);
+
+  @JsonKey(name: 'ShortcutKey', includeIfNull: false)
+  final String? shortcutKey;
+  @JsonKey(name: 'ActionType', includeIfNull: false)
+  final String? actionType;
+  @JsonKey(name: 'Action', includeIfNull: false)
+  final String? action;
+  @JsonKey(name: 'ActionDescription', includeIfNull: false)
+  final String? actionDescription;
+  static const fromJsonFactory =
+      _$WebApiLogicAppFuncKeyboardShortcutSettingsItemFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncKeyboardShortcutSettingsItem) return false;
+    if (!(identical(other.shortcutKey, shortcutKey) ||
+        const DeepCollectionEquality().equals(
+          other.shortcutKey,
+          shortcutKey,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.actionType, actionType) ||
+        const DeepCollectionEquality().equals(other.actionType, actionType))) {
+      return false;
+    }
+    if (!(identical(other.action, action) ||
+        const DeepCollectionEquality().equals(other.action, action))) {
+      return false;
+    }
+    if (!(identical(other.actionDescription, actionDescription) ||
+        const DeepCollectionEquality().equals(
+          other.actionDescription,
+          actionDescription,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(shortcutKey) ^
+      const DeepCollectionEquality().hash(actionType) ^
+      const DeepCollectionEquality().hash(action) ^
+      const DeepCollectionEquality().hash(actionDescription) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiLogicAppFuncKeyboardShortcutSettingsItemExtension
+    on WebApiLogicAppFuncKeyboardShortcutSettingsItem {
+  WebApiLogicAppFuncKeyboardShortcutSettingsItem copyWith({
+    String? shortcutKey,
+    String? actionType,
+    String? action,
+    String? actionDescription,
+  }) {
+    return WebApiLogicAppFuncKeyboardShortcutSettingsItem(
+      shortcutKey: shortcutKey ?? this.shortcutKey,
+      actionType: actionType ?? this.actionType,
+      action: action ?? this.action,
+      actionDescription: actionDescription ?? this.actionDescription,
+    );
+  }
+
+  WebApiLogicAppFuncKeyboardShortcutSettingsItem copyWithWrapped({
+    Wrapped<String?>? shortcutKey,
+    Wrapped<String?>? actionType,
+    Wrapped<String?>? action,
+    Wrapped<String?>? actionDescription,
+  }) {
+    return WebApiLogicAppFuncKeyboardShortcutSettingsItem(
+      shortcutKey: (shortcutKey != null ? shortcutKey.value : this.shortcutKey),
+      actionType: (actionType != null ? actionType.value : this.actionType),
+      action: (action != null ? action.value : this.action),
+      actionDescription: (actionDescription != null
+          ? actionDescription.value
+          : this.actionDescription),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiLogicAppFuncKeyboardShortcutsResponse {
+  const WebApiLogicAppFuncKeyboardShortcutsResponse({this.shortcuts});
+
+  factory WebApiLogicAppFuncKeyboardShortcutsResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiLogicAppFuncKeyboardShortcutsResponseFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiLogicAppFuncKeyboardShortcutsResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiLogicAppFuncKeyboardShortcutsResponseToJson(this);
+
+  @JsonKey(
+    name: 'shortcuts',
+    includeIfNull: false,
+    defaultValue: <WebApiLogicAppFuncKeyboardShortcutSettingsItem>[],
+  )
+  final List<WebApiLogicAppFuncKeyboardShortcutSettingsItem>? shortcuts;
+  static const fromJsonFactory =
+      _$WebApiLogicAppFuncKeyboardShortcutsResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiLogicAppFuncKeyboardShortcutsResponse) return false;
+    if (!(identical(other.shortcuts, shortcuts) ||
+        const DeepCollectionEquality().equals(other.shortcuts, shortcuts))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(shortcuts) ^ runtimeType.hashCode;
+}
+
+extension $WebApiLogicAppFuncKeyboardShortcutsResponseExtension
+    on WebApiLogicAppFuncKeyboardShortcutsResponse {
+  WebApiLogicAppFuncKeyboardShortcutsResponse copyWith({
+    List<WebApiLogicAppFuncKeyboardShortcutSettingsItem>? shortcuts,
+  }) {
+    return WebApiLogicAppFuncKeyboardShortcutsResponse(
+      shortcuts: shortcuts ?? this.shortcuts,
+    );
+  }
+
+  WebApiLogicAppFuncKeyboardShortcutsResponse copyWithWrapped({
+    Wrapped<List<WebApiLogicAppFuncKeyboardShortcutSettingsItem>?>? shortcuts,
+  }) {
+    return WebApiLogicAppFuncKeyboardShortcutsResponse(
+      shortcuts: (shortcuts != null ? shortcuts.value : this.shortcuts),
     );
   }
 }
@@ -6181,6 +6307,7 @@ class WebApiLogicAppFuncSystemSettingsResponse {
     this.dataLanguage,
     this.allCaps,
     this.enableQuikLocate,
+    this.defaultQuikLocateRegionWarehouses,
     this.enableOrderItemViews,
     this.departmentFilter,
     this.defaultBillingSelectAllOrders,
@@ -6243,6 +6370,8 @@ class WebApiLogicAppFuncSystemSettingsResponse {
   final bool? allCaps;
   @JsonKey(name: 'EnableQuikLocate', includeIfNull: false)
   final bool? enableQuikLocate;
+  @JsonKey(name: 'DefaultQuikLocateRegionWarehouses', includeIfNull: false)
+  final bool? defaultQuikLocateRegionWarehouses;
   @JsonKey(name: 'EnableOrderItemViews', includeIfNull: false)
   final bool? enableOrderItemViews;
   @JsonKey(name: 'DepartmentFilter', includeIfNull: false)
@@ -6414,6 +6543,16 @@ class WebApiLogicAppFuncSystemSettingsResponse {
         ))) {
       return false;
     }
+    if (!(identical(
+          other.defaultQuikLocateRegionWarehouses,
+          defaultQuikLocateRegionWarehouses,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultQuikLocateRegionWarehouses,
+          defaultQuikLocateRegionWarehouses,
+        ))) {
+      return false;
+    }
     if (!(identical(other.enableOrderItemViews, enableOrderItemViews) ||
         const DeepCollectionEquality().equals(
           other.enableOrderItemViews,
@@ -6534,6 +6673,7 @@ class WebApiLogicAppFuncSystemSettingsResponse {
       const DeepCollectionEquality().hash(dataLanguage) ^
       const DeepCollectionEquality().hash(allCaps) ^
       const DeepCollectionEquality().hash(enableQuikLocate) ^
+      const DeepCollectionEquality().hash(defaultQuikLocateRegionWarehouses) ^
       const DeepCollectionEquality().hash(enableOrderItemViews) ^
       const DeepCollectionEquality().hash(departmentFilter) ^
       const DeepCollectionEquality().hash(defaultBillingSelectAllOrders) ^
@@ -6572,6 +6712,7 @@ extension $WebApiLogicAppFuncSystemSettingsResponseExtension
     String? dataLanguage,
     bool? allCaps,
     bool? enableQuikLocate,
+    bool? defaultQuikLocateRegionWarehouses,
     bool? enableOrderItemViews,
     bool? departmentFilter,
     bool? defaultBillingSelectAllOrders,
@@ -6613,6 +6754,9 @@ extension $WebApiLogicAppFuncSystemSettingsResponseExtension
       dataLanguage: dataLanguage ?? this.dataLanguage,
       allCaps: allCaps ?? this.allCaps,
       enableQuikLocate: enableQuikLocate ?? this.enableQuikLocate,
+      defaultQuikLocateRegionWarehouses:
+          defaultQuikLocateRegionWarehouses ??
+          this.defaultQuikLocateRegionWarehouses,
       enableOrderItemViews: enableOrderItemViews ?? this.enableOrderItemViews,
       departmentFilter: departmentFilter ?? this.departmentFilter,
       defaultBillingSelectAllOrders:
@@ -6655,6 +6799,7 @@ extension $WebApiLogicAppFuncSystemSettingsResponseExtension
     Wrapped<String?>? dataLanguage,
     Wrapped<bool?>? allCaps,
     Wrapped<bool?>? enableQuikLocate,
+    Wrapped<bool?>? defaultQuikLocateRegionWarehouses,
     Wrapped<bool?>? enableOrderItemViews,
     Wrapped<bool?>? departmentFilter,
     Wrapped<bool?>? defaultBillingSelectAllOrders,
@@ -6721,6 +6866,10 @@ extension $WebApiLogicAppFuncSystemSettingsResponseExtension
       enableQuikLocate: (enableQuikLocate != null
           ? enableQuikLocate.value
           : this.enableQuikLocate),
+      defaultQuikLocateRegionWarehouses:
+          (defaultQuikLocateRegionWarehouses != null
+          ? defaultQuikLocateRegionWarehouses.value
+          : this.defaultQuikLocateRegionWarehouses),
       enableOrderItemViews: (enableOrderItemViews != null
           ? enableOrderItemViews.value
           : this.enableOrderItemViews),

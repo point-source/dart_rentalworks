@@ -112,33 +112,6 @@ final class _$Mobile extends Mobile {
   }
 
   @override
-  Future<Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/fwutility/serverutcdatetime');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      FwCoreControllersGetServerUtcDateTimeResponse
-    >($request);
-  }
-
-  @override
   Future<Response<Object>> _mobilePost({
     String? path,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -990,9 +963,14 @@ final class _$Mobile extends Mobile {
   }
 
   @override
-  Future<Response<bool>> _quikscanStagingAllowCreateContractOrderOrderidGet({
-    required String? orderId,
-    String? contractId,
+  Future<
+    Response<
+      WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto
+    >
+  >
+  _quikscanStagingAllowCreateContractOrderOrderidGet({
+    required String? orderid,
+    String? contractid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -1005,10 +983,10 @@ final class _$Mobile extends Mobile {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/quikscan/staging/allow-create-contract/order/{orderid}',
+      '/quikscan/staging/allow-create-contract/order/${orderid}',
     );
     final Map<String, dynamic> $params = <String, dynamic>{
-      'ContractId': contractId,
+      'contractid': contractid,
     };
     final Request $request = Request(
       'GET',
@@ -1017,7 +995,10 @@ final class _$Mobile extends Mobile {
       parameters: $params,
       tag: swaggerMetaData,
     );
-    return client.send<bool, bool>($request);
+    return client.send<
+      WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto,
+      WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto
+    >($request);
   }
 
   @override

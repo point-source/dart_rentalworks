@@ -17873,6 +17873,220 @@
         }
       }
     },
+    "/containercontract/browse": {
+      "post": {
+        "tags": [
+          "ContainerContract"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.SqlServer.FwJsonDataTable"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/containercontract/legend": {
+      "get": {
+        "tags": [
+          "ContainerContract"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/containercontract/exportexcelxlsx": {
+      "post": {
+        "tags": [
+          "ContainerContract"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Controllers.FwDataController_DoExportExcelXlsxExportFileAsyncResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/containercontract/{id}": {
+      "get": {
+        "tags": [
+          "ContainerContract"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebApi.Modules.Warehouse.Contract.Contract"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/containercontract/{contractid}/document/browse": {
       "post": {
         "tags": [
@@ -18153,7 +18367,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WebApi.Modules.Warehouse.Contract.ContainerContractDocument"
+                  "$ref": "#/components/schemas/WebApi.Modules.Containers.ContainerContract.ContainerContractDocument"
                 }
               }
             }
@@ -18216,7 +18430,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebApi.Modules.Warehouse.Contract.ContainerContractDocumentPutRequest"
+                "$ref": "#/components/schemas/WebApi.Modules.Containers.ContainerContract.ContainerContractDocumentPutRequest"
               }
             }
           }
@@ -18227,7 +18441,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WebApi.Modules.Warehouse.Contract.ContainerContractDocument"
+                  "$ref": "#/components/schemas/WebApi.Modules.Containers.ContainerContract.ContainerContractDocument"
                 }
               }
             }
@@ -18347,7 +18561,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebApi.Modules.Warehouse.Contract.ContainerContractDocumentPostRequest"
+                "$ref": "#/components/schemas/WebApi.Modules.Containers.ContainerContract.ContainerContractDocumentPostRequest"
               }
             }
           }
@@ -18358,7 +18572,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WebApi.Modules.Warehouse.Contract.ContainerContractDocument"
+                  "$ref": "#/components/schemas/WebApi.Modules.Containers.ContainerContract.ContainerContractDocument"
                 }
               }
             }
@@ -19159,220 +19373,6 @@
         "responses": {
           "200": {
             "description": "Success"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/containercontract/browse": {
-      "post": {
-        "tags": [
-          "ContainerContract"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.SqlServer.FwJsonDataTable"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/containercontract/legend": {
-      "get": {
-        "tags": [
-          "ContainerContract"
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/containercontract/exportexcelxlsx": {
-      "post": {
-        "tags": [
-          "ContainerContract"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Controllers.FwDataController_DoExportExcelXlsxExportFileAsyncResult"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/containercontract/{id}": {
-      "get": {
-        "tags": [
-          "ContainerContract"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WebApi.Modules.Warehouse.Contract.Contract"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found"
           },
           "400": {
             "description": "Bad Request",
@@ -23580,6 +23580,60 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FwCore.Controllers.FwDataController_DoExportExcelXlsxExportFileAsyncResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/createpicklist/validateorder/browse": {
+      "post": {
+        "tags": [
+          "CreatePickList"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.SqlServer.FwJsonDataTable"
                 }
               }
             }
@@ -33612,51 +33666,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FwStandard.SqlServer.FwJsonDataTable"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/fwutility/serverutcdatetime": {
-      "get": {
-        "tags": [
-          "FwUtility"
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Controllers.GetServerUtcDateTimeResponse"
                 }
               }
             }
@@ -45050,7 +45059,7 @@
         ],
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "sessionid",
             "in": "path",
             "required": true,
             "schema": {
@@ -49746,6 +49755,60 @@
       }
     },
     "/invoice/validateprojectmanager/browse": {
+      "post": {
+        "tags": [
+          "Invoice"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.SqlServer.FwJsonDataTable"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/invoice/validateproject/browse": {
       "post": {
         "tags": [
           "Invoice"
@@ -60422,6 +60485,15 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebApi.Modules.Agent.Order.CancelQuoteOrderRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Success",
@@ -60904,7 +60976,7 @@
         ],
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "sessionid",
             "in": "path",
             "required": true,
             "schema": {
@@ -60968,7 +61040,7 @@
         ],
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "sessionid",
             "in": "path",
             "required": true,
             "schema": {
@@ -61185,7 +61257,7 @@
         ],
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "sessionid",
             "in": "path",
             "required": true,
             "schema": {
@@ -65713,16 +65785,6 @@
       "put": {
         "tags": [
           "OrderContact"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
         ],
         "requestBody": {
           "content": {
@@ -71499,7 +71561,7 @@
         ],
         "parameters": [
           {
-            "name": "orderType",
+            "name": "ordertype",
             "in": "path",
             "required": true,
             "schema": {
@@ -71908,7 +71970,7 @@
         ],
         "parameters": [
           {
-            "name": "orderType",
+            "name": "ordertype",
             "in": "path",
             "required": true,
             "schema": {
@@ -85595,16 +85657,6 @@
         "tags": [
           "ProjectContact"
         ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -88517,7 +88569,7 @@
         ],
         "parameters": [
           {
-            "name": "PurchaseOrderId",
+            "name": "purchaseorderid",
             "in": "path",
             "required": true,
             "schema": {
@@ -95773,6 +95825,15 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebApi.Modules.Agent.Order.CancelQuoteOrderRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Success",
@@ -110930,6 +110991,60 @@
         }
       }
     },
+    "/repair/massretireitems": {
+      "post": {
+        "tags": [
+          "Repair"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebApi.Modules.Inventory.Repair.MassRetireRepairItemsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebApi.Modules.Inventory.Repair.MassRetireRepairItemsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/repair/{id}/createserviceorder": {
       "post": {
         "tags": [
@@ -111007,6 +111122,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrderFromRepairResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/repair/{id}/addtolossanddamageorder": {
+      "post": {
+        "tags": [
+          "Repair"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebApi.Modules.Agent.LossAndDamage.AddRepairToLossAndDamageOrderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrderFromRepairResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/repair/createlossanddamageorders": {
+      "post": {
+        "tags": [
+          "Repair"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrdersFromRepairsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrdersFromRepairsResponse"
                 }
               }
             }
@@ -111305,6 +111538,60 @@
       }
     },
     "/repair/validatedamageorder/browse": {
+      "post": {
+        "tags": [
+          "Repair"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.SqlServer.FwJsonDataTable"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/repair/validatelossanddamageorder/browse": {
       "post": {
         "tags": [
           "Repair"
@@ -124177,60 +124464,6 @@
         }
       }
     },
-    "/transferin/validateorder/browse": {
-      "post": {
-        "tags": [
-          "TransferIn"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/FwStandard.Models.BrowseRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.SqlServer.FwJsonDataTable"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/transferin/validatetransferorder/browse": {
       "post": {
         "tags": [
@@ -134877,16 +135110,6 @@
         },
         "additionalProperties": false
       },
-      "FwCore.Controllers.GetServerUtcDateTimeResponse": {
-        "type": "object",
-        "properties": {
-          "ServerUtcDateTime": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "additionalProperties": false
-      },
       "FwStandard.BusinessLogic.FwBusinessLogic": {
         "type": "object",
         "properties": {
@@ -144468,6 +144691,19 @@
         },
         "additionalProperties": false
       },
+      "WebApi.Modules.Agent.LossAndDamage.AddRepairToLossAndDamageOrderRequest": {
+        "required": [
+          "LossAndDamageOrderId"
+        ],
+        "type": "object",
+        "properties": {
+          "LossAndDamageOrderId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "WebApi.Modules.Agent.LossAndDamage.CompleteLossAndDamageSessionRequest": {
         "type": "object",
         "properties": {
@@ -144503,6 +144739,24 @@
         },
         "additionalProperties": false
       },
+      "WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrderFromRepairError": {
+        "type": "object",
+        "properties": {
+          "RepairId": {
+            "type": "string",
+            "nullable": true
+          },
+          "RepairNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrderFromRepairResponse": {
         "type": "object",
         "properties": {
@@ -144519,6 +144773,85 @@
           },
           "Order": {
             "$ref": "#/components/schemas/WebApi.Modules.Agent.Order.Order"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrderSummary": {
+        "type": "object",
+        "properties": {
+          "OrderId": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "OrderDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "DealId": {
+            "type": "string",
+            "nullable": true
+          },
+          "Deal": {
+            "type": "string",
+            "nullable": true
+          },
+          "RepairIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrdersFromRepairsRequest": {
+        "required": [
+          "RepairIds"
+        ],
+        "type": "object",
+        "properties": {
+          "RepairIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrdersFromRepairsResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true
+          },
+          "Orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrderSummary"
+            },
+            "nullable": true
+          },
+          "Errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebApi.Modules.Agent.LossAndDamage.CreateLossAndDamageOrderFromRepairError"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -144714,6 +145047,20 @@
             "type": "boolean"
           },
           "msg": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Agent.Order.CancelQuoteOrderRequest": {
+        "type": "object",
+        "properties": {
+          "CancelReasonId": {
+            "type": "string",
+            "nullable": true
+          },
+          "CancelReasonNote": {
             "type": "string",
             "nullable": true
           }
@@ -145985,6 +146332,22 @@
             "nullable": true
           },
           "NoChargeReason": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReasonId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "CancelReasonNote": {
             "maxLength": 255,
             "type": "string",
             "description": "Format: Text",
@@ -148638,6 +149001,22 @@
             "description": "Format: Text",
             "nullable": true
           },
+          "CancelReasonId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "CancelReasonNote": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
           "PrintIssuedToAddressFrom": {
             "maxLength": 8,
             "type": "string",
@@ -151049,6 +151428,22 @@
             "nullable": true
           },
           "NoChargeReason": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReasonId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "CancelReasonNote": {
             "maxLength": 255,
             "type": "string",
             "description": "Format: Text",
@@ -155361,6 +155756,9 @@
       "WebApi.Modules.Agent.OrderItem.OrderItemDefaultRequest": {
         "type": "object",
         "properties": {
+          "Order": {
+            "nullable": true
+          },
           "InventoryId": {
             "type": "string",
             "nullable": true
@@ -164857,6 +165255,22 @@
             "description": "Format: Text",
             "nullable": true
           },
+          "CancelReasonId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "CancelReasonNote": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
           "PrintIssuedToAddressFrom": {
             "maxLength": 8,
             "type": "string",
@@ -167030,6 +167444,10 @@
             "type": "string",
             "nullable": true
           },
+          "orderType": {
+            "type": "string",
+            "nullable": true
+          },
           "rentalItemId": {
             "type": "string",
             "nullable": true
@@ -169058,6 +169476,64 @@
             "type": "string",
             "nullable": true
           },
+          "TaxOption": {
+            "type": "string",
+            "nullable": true
+          },
+          "Tax": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "RentalTax": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SalesTax": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "RentalSaleTax": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LaborTax": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "MiscTax": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "OutDeliveryToAddress1": {
+            "type": "string",
+            "nullable": true
+          },
+          "OutDeliveryToAddress2": {
+            "type": "string",
+            "nullable": true
+          },
+          "OutDeliveryToCity": {
+            "type": "string",
+            "nullable": true
+          },
+          "OutDeliveryToState": {
+            "type": "string",
+            "nullable": true
+          },
+          "OutDeliveryToZipCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "OutDeliveryToCountry": {
+            "type": "string",
+            "nullable": true
+          },
           "OrderNumberColor": {
             "type": "string",
             "nullable": true
@@ -170571,6 +171047,11 @@
             "description": "Format: Boolean",
             "nullable": true
           },
+          "IsDepositInvoice": {
+            "type": "boolean",
+            "description": "Format: Boolean",
+            "nullable": true
+          },
           "IsAdjusted": {
             "type": "boolean",
             "description": "Format: Boolean",
@@ -171191,7 +171672,9 @@
             "nullable": true
           },
           "ProjectId": {
+            "maxLength": 8,
             "type": "string",
+            "description": "Format: Text",
             "nullable": true
           },
           "ProjectNumber": {
@@ -171409,6 +171892,16 @@
             "type": "number",
             "description": "Format: Decimal, Total digits: 9, Decimal places: 2",
             "format": "double",
+            "nullable": true
+          },
+          "DepletingDepositId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "IsDepositInvoice": {
+            "type": "boolean",
             "nullable": true
           },
           "FeePercent": {
@@ -174122,6 +174615,14 @@
             "type": "string",
             "nullable": true
           },
+          "IsDepositInvoice": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "DepletingDepositId": {
+            "type": "string",
+            "nullable": true
+          },
           "AuditNote": {
             "type": "string",
             "nullable": true
@@ -176157,6 +176658,11 @@
             "type": "string",
             "nullable": true
           },
+          "LocationOrderBy": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "TaxOptionId": {
             "maxLength": 8,
             "type": "string",
@@ -176627,6 +177133,281 @@
             "nullable": true
           },
           "ModifiedDateTime": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Containers.ContainerContract.ContainerContractDocument": {
+        "type": "object",
+        "properties": {
+          "ContractId": {
+            "type": "string",
+            "nullable": true
+          },
+          "copying": {
+            "type": "boolean"
+          },
+          "DocumentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "DocumentTypeId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "UniqueId1": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "UniqueId2": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "UniqueId1Int": {
+            "type": "integer",
+            "description": "Format: Integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "Description": {
+            "maxLength": 50,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "InputByUsersId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "AttachDate": {
+            "type": "string",
+            "description": "Format: Date",
+            "nullable": true
+          },
+          "AttachTime": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "AttachToEmail": {
+            "type": "boolean",
+            "description": "Format: Boolean",
+            "nullable": true
+          },
+          "Inactive": {
+            "type": "boolean",
+            "description": "Format: Boolean",
+            "nullable": true
+          },
+          "DateStamp": {
+            "type": "string",
+            "description": "Format: UTCDateTime",
+            "nullable": true
+          },
+          "Extension": {
+            "type": "string",
+            "nullable": true
+          },
+          "FileExtension": {
+            "type": "string",
+            "nullable": true
+          },
+          "DocumentType": {
+            "type": "string",
+            "nullable": true
+          },
+          "InputBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "HasImage": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "HasFile": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "ImageDocumentCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "FileIsModified": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "FileDataUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "FilePath": {
+            "type": "string",
+            "nullable": true
+          },
+          "AuditNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "RecordTitle": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "UrlIdentifier": {
+            "nullable": true,
+            "readOnly": true
+          },
+          "_Fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FwStandard.BusinessLogic.FwBusinessLogicFieldDefinition"
+            },
+            "nullable": true,
+            "readOnly": true
+          },
+          "_Custom": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FwStandard.Data.FwCustomValue"
+            },
+            "nullable": true
+          },
+          "_DefaultFieldAttributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FwStandard.Data.FwDefaultAttribute"
+            },
+            "nullable": true
+          },
+          "_Original": {
+            "$ref": "#/components/schemas/FwStandard.BusinessLogic.FwBusinessLogic"
+          },
+          "_Translation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FwStandard.Data.FwTranslatedValue"
+            },
+            "nullable": true
+          },
+          "_HasImport": {
+            "type": "boolean"
+          },
+          "_HasDocuments": {
+            "type": "boolean"
+          },
+          "CreatedByUserId": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedByUserName": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedDateTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "ModifiedByUserId": {
+            "type": "string",
+            "nullable": true
+          },
+          "ModifiedByUserName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ModifiedDateTime": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Containers.ContainerContract.ContainerContractDocumentPostRequest": {
+        "type": "object",
+        "properties": {
+          "ContractId": {
+            "type": "string",
+            "nullable": true
+          },
+          "DocumentTypeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "AttachToEmail": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Inactive": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "FileIsModified": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "FileDataUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "FilePath": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Containers.ContainerContract.ContainerContractDocumentPutRequest": {
+        "type": "object",
+        "properties": {
+          "ContractId": {
+            "type": "string",
+            "nullable": true
+          },
+          "DocumentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "DocumentTypeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "AttachToEmail": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Inactive": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "FileIsModified": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "FileDataUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "FilePath": {
             "type": "string",
             "nullable": true
           }
@@ -197350,6 +198131,79 @@
         },
         "additionalProperties": false
       },
+      "WebApi.Modules.Inventory.Repair.MassRetireRepairItemError": {
+        "type": "object",
+        "properties": {
+          "RepairId": {
+            "type": "string",
+            "nullable": true
+          },
+          "RepairNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Inventory.Repair.MassRetireRepairItemsRequest": {
+        "required": [
+          "RepairIds",
+          "RetiredReasonId"
+        ],
+        "type": "object",
+        "properties": {
+          "RepairIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "RetiredReasonId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "Notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "CompleteRepair": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Inventory.Repair.MassRetireRepairItemsResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true
+          },
+          "RetiredCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebApi.Modules.Inventory.Repair.MassRetireRepairItemError"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "WebApi.Modules.Inventory.Repair.Repair": {
         "type": "object",
         "properties": {
@@ -209025,281 +209879,6 @@
         },
         "additionalProperties": false
       },
-      "WebApi.Modules.Warehouse.Contract.ContainerContractDocument": {
-        "type": "object",
-        "properties": {
-          "ContractId": {
-            "type": "string",
-            "nullable": true
-          },
-          "copying": {
-            "type": "boolean"
-          },
-          "DocumentId": {
-            "type": "string",
-            "nullable": true
-          },
-          "DocumentTypeId": {
-            "maxLength": 8,
-            "type": "string",
-            "description": "Format: Text",
-            "nullable": true
-          },
-          "UniqueId1": {
-            "maxLength": 8,
-            "type": "string",
-            "description": "Format: Text",
-            "nullable": true
-          },
-          "UniqueId2": {
-            "maxLength": 8,
-            "type": "string",
-            "description": "Format: Text",
-            "nullable": true
-          },
-          "UniqueId1Int": {
-            "type": "integer",
-            "description": "Format: Integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "Description": {
-            "maxLength": 50,
-            "type": "string",
-            "description": "Format: Text",
-            "nullable": true
-          },
-          "InputByUsersId": {
-            "maxLength": 8,
-            "type": "string",
-            "description": "Format: Text",
-            "nullable": true
-          },
-          "AttachDate": {
-            "type": "string",
-            "description": "Format: Date",
-            "nullable": true
-          },
-          "AttachTime": {
-            "maxLength": 8,
-            "type": "string",
-            "description": "Format: Text",
-            "nullable": true
-          },
-          "AttachToEmail": {
-            "type": "boolean",
-            "description": "Format: Boolean",
-            "nullable": true
-          },
-          "Inactive": {
-            "type": "boolean",
-            "description": "Format: Boolean",
-            "nullable": true
-          },
-          "DateStamp": {
-            "type": "string",
-            "description": "Format: UTCDateTime",
-            "nullable": true
-          },
-          "Extension": {
-            "type": "string",
-            "nullable": true
-          },
-          "FileExtension": {
-            "type": "string",
-            "nullable": true
-          },
-          "DocumentType": {
-            "type": "string",
-            "nullable": true
-          },
-          "InputBy": {
-            "type": "string",
-            "nullable": true
-          },
-          "HasImage": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "HasFile": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "ImageDocumentCount": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "FileIsModified": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "FileDataUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "FilePath": {
-            "type": "string",
-            "nullable": true
-          },
-          "AuditNote": {
-            "type": "string",
-            "nullable": true
-          },
-          "RecordTitle": {
-            "type": "string",
-            "nullable": true,
-            "readOnly": true
-          },
-          "UrlIdentifier": {
-            "nullable": true,
-            "readOnly": true
-          },
-          "_Fields": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FwStandard.BusinessLogic.FwBusinessLogicFieldDefinition"
-            },
-            "nullable": true,
-            "readOnly": true
-          },
-          "_Custom": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FwStandard.Data.FwCustomValue"
-            },
-            "nullable": true
-          },
-          "_DefaultFieldAttributes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FwStandard.Data.FwDefaultAttribute"
-            },
-            "nullable": true
-          },
-          "_Original": {
-            "$ref": "#/components/schemas/FwStandard.BusinessLogic.FwBusinessLogic"
-          },
-          "_Translation": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FwStandard.Data.FwTranslatedValue"
-            },
-            "nullable": true
-          },
-          "_HasImport": {
-            "type": "boolean"
-          },
-          "_HasDocuments": {
-            "type": "boolean"
-          },
-          "CreatedByUserId": {
-            "type": "string",
-            "nullable": true
-          },
-          "CreatedByUserName": {
-            "type": "string",
-            "nullable": true
-          },
-          "CreatedDateTime": {
-            "type": "string",
-            "nullable": true
-          },
-          "ModifiedByUserId": {
-            "type": "string",
-            "nullable": true
-          },
-          "ModifiedByUserName": {
-            "type": "string",
-            "nullable": true
-          },
-          "ModifiedDateTime": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "WebApi.Modules.Warehouse.Contract.ContainerContractDocumentPostRequest": {
-        "type": "object",
-        "properties": {
-          "ContractId": {
-            "type": "string",
-            "nullable": true
-          },
-          "DocumentTypeId": {
-            "type": "string",
-            "nullable": true
-          },
-          "Description": {
-            "type": "string",
-            "nullable": true
-          },
-          "AttachToEmail": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "Inactive": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "FileIsModified": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "FileDataUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "FilePath": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "WebApi.Modules.Warehouse.Contract.ContainerContractDocumentPutRequest": {
-        "type": "object",
-        "properties": {
-          "ContractId": {
-            "type": "string",
-            "nullable": true
-          },
-          "DocumentId": {
-            "type": "string",
-            "nullable": true
-          },
-          "DocumentTypeId": {
-            "type": "string",
-            "nullable": true
-          },
-          "Description": {
-            "type": "string",
-            "nullable": true
-          },
-          "AttachToEmail": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "Inactive": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "FileIsModified": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "FileDataUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "FilePath": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "WebApi.Modules.Warehouse.Contract.Contract": {
         "type": "object",
         "properties": {
@@ -215584,6 +216163,11 @@
             "type": "string",
             "nullable": true,
             "readOnly": true
+          },
+          "FirstStagedDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           },
           "IsFuture": {
             "type": "boolean"

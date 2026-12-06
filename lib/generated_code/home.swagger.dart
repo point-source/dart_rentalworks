@@ -3,6 +3,7 @@
 // ignore_for_file: unused_element_parameter
 
 import 'package:json_annotation/json_annotation.dart';
+import 'package:json_annotation/json_annotation.dart' as json;
 import 'package:collection/collection.dart';
 
 import 'dart:convert';
@@ -14,6 +15,7 @@ import 'client_mapping.dart';
 import 'dart:async';
 
 import 'package:http/http.dart' as http;
+import 'package:http/http.dart' show MultipartFile;
 import 'package:chopper/chopper.dart' as chopper;
 
 import 'home.enums.swagger.dart' as enums;
@@ -11148,6 +11150,128 @@ abstract class Home extends ChopperService {
     ),
   });
 
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  containercontractBrowsePost({required FwStandardModelsBrowseRequest? body}) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _containercontractBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/containercontract/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _containercontractBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<Object>> containercontractLegendGet() {
+    return _containercontractLegendGet();
+  }
+
+  ///
+  @GET(path: '/containercontract/legend')
+  Future<chopper.Response<Object>> _containercontractLegendGet({
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  containercontractExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      () =>
+          FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+              .fromJsonFactory,
+    );
+
+    return _containercontractExportexcelxlsxPost(body: body);
+  }
+
+  ///
+  @POST(path: '/containercontract/exportexcelxlsx', optionalBody: true)
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _containercontractExportexcelxlsxPost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<chopper.Response<WebApiModulesWarehouseContractContract>>
+  containercontractIdGet({required String? id}) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesWarehouseContractContract,
+      () => WebApiModulesWarehouseContractContract.fromJsonFactory,
+    );
+
+    return _containercontractIdGet(id: id);
+  }
+
+  ///
+  ///@param id
+  @GET(path: '/containercontract/{id}')
+  Future<chopper.Response<WebApiModulesWarehouseContractContract>>
+  _containercontractIdGet({
+    @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  });
+
   ///Get documents.
   ///@param contractid Unique identifier
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
@@ -11319,15 +11443,17 @@ abstract class Home extends ChopperService {
   ///@param contractid Unique identifier
   ///@param documentid Unique identifier
   Future<
-    chopper.Response<WebApiModulesWarehouseContractContainerContractDocument>
+    chopper.Response<
+      WebApiModulesContainersContainerContractContainerContractDocument
+    >
   >
   containercontractContractidDocumentDocumentidGet({
     required String? contractid,
     required String? documentid,
   }) {
     generatedMapping.putIfAbsent(
-      WebApiModulesWarehouseContractContainerContractDocument,
-      () => WebApiModulesWarehouseContractContainerContractDocument
+      WebApiModulesContainersContainerContractContainerContractDocument,
+      () => WebApiModulesContainersContainerContractContainerContractDocument
           .fromJsonFactory,
     );
 
@@ -11342,7 +11468,9 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   @GET(path: '/containercontract/{contractid}/document/{documentid}')
   Future<
-    chopper.Response<WebApiModulesWarehouseContractContainerContractDocument>
+    chopper.Response<
+      WebApiModulesContainersContainerContractContainerContractDocument
+    >
   >
   _containercontractContractidDocumentDocumentidGet({
     @Path('contractid') required String? contractid,
@@ -11364,17 +11492,19 @@ abstract class Home extends ChopperService {
   ///@param contractid Unique identifier
   ///@param documentid Unique identifier
   Future<
-    chopper.Response<WebApiModulesWarehouseContractContainerContractDocument>
+    chopper.Response<
+      WebApiModulesContainersContainerContractContainerContractDocument
+    >
   >
   containercontractContractidDocumentDocumentidPut({
     required String? contractid,
     required String? documentid,
-    required WebApiModulesWarehouseContractContainerContractDocumentPutRequest?
+    required WebApiModulesContainersContainerContractContainerContractDocumentPutRequest?
     body,
   }) {
     generatedMapping.putIfAbsent(
-      WebApiModulesWarehouseContractContainerContractDocument,
-      () => WebApiModulesWarehouseContractContainerContractDocument
+      WebApiModulesContainersContainerContractContainerContractDocument,
+      () => WebApiModulesContainersContainerContractContainerContractDocument
           .fromJsonFactory,
     );
 
@@ -11393,13 +11523,15 @@ abstract class Home extends ChopperService {
     optionalBody: true,
   )
   Future<
-    chopper.Response<WebApiModulesWarehouseContractContainerContractDocument>
+    chopper.Response<
+      WebApiModulesContainersContainerContractContainerContractDocument
+    >
   >
   _containercontractContractidDocumentDocumentidPut({
     @Path('contractid') required String? contractid,
     @Path('documentid') required String? documentid,
     @Body()
-    required WebApiModulesWarehouseContractContainerContractDocumentPutRequest?
+    required WebApiModulesContainersContainerContractContainerContractDocumentPutRequest?
     body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -11452,16 +11584,18 @@ abstract class Home extends ChopperService {
   ///Create a new document.
   ///@param contractid Unique identifier
   Future<
-    chopper.Response<WebApiModulesWarehouseContractContainerContractDocument>
+    chopper.Response<
+      WebApiModulesContainersContainerContractContainerContractDocument
+    >
   >
   containercontractContractidDocumentPost({
     required String? contractid,
-    required WebApiModulesWarehouseContractContainerContractDocumentPostRequest?
+    required WebApiModulesContainersContainerContractContainerContractDocumentPostRequest?
     body,
   }) {
     generatedMapping.putIfAbsent(
-      WebApiModulesWarehouseContractContainerContractDocument,
-      () => WebApiModulesWarehouseContractContainerContractDocument
+      WebApiModulesContainersContainerContractContainerContractDocument,
+      () => WebApiModulesContainersContainerContractContainerContractDocument
           .fromJsonFactory,
     );
 
@@ -11475,12 +11609,14 @@ abstract class Home extends ChopperService {
   ///@param contractid Unique identifier
   @POST(path: '/containercontract/{contractid}/document', optionalBody: true)
   Future<
-    chopper.Response<WebApiModulesWarehouseContractContainerContractDocument>
+    chopper.Response<
+      WebApiModulesContainersContainerContractContainerContractDocument
+    >
   >
   _containercontractContractidDocumentPost({
     @Path('contractid') required String? contractid,
     @Body()
-    required WebApiModulesWarehouseContractContainerContractDocumentPostRequest?
+    required WebApiModulesContainersContainerContractContainerContractDocumentPostRequest?
     body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -11924,128 +12060,6 @@ abstract class Home extends ChopperService {
   @GET(path: '/containercontract/{contractid}/document/emptyobject')
   Future<chopper.Response> _containercontractContractidDocumentEmptyobjectGet({
     @Path('contractid') required String? contractid,
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
-  containercontractBrowsePost({required FwStandardModelsBrowseRequest? body}) {
-    generatedMapping.putIfAbsent(
-      FwStandardSqlServerFwJsonDataTable,
-      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
-    );
-
-    return _containercontractBrowsePost(body: body);
-  }
-
-  ///
-  @POST(path: '/containercontract/browse', optionalBody: true)
-  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
-  _containercontractBrowsePost({
-    @Body() required FwStandardModelsBrowseRequest? body,
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  Future<chopper.Response<Object>> containercontractLegendGet() {
-    return _containercontractLegendGet();
-  }
-
-  ///
-  @GET(path: '/containercontract/legend')
-  Future<chopper.Response<Object>> _containercontractLegendGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  Future<
-    chopper.Response<
-      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
-    >
-  >
-  containercontractExportexcelxlsxPost({
-    required FwStandardModelsBrowseRequest? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
-      () =>
-          FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
-              .fromJsonFactory,
-    );
-
-    return _containercontractExportexcelxlsxPost(body: body);
-  }
-
-  ///
-  @POST(path: '/containercontract/exportexcelxlsx', optionalBody: true)
-  Future<
-    chopper.Response<
-      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
-    >
-  >
-  _containercontractExportexcelxlsxPost({
-    @Body() required FwStandardModelsBrowseRequest? body,
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  ///@param id
-  Future<chopper.Response<WebApiModulesWarehouseContractContract>>
-  containercontractIdGet({required String? id}) {
-    generatedMapping.putIfAbsent(
-      WebApiModulesWarehouseContractContract,
-      () => WebApiModulesWarehouseContractContract.fromJsonFactory,
-    );
-
-    return _containercontractIdGet(id: id);
-  }
-
-  ///
-  ///@param id
-  @GET(path: '/containercontract/{id}')
-  Future<chopper.Response<WebApiModulesWarehouseContractContract>>
-  _containercontractIdGet({
-    @Path('id') required String? id,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -14596,6 +14610,37 @@ abstract class Home extends ChopperService {
       produces: [],
       security: [],
       tags: ["ContractItemSummary"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  createpicklistValidateorderBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _createpicklistValidateorderBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/createpicklist/validateorder/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _createpicklistValidateorderBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CreatePickList"],
       deprecated: false,
     ),
   });
@@ -20559,34 +20604,6 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  fwutilityServerutcdatetimeGet() {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      () => FwCoreControllersGetServerUtcDateTimeResponse.fromJsonFactory,
-    );
-
-    return _fwutilityServerutcdatetimeGet();
-  }
-
-  ///
-  @GET(path: '/fwutility/serverutcdatetime')
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  });
-
-  ///
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   generalitemBrowsePost({required FwStandardModelsBrowseRequest? body}) {
     generatedMapping.putIfAbsent(
@@ -24445,8 +24462,7 @@ abstract class Home extends ChopperService {
   ///@param sort
   ///@param filter
   @GET(
-    path:
-        '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}',
+    path: '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}',
   )
   Future<
     chopper.Response<
@@ -24522,8 +24538,7 @@ abstract class Home extends ChopperService {
   ///@param sort
   ///@param filter
   @GET(
-    path:
-        '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}/currencyid/{currencyid}',
+    path: '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}/currencyid/{currencyid}',
   )
   Future<
     chopper.Response<
@@ -24584,8 +24599,7 @@ abstract class Home extends ChopperService {
   ///@param warehouseid
   ///@param inventorypackageinventoryid
   @GET(
-    path:
-        '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}/inventorypackageinventoryid/{inventorypackageinventoryid}',
+    path: '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}/inventorypackageinventoryid/{inventorypackageinventoryid}',
   )
   Future<
     chopper.Response<
@@ -24647,8 +24661,7 @@ abstract class Home extends ChopperService {
   ///@param currencyid
   ///@param inventorypackageinventoryid
   @GET(
-    path:
-        '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}/currencyid/{currencyid}/inventorypackageinventoryid/{inventorypackageinventoryid}',
+    path: '/inventorypackageinventory/packageid/{packageid}/warehouseid/{warehouseid}/currencyid/{currencyid}/inventorypackageinventoryid/{inventorypackageinventoryid}',
   )
   Future<
     chopper.Response<
@@ -28191,24 +28204,24 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   Future<
     chopper.Response<
       WebApiModulesInventoryInventorySearchInventorySearchGetTotalResponse
     >
   >
-  inventorysearchGettotalSessionidGet({required String? sessionId}) {
+  inventorysearchGettotalSessionidGet({required String? sessionid}) {
     generatedMapping.putIfAbsent(
       WebApiModulesInventoryInventorySearchInventorySearchGetTotalResponse,
       () => WebApiModulesInventoryInventorySearchInventorySearchGetTotalResponse
           .fromJsonFactory,
     );
 
-    return _inventorysearchGettotalSessionidGet(sessionId: sessionId);
+    return _inventorysearchGettotalSessionidGet(sessionid: sessionid);
   }
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   @GET(path: '/inventorysearch/gettotal/{sessionid}')
   Future<
     chopper.Response<
@@ -28216,7 +28229,7 @@ abstract class Home extends ChopperService {
     >
   >
   _inventorysearchGettotalSessionidGet({
-    @Path('sessionId') required String? sessionId,
+    @Path('sessionid') required String? sessionid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -31262,6 +31275,37 @@ abstract class Home extends ChopperService {
   @POST(path: '/invoice/validateprojectmanager/browse', optionalBody: true)
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   _invoiceValidateprojectmanagerBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Invoice"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  invoiceValidateprojectBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _invoiceValidateprojectBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/invoice/validateproject/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _invoiceValidateprojectBrowsePost({
     @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -37609,13 +37653,14 @@ abstract class Home extends ChopperService {
   ///@param id
   Future<chopper.Response<WebApiModulesAgentOrderOrder>> orderCancelIdPost({
     required String? id,
+    required WebApiModulesAgentOrderCancelQuoteOrderRequest? body,
   }) {
     generatedMapping.putIfAbsent(
       WebApiModulesAgentOrderOrder,
       () => WebApiModulesAgentOrderOrder.fromJsonFactory,
     );
 
-    return _orderCancelIdPost(id: id);
+    return _orderCancelIdPost(id: id, body: body);
   }
 
   ///
@@ -37623,6 +37668,7 @@ abstract class Home extends ChopperService {
   @POST(path: '/order/cancel/{id}', optionalBody: true)
   Future<chopper.Response<WebApiModulesAgentOrderOrder>> _orderCancelIdPost({
     @Path('id') required String? id,
+    @Body() required WebApiModulesAgentOrderCancelQuoteOrderRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -37883,12 +37929,12 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   Future<
     chopper.Response<WebApiModulesAgentOrderUpdatePoWorksheetSessionResponse>
   >
   orderUpdatepoworksheetsessionSessionidPut({
-    required String? sessionId,
+    required String? sessionid,
     required WebApiModulesAgentOrderUpdatePoWorksheetSessionRequest? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -37898,19 +37944,19 @@ abstract class Home extends ChopperService {
     );
 
     return _orderUpdatepoworksheetsessionSessionidPut(
-      sessionId: sessionId,
+      sessionid: sessionid,
       body: body,
     );
   }
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   @PUT(path: '/order/updatepoworksheetsession/{sessionid}', optionalBody: true)
   Future<
     chopper.Response<WebApiModulesAgentOrderUpdatePoWorksheetSessionResponse>
   >
   _orderUpdatepoworksheetsessionSessionidPut({
-    @Path('sessionId') required String? sessionId,
+    @Path('sessionid') required String? sessionid,
     @Body()
     required WebApiModulesAgentOrderUpdatePoWorksheetSessionRequest? body,
     @chopper.Tag()
@@ -37927,28 +37973,28 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   Future<
     chopper.Response<WebApiModulesAgentOrderPoWorksheetSessionTotalsResponse>
   >
-  orderPoworksheetsessiontotalsSessionidGet({required String? sessionId}) {
+  orderPoworksheetsessiontotalsSessionidGet({required String? sessionid}) {
     generatedMapping.putIfAbsent(
       WebApiModulesAgentOrderPoWorksheetSessionTotalsResponse,
       () => WebApiModulesAgentOrderPoWorksheetSessionTotalsResponse
           .fromJsonFactory,
     );
 
-    return _orderPoworksheetsessiontotalsSessionidGet(sessionId: sessionId);
+    return _orderPoworksheetsessiontotalsSessionidGet(sessionid: sessionid);
   }
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   @GET(path: '/order/poworksheetsessiontotals/{sessionid}')
   Future<
     chopper.Response<WebApiModulesAgentOrderPoWorksheetSessionTotalsResponse>
   >
   _orderPoworksheetsessiontotalsSessionidGet({
-    @Path('sessionId') required String? sessionId,
+    @Path('sessionid') required String? sessionid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -38068,12 +38114,12 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   Future<
     chopper.Response<WebApiModulesAgentOrderUpdatePoWorksheetSessionResponse>
   >
   orderUpdatequiklocatesessionSessionidPut({
-    required String? sessionId,
+    required String? sessionid,
     required WebApiModulesAgentOrderUpdatePoWorksheetSessionRequest? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -38083,19 +38129,19 @@ abstract class Home extends ChopperService {
     );
 
     return _orderUpdatequiklocatesessionSessionidPut(
-      sessionId: sessionId,
+      sessionid: sessionid,
       body: body,
     );
   }
 
   ///
-  ///@param sessionId
+  ///@param sessionid
   @PUT(path: '/order/updatequiklocatesession/{sessionid}', optionalBody: true)
   Future<
     chopper.Response<WebApiModulesAgentOrderUpdatePoWorksheetSessionResponse>
   >
   _orderUpdatequiklocatesessionSessionidPut({
-    @Path('sessionId') required String? sessionId,
+    @Path('sessionid') required String? sessionid,
     @Body()
     required WebApiModulesAgentOrderUpdatePoWorksheetSessionRequest? body,
     @chopper.Tag()
@@ -40725,26 +40771,20 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param id
   Future<chopper.Response<WebApiModulesAgentOrderContactOrderContact>>
-  ordercontactPut({
-    required String? id,
-    required WebApiModulesAgentOrderContactOrderContact? body,
-  }) {
+  ordercontactPut({required WebApiModulesAgentOrderContactOrderContact? body}) {
     generatedMapping.putIfAbsent(
       WebApiModulesAgentOrderContactOrderContact,
       () => WebApiModulesAgentOrderContactOrderContact.fromJsonFactory,
     );
 
-    return _ordercontactPut(id: id, body: body);
+    return _ordercontactPut(body: body);
   }
 
   ///
-  ///@param id
   @PUT(path: '/ordercontact', optionalBody: true)
   Future<chopper.Response<WebApiModulesAgentOrderContactOrderContact>>
   _ordercontactPut({
-    @Path('id') required String? id,
     @Body() required WebApiModulesAgentOrderContactOrderContact? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -43187,8 +43227,7 @@ abstract class Home extends ChopperService {
   ///@param orderid
   ///@param outcontractid
   @POST(
-    path:
-        '/ordermanifest/manifest-with-documents/orderid/{orderid}/outcontractid/{outcontractid}',
+    path: '/ordermanifest/manifest-with-documents/orderid/{orderid}/outcontractid/{outcontractid}',
     optionalBody: true,
   )
   Future<
@@ -43205,8 +43244,7 @@ abstract class Home extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get a list of URLs for Manifest documents associated to an order (for printing).',
+      summary: 'Get a list of URLs for Manifest documents associated to an order (for printing).',
       operationId: '',
       consumes: [],
       produces: [],
@@ -44210,18 +44248,18 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param orderType
+  ///@param ordertype
   Future<chopper.Response<Object>> orderstatusdetailLegendOrdertypeGet({
-    required String? orderType,
+    required String? ordertype,
   }) {
-    return _orderstatusdetailLegendOrdertypeGet(orderType: orderType);
+    return _orderstatusdetailLegendOrdertypeGet(ordertype: ordertype);
   }
 
   ///
-  ///@param orderType
+  ///@param ordertype
   @GET(path: '/orderstatusdetail/legend/{ordertype}')
   Future<chopper.Response<Object>> _orderstatusdetailLegendOrdertypeGet({
-    @Path('orderType') required String? orderType,
+    @Path('ordertype') required String? ordertype,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -44472,18 +44510,18 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param orderType
+  ///@param ordertype
   Future<chopper.Response<Object>> orderstatussummaryLegendOrdertypeGet({
-    required String? orderType,
+    required String? ordertype,
   }) {
-    return _orderstatussummaryLegendOrdertypeGet(orderType: orderType);
+    return _orderstatussummaryLegendOrdertypeGet(ordertype: ordertype);
   }
 
   ///
-  ///@param orderType
+  ///@param ordertype
   @GET(path: '/orderstatussummary/legend/{ordertype}')
   Future<chopper.Response<Object>> _orderstatussummaryLegendOrdertypeGet({
-    @Path('orderType') required String? orderType,
+    @Path('ordertype') required String? ordertype,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -52996,10 +53034,8 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param id
   Future<chopper.Response<WebApiModulesAgentProjectContactProjectContact>>
   projectcontactPut({
-    required String? id,
     required WebApiModulesAgentProjectContactProjectContact? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -53007,15 +53043,13 @@ abstract class Home extends ChopperService {
       () => WebApiModulesAgentProjectContactProjectContact.fromJsonFactory,
     );
 
-    return _projectcontactPut(id: id, body: body);
+    return _projectcontactPut(body: body);
   }
 
   ///
-  ///@param id
   @PUT(path: '/projectcontact', optionalBody: true)
   Future<chopper.Response<WebApiModulesAgentProjectContactProjectContact>>
   _projectcontactPut({
-    @Path('id') required String? id,
     @Body() required WebApiModulesAgentProjectContactProjectContact? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -53881,8 +53915,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @GET(
-    path:
-        '/purchaseorder/{purchaseorderid}/document/{documentid}/image/{imageid}',
+    path: '/purchaseorder/{purchaseorderid}/document/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<FwStandardGridsAppDocumentGetDocumentImageResponse>>
   _purchaseorderPurchaseorderidDocumentDocumentidImageImageidGet({
@@ -53924,8 +53957,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @DELETE(
-    path:
-        '/purchaseorder/{purchaseorderid}/document/{documentid}/image/{imageid}',
+    path: '/purchaseorder/{purchaseorderid}/document/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<bool>>
   _purchaseorderPurchaseorderidDocumentDocumentidImageImageidDelete({
@@ -54016,8 +54048,7 @@ abstract class Home extends ChopperService {
   ///@param purchaseorderid Unique identifier
   ///@param documentid Unique identifier
   @POST(
-    path:
-        '/purchaseorder/{purchaseorderid}/document/{documentid}/imageformupload',
+    path: '/purchaseorder/{purchaseorderid}/document/{documentid}/imageformupload',
     optionalBody: true,
   )
   @Multipart()
@@ -54710,14 +54741,14 @@ abstract class Home extends ChopperService {
   });
 
   ///
-  ///@param PurchaseOrderId
+  ///@param purchaseorderid
   Future<
     chopper.Response<
       WebApiModulesAgentPurchaseOrderNextVendorInvoiceDefaultDatesResponse
     >
   >
   purchaseorderNextvendorinvoicedefaultdatesPurchaseorderidGet({
-    required String? purchaseOrderId,
+    required String? purchaseorderid,
   }) {
     generatedMapping.putIfAbsent(
       WebApiModulesAgentPurchaseOrderNextVendorInvoiceDefaultDatesResponse,
@@ -54726,12 +54757,12 @@ abstract class Home extends ChopperService {
     );
 
     return _purchaseorderNextvendorinvoicedefaultdatesPurchaseorderidGet(
-      purchaseOrderId: purchaseOrderId,
+      purchaseorderid: purchaseorderid,
     );
   }
 
   ///
-  ///@param PurchaseOrderId
+  ///@param purchaseorderid
   @GET(path: '/purchaseorder/nextvendorinvoicedefaultdates/{purchaseorderid}')
   Future<
     chopper.Response<
@@ -54739,7 +54770,7 @@ abstract class Home extends ChopperService {
     >
   >
   _purchaseorderNextvendorinvoicedefaultdatesPurchaseorderidGet({
-    @Path('PurchaseOrderId') required String? purchaseOrderId,
+    @Path('purchaseorderid') required String? purchaseorderid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -59300,13 +59331,16 @@ abstract class Home extends ChopperService {
   ///
   ///@param id
   Future<chopper.Response<WebApiModulesAgentOrderCancelUncancelQuoteResponse>>
-  quoteCancelIdPost({required String? id}) {
+  quoteCancelIdPost({
+    required String? id,
+    required WebApiModulesAgentOrderCancelQuoteOrderRequest? body,
+  }) {
     generatedMapping.putIfAbsent(
       WebApiModulesAgentOrderCancelUncancelQuoteResponse,
       () => WebApiModulesAgentOrderCancelUncancelQuoteResponse.fromJsonFactory,
     );
 
-    return _quoteCancelIdPost(id: id);
+    return _quoteCancelIdPost(id: id, body: body);
   }
 
   ///
@@ -59315,6 +59349,7 @@ abstract class Home extends ChopperService {
   Future<chopper.Response<WebApiModulesAgentOrderCancelUncancelQuoteResponse>>
   _quoteCancelIdPost({
     @Path('id') required String? id,
+    @Body() required WebApiModulesAgentOrderCancelQuoteOrderRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -62066,8 +62101,7 @@ abstract class Home extends ChopperService {
   ///@param sort
   ///@param filter
   @GET(
-    path:
-        '/receipt/location/{locationid}/customer/{customerid}/currency/{currencyid}/credits',
+    path: '/receipt/location/{locationid}/customer/{customerid}/currency/{currencyid}/credits',
   )
   Future<
     chopper.Response<
@@ -62144,8 +62178,7 @@ abstract class Home extends ChopperService {
   ///@param sort
   ///@param filter
   @GET(
-    path:
-        '/receipt/location/{locationid}/deal/{dealid}/currency/{currencyid}/credits',
+    path: '/receipt/location/{locationid}/deal/{dealid}/currency/{currencyid}/credits',
   )
   Future<
     chopper.Response<
@@ -64235,8 +64268,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @GET(
-    path:
-        '/rentalinventory/{inventoryid}/sethistory/{documentid}/image/{imageid}',
+    path: '/rentalinventory/{inventoryid}/sethistory/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<FwStandardGridsAppDocumentGetDocumentImageResponse>>
   _rentalinventoryInventoryidSethistoryDocumentidImageImageidGet({
@@ -64278,8 +64310,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @DELETE(
-    path:
-        '/rentalinventory/{inventoryid}/sethistory/{documentid}/image/{imageid}',
+    path: '/rentalinventory/{inventoryid}/sethistory/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<bool>>
   _rentalinventoryInventoryidSethistoryDocumentidImageImageidDelete({
@@ -64370,8 +64401,7 @@ abstract class Home extends ChopperService {
   ///@param inventoryid Unique identifier
   ///@param documentid Unique identifier
   @POST(
-    path:
-        '/rentalinventory/{inventoryid}/sethistory/{documentid}/imageformupload',
+    path: '/rentalinventory/{inventoryid}/sethistory/{documentid}/imageformupload',
     optionalBody: true,
   )
   @Multipart()
@@ -67065,8 +67095,7 @@ abstract class Home extends ChopperService {
   ///@param pageno The page number of the result set, starting from page 1.
   ///@param pagesize The number of records per page of the result set.
   @GET(
-    path:
-        '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/thumbnails',
+    path: '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/thumbnails',
   )
   Future<
     chopper.Response<FwStandardGridsAppDocumentGetDocumentThumbnailsResponse>
@@ -67116,8 +67145,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @GET(
-    path:
-        '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/image/{imageid}',
+    path: '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<FwStandardGridsAppDocumentGetDocumentImageResponse>>
   _rentalinventoryInventoryidWallimagehistoryDocumentidImageImageidGet({
@@ -67159,8 +67187,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @DELETE(
-    path:
-        '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/image/{imageid}',
+    path: '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<bool>>
   _rentalinventoryInventoryidWallimagehistoryDocumentidImageImageidDelete({
@@ -67251,8 +67278,7 @@ abstract class Home extends ChopperService {
   ///@param inventoryid Unique identifier
   ///@param documentid Unique identifier
   @POST(
-    path:
-        '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/imageformupload',
+    path: '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/imageformupload',
     optionalBody: true,
   )
   @Multipart()
@@ -67424,8 +67450,7 @@ abstract class Home extends ChopperService {
   ///@param inventoryid Unique identifier
   ///@param documentid Unique identifier
   @PUT(
-    path:
-        '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/fileformupload',
+    path: '/rentalinventory/{inventoryid}/wallimagehistory/{documentid}/fileformupload',
     optionalBody: true,
   )
   @Multipart()
@@ -68611,6 +68636,43 @@ abstract class Home extends ChopperService {
   });
 
   ///
+  Future<
+    chopper.Response<WebApiModulesInventoryRepairMassRetireRepairItemsResponse>
+  >
+  repairMassretireitemsPost({
+    required WebApiModulesInventoryRepairMassRetireRepairItemsRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesInventoryRepairMassRetireRepairItemsResponse,
+      () => WebApiModulesInventoryRepairMassRetireRepairItemsResponse
+          .fromJsonFactory,
+    );
+
+    return _repairMassretireitemsPost(body: body);
+  }
+
+  ///
+  @POST(path: '/repair/massretireitems', optionalBody: true)
+  Future<
+    chopper.Response<WebApiModulesInventoryRepairMassRetireRepairItemsResponse>
+  >
+  _repairMassretireitemsPost({
+    @Body()
+    required WebApiModulesInventoryRepairMassRetireRepairItemsRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   ///@param id
   Future<
     chopper.Response<
@@ -68679,6 +68741,98 @@ abstract class Home extends ChopperService {
   >
   _repairIdCreatelossanddamageorderPost({
     @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse
+    >
+  >
+  repairIdAddtolossanddamageorderPost({
+    required String? id,
+    required WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse,
+      () =>
+          WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse
+              .fromJsonFactory,
+    );
+
+    return _repairIdAddtolossanddamageorderPost(id: id, body: body);
+  }
+
+  ///
+  ///@param id
+  @POST(path: '/repair/{id}/addtolossanddamageorder', optionalBody: true)
+  Future<
+    chopper.Response<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse
+    >
+  >
+  _repairIdAddtolossanddamageorderPost({
+    @Path('id') required String? id,
+    @Body()
+    required WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest?
+    body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+    >
+  >
+  repairCreatelossanddamageordersPost({
+    required WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse,
+      () =>
+          WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+              .fromJsonFactory,
+    );
+
+    return _repairCreatelossanddamageordersPost(body: body);
+  }
+
+  ///
+  @POST(path: '/repair/createlossanddamageorders', optionalBody: true)
+  Future<
+    chopper.Response<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+    >
+  >
+  _repairCreatelossanddamageordersPost({
+    @Body()
+    required WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest?
+    body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -68852,6 +69006,37 @@ abstract class Home extends ChopperService {
   @POST(path: '/repair/validatedamageorder/browse', optionalBody: true)
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   _repairValidatedamageorderBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  repairValidatelossanddamageorderBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _repairValidatelossanddamageorderBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/repair/validatelossanddamageorder/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _repairValidatelossanddamageorderBrowsePost({
     @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -74721,8 +74906,7 @@ abstract class Home extends ChopperService {
   ///@param pageno The page number of the result set, starting from page 1.
   ///@param pagesize The number of records per page of the result set.
   @GET(
-    path:
-        '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/thumbnails',
+    path: '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/thumbnails',
   )
   Future<
     chopper.Response<FwStandardGridsAppDocumentGetDocumentThumbnailsResponse>
@@ -74772,8 +74956,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @GET(
-    path:
-        '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/image/{imageid}',
+    path: '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<FwStandardGridsAppDocumentGetDocumentImageResponse>>
   _setimagehistoryInventoryidSetimagehistoryitemDocumentidImageImageidGet({
@@ -74815,8 +74998,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @DELETE(
-    path:
-        '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/image/{imageid}',
+    path: '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<bool>>
   _setimagehistoryInventoryidSetimagehistoryitemDocumentidImageImageidDelete({
@@ -74908,8 +75090,7 @@ abstract class Home extends ChopperService {
   ///@param inventoryid Unique identifier
   ///@param documentid Unique identifier
   @POST(
-    path:
-        '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/imageformupload',
+    path: '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/imageformupload',
     optionalBody: true,
   )
   @Multipart()
@@ -75084,8 +75265,7 @@ abstract class Home extends ChopperService {
   ///@param inventoryid Unique identifier
   ///@param documentid Unique identifier
   @PUT(
-    path:
-        '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/fileformupload',
+    path: '/setimagehistory/{inventoryid}/setimagehistoryitem/{documentid}/fileformupload',
     optionalBody: true,
   )
   @Multipart()
@@ -76696,37 +76876,6 @@ abstract class Home extends ChopperService {
   Future<chopper.Response<WebApiModulesWarehouseCheckInSwapResponse>>
   _transferinCheckinswapsGet({
     @Query('contractid') String? contractid,
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["TransferIn"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
-  transferinValidateorderBrowsePost({
-    required FwStandardModelsBrowseRequest? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      FwStandardSqlServerFwJsonDataTable,
-      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
-    );
-
-    return _transferinValidateorderBrowsePost(body: body);
-  }
-
-  ///
-  @POST(path: '/transferin/validateorder/browse', optionalBody: true)
-  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
-  _transferinValidateorderBrowsePost({
-    @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -80955,8 +81104,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @GET(
-    path:
-        '/vendorinvoice/{vendorinvoiceid}/document/{documentid}/image/{imageid}',
+    path: '/vendorinvoice/{vendorinvoiceid}/document/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<FwStandardGridsAppDocumentGetDocumentImageResponse>>
   _vendorinvoiceVendorinvoiceidDocumentDocumentidImageImageidGet({
@@ -80998,8 +81146,7 @@ abstract class Home extends ChopperService {
   ///@param documentid Unique identifier
   ///@param imageid Unique identifier
   @DELETE(
-    path:
-        '/vendorinvoice/{vendorinvoiceid}/document/{documentid}/image/{imageid}',
+    path: '/vendorinvoice/{vendorinvoiceid}/document/{documentid}/image/{imageid}',
   )
   Future<chopper.Response<bool>>
   _vendorinvoiceVendorinvoiceidDocumentDocumentidImageImageidDelete({
@@ -81090,8 +81237,7 @@ abstract class Home extends ChopperService {
   ///@param vendorinvoiceid Unique identifier
   ///@param documentid Unique identifier
   @POST(
-    path:
-        '/vendorinvoice/{vendorinvoiceid}/document/{documentid}/imageformupload',
+    path: '/vendorinvoice/{vendorinvoiceid}/document/{documentid}/imageformupload',
     optionalBody: true,
   )
   @Multipart()
@@ -83258,68 +83404,6 @@ extension $FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResu
   copyWithWrapped({Wrapped<String?>? downloadUrl}) {
     return FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult(
       downloadUrl: (downloadUrl != null ? downloadUrl.value : this.downloadUrl),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class FwCoreControllersGetServerUtcDateTimeResponse {
-  const FwCoreControllersGetServerUtcDateTimeResponse({this.serverUtcDateTime});
-
-  factory FwCoreControllersGetServerUtcDateTimeResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$FwCoreControllersGetServerUtcDateTimeResponseFromJson(json);
-
-  static const toJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson;
-  Map<String, dynamic> toJson() =>
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson(this);
-
-  @JsonKey(name: 'ServerUtcDateTime', includeIfNull: false)
-  final DateTime? serverUtcDateTime;
-  static const fromJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
-    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.serverUtcDateTime,
-          serverUtcDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(serverUtcDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $FwCoreControllersGetServerUtcDateTimeResponseExtension
-    on FwCoreControllersGetServerUtcDateTimeResponse {
-  FwCoreControllersGetServerUtcDateTimeResponse copyWith({
-    DateTime? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: serverUtcDateTime ?? this.serverUtcDateTime,
-    );
-  }
-
-  FwCoreControllersGetServerUtcDateTimeResponse copyWithWrapped({
-    Wrapped<DateTime?>? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: (serverUtcDateTime != null
-          ? serverUtcDateTime.value
-          : this.serverUtcDateTime),
     );
   }
 }
@@ -119842,6 +119926,77 @@ extension $WebApiModulesAgentDealNoteDealNoteExtension
 }
 
 @JsonSerializable(explicitToJson: true)
+class WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest {
+  const WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest({
+    required this.lossAndDamageOrderId,
+  });
+
+  factory WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequestFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequestToJson(
+        this,
+      );
+
+  @JsonKey(name: 'LossAndDamageOrderId', includeIfNull: false)
+  final String lossAndDamageOrderId;
+  static const fromJsonFactory =
+      _$WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest) {
+      return false;
+    }
+    if (!(identical(other.lossAndDamageOrderId, lossAndDamageOrderId) ||
+        const DeepCollectionEquality().equals(
+          other.lossAndDamageOrderId,
+          lossAndDamageOrderId,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(lossAndDamageOrderId) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequestExtension
+    on WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest {
+  WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest copyWith({
+    String? lossAndDamageOrderId,
+  }) {
+    return WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest(
+      lossAndDamageOrderId: lossAndDamageOrderId ?? this.lossAndDamageOrderId,
+    );
+  }
+
+  WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest
+  copyWithWrapped({Wrapped<String>? lossAndDamageOrderId}) {
+    return WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest(
+      lossAndDamageOrderId: (lossAndDamageOrderId != null
+          ? lossAndDamageOrderId.value
+          : this.lossAndDamageOrderId),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesAgentLossAndDamageCompleteLossAndDamageSessionRequest {
   const WebApiModulesAgentLossAndDamageCompleteLossAndDamageSessionRequest({
     this.sourceOrderId,
@@ -120034,6 +120189,100 @@ extension $WebApiModulesAgentLossAndDamageCompleteLossAndDamageSessionResponseEx
 }
 
 @JsonSerializable(explicitToJson: true)
+class WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError {
+  const WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError({
+    this.repairId,
+    this.repairNumber,
+    this.msg,
+  });
+
+  factory WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairErrorFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairErrorToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairErrorToJson(
+        this,
+      );
+
+  @JsonKey(name: 'RepairId', includeIfNull: false)
+  final String? repairId;
+  @JsonKey(name: 'RepairNumber', includeIfNull: false)
+  final String? repairNumber;
+  @JsonKey(name: 'msg', includeIfNull: false)
+  final String? msg;
+  static const fromJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairErrorFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError) {
+      return false;
+    }
+    if (!(identical(other.repairId, repairId) ||
+        const DeepCollectionEquality().equals(other.repairId, repairId))) {
+      return false;
+    }
+    if (!(identical(other.repairNumber, repairNumber) ||
+        const DeepCollectionEquality().equals(
+          other.repairNumber,
+          repairNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.msg, msg) ||
+        const DeepCollectionEquality().equals(other.msg, msg))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(repairId) ^
+      const DeepCollectionEquality().hash(repairNumber) ^
+      const DeepCollectionEquality().hash(msg) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairErrorExtension
+    on WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError {
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+  copyWith({String? repairId, String? repairNumber, String? msg}) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError(
+      repairId: repairId ?? this.repairId,
+      repairNumber: repairNumber ?? this.repairNumber,
+      msg: msg ?? this.msg,
+    );
+  }
+
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+  copyWithWrapped({
+    Wrapped<String?>? repairId,
+    Wrapped<String?>? repairNumber,
+    Wrapped<String?>? msg,
+  }) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError(
+      repairId: (repairId != null ? repairId.value : this.repairId),
+      repairNumber: (repairNumber != null
+          ? repairNumber.value
+          : this.repairNumber),
+      msg: (msg != null ? msg.value : this.msg),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse {
   const WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse({
     this.status,
@@ -120134,6 +120383,350 @@ extension $WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResp
       success: (success != null ? success.value : this.success),
       msg: (msg != null ? msg.value : this.msg),
       order: (order != null ? order.value : this.order),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary {
+  const WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary({
+    this.orderId,
+    this.orderNumber,
+    this.orderDescription,
+    this.dealId,
+    this.deal,
+    this.repairIds,
+  });
+
+  factory WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummaryFromJson(
+    json,
+  );
+
+  static const toJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummaryToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummaryToJson(
+        this,
+      );
+
+  @JsonKey(name: 'OrderId', includeIfNull: false)
+  final String? orderId;
+  @JsonKey(name: 'OrderNumber', includeIfNull: false)
+  final String? orderNumber;
+  @JsonKey(name: 'OrderDescription', includeIfNull: false)
+  final String? orderDescription;
+  @JsonKey(name: 'DealId', includeIfNull: false)
+  final String? dealId;
+  @JsonKey(name: 'Deal', includeIfNull: false)
+  final String? deal;
+  @JsonKey(name: 'RepairIds', includeIfNull: false, defaultValue: <String>[])
+  final List<String>? repairIds;
+  static const fromJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummaryFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary) {
+      return false;
+    }
+    if (!(identical(other.orderId, orderId) ||
+        const DeepCollectionEquality().equals(other.orderId, orderId))) {
+      return false;
+    }
+    if (!(identical(other.orderNumber, orderNumber) ||
+        const DeepCollectionEquality().equals(
+          other.orderNumber,
+          orderNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.orderDescription, orderDescription) ||
+        const DeepCollectionEquality().equals(
+          other.orderDescription,
+          orderDescription,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.dealId, dealId) ||
+        const DeepCollectionEquality().equals(other.dealId, dealId))) {
+      return false;
+    }
+    if (!(identical(other.deal, deal) ||
+        const DeepCollectionEquality().equals(other.deal, deal))) {
+      return false;
+    }
+    if (!(identical(other.repairIds, repairIds) ||
+        const DeepCollectionEquality().equals(other.repairIds, repairIds))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(orderId) ^
+      const DeepCollectionEquality().hash(orderNumber) ^
+      const DeepCollectionEquality().hash(orderDescription) ^
+      const DeepCollectionEquality().hash(dealId) ^
+      const DeepCollectionEquality().hash(deal) ^
+      const DeepCollectionEquality().hash(repairIds) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummaryExtension
+    on WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary {
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary copyWith({
+    String? orderId,
+    String? orderNumber,
+    String? orderDescription,
+    String? dealId,
+    String? deal,
+    List<String>? repairIds,
+  }) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary(
+      orderId: orderId ?? this.orderId,
+      orderNumber: orderNumber ?? this.orderNumber,
+      orderDescription: orderDescription ?? this.orderDescription,
+      dealId: dealId ?? this.dealId,
+      deal: deal ?? this.deal,
+      repairIds: repairIds ?? this.repairIds,
+    );
+  }
+
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary
+  copyWithWrapped({
+    Wrapped<String?>? orderId,
+    Wrapped<String?>? orderNumber,
+    Wrapped<String?>? orderDescription,
+    Wrapped<String?>? dealId,
+    Wrapped<String?>? deal,
+    Wrapped<List<String>?>? repairIds,
+  }) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary(
+      orderId: (orderId != null ? orderId.value : this.orderId),
+      orderNumber: (orderNumber != null ? orderNumber.value : this.orderNumber),
+      orderDescription: (orderDescription != null
+          ? orderDescription.value
+          : this.orderDescription),
+      dealId: (dealId != null ? dealId.value : this.dealId),
+      deal: (deal != null ? deal.value : this.deal),
+      repairIds: (repairIds != null ? repairIds.value : this.repairIds),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest {
+  const WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest({
+    required this.repairIds,
+  });
+
+  factory WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequestFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequestToJson(
+        this,
+      );
+
+  @JsonKey(name: 'RepairIds', includeIfNull: false, defaultValue: <String>[])
+  final List<String> repairIds;
+  static const fromJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest) {
+      return false;
+    }
+    if (!(identical(other.repairIds, repairIds) ||
+        const DeepCollectionEquality().equals(other.repairIds, repairIds))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(repairIds) ^ runtimeType.hashCode;
+}
+
+extension $WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequestExtension
+    on WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest {
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest
+  copyWith({List<String>? repairIds}) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest(
+      repairIds: repairIds ?? this.repairIds,
+    );
+  }
+
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest
+  copyWithWrapped({Wrapped<List<String>>? repairIds}) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest(
+      repairIds: (repairIds != null ? repairIds.value : this.repairIds),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse {
+  const WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse({
+    this.status,
+    this.success,
+    this.msg,
+    this.orders,
+    this.errors,
+  });
+
+  factory WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponseFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponseToJson(
+        this,
+      );
+
+  @JsonKey(name: 'status', includeIfNull: false)
+  final int? status;
+  @JsonKey(name: 'success', includeIfNull: false)
+  final bool? success;
+  @JsonKey(name: 'msg', includeIfNull: false)
+  final String? msg;
+  @JsonKey(
+    name: 'Orders',
+    includeIfNull: false,
+    defaultValue:
+        <WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary>[],
+  )
+  final List<WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary>?
+  orders;
+  @JsonKey(
+    name: 'Errors',
+    includeIfNull: false,
+    defaultValue:
+        <
+          WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+        >[],
+  )
+  final List<
+    WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+  >?
+  errors;
+  static const fromJsonFactory =
+      _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse) {
+      return false;
+    }
+    if (!(identical(other.status, status) ||
+        const DeepCollectionEquality().equals(other.status, status))) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.msg, msg) ||
+        const DeepCollectionEquality().equals(other.msg, msg))) {
+      return false;
+    }
+    if (!(identical(other.orders, orders) ||
+        const DeepCollectionEquality().equals(other.orders, orders))) {
+      return false;
+    }
+    if (!(identical(other.errors, errors) ||
+        const DeepCollectionEquality().equals(other.errors, errors))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(success) ^
+      const DeepCollectionEquality().hash(msg) ^
+      const DeepCollectionEquality().hash(orders) ^
+      const DeepCollectionEquality().hash(errors) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponseExtension
+    on WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse {
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+  copyWith({
+    int? status,
+    bool? success,
+    String? msg,
+    List<WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary>?
+    orders,
+    List<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+    >?
+    errors,
+  }) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse(
+      status: status ?? this.status,
+      success: success ?? this.success,
+      msg: msg ?? this.msg,
+      orders: orders ?? this.orders,
+      errors: errors ?? this.errors,
+    );
+  }
+
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+  copyWithWrapped({
+    Wrapped<int?>? status,
+    Wrapped<bool?>? success,
+    Wrapped<String?>? msg,
+    Wrapped<
+      List<WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary>?
+    >?
+    orders,
+    Wrapped<
+      List<
+        WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+      >?
+    >?
+    errors,
+  }) {
+    return WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse(
+      status: (status != null ? status.value : this.status),
+      success: (success != null ? success.value : this.success),
+      msg: (msg != null ? msg.value : this.msg),
+      orders: (orders != null ? orders.value : this.orders),
+      errors: (errors != null ? errors.value : this.errors),
     );
   }
 }
@@ -121062,6 +121655,87 @@ extension $WebApiModulesAgentOrderApplyTemplateResponseExtension
       status: (status != null ? status.value : this.status),
       success: (success != null ? success.value : this.success),
       msg: (msg != null ? msg.value : this.msg),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesAgentOrderCancelQuoteOrderRequest {
+  const WebApiModulesAgentOrderCancelQuoteOrderRequest({
+    this.cancelReasonId,
+    this.cancelReasonNote,
+  });
+
+  factory WebApiModulesAgentOrderCancelQuoteOrderRequest.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiModulesAgentOrderCancelQuoteOrderRequestFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiModulesAgentOrderCancelQuoteOrderRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesAgentOrderCancelQuoteOrderRequestToJson(this);
+
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReasonNote', includeIfNull: false)
+  final String? cancelReasonNote;
+  static const fromJsonFactory =
+      _$WebApiModulesAgentOrderCancelQuoteOrderRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesAgentOrderCancelQuoteOrderRequest) return false;
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonNote, cancelReasonNote) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonNote,
+          cancelReasonNote,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReasonNote) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesAgentOrderCancelQuoteOrderRequestExtension
+    on WebApiModulesAgentOrderCancelQuoteOrderRequest {
+  WebApiModulesAgentOrderCancelQuoteOrderRequest copyWith({
+    String? cancelReasonId,
+    String? cancelReasonNote,
+  }) {
+    return WebApiModulesAgentOrderCancelQuoteOrderRequest(
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReasonNote: cancelReasonNote ?? this.cancelReasonNote,
+    );
+  }
+
+  WebApiModulesAgentOrderCancelQuoteOrderRequest copyWithWrapped({
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReasonNote,
+  }) {
+    return WebApiModulesAgentOrderCancelQuoteOrderRequest(
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReasonNote: (cancelReasonNote != null
+          ? cancelReasonNote.value
+          : this.cancelReasonNote),
     );
   }
 }
@@ -123688,6 +124362,9 @@ class WebApiModulesAgentOrderGetOrderResponse {
     this.totalTax,
     this.noCharge,
     this.noChargeReason,
+    this.cancelReasonId,
+    this.cancelReason,
+    this.cancelReasonNote,
     this.printIssuedToAddressFrom,
     this.issuedToName,
     this.issuedToAttention,
@@ -124372,6 +125049,12 @@ class WebApiModulesAgentOrderGetOrderResponse {
   final bool? noCharge;
   @JsonKey(name: 'NoChargeReason', includeIfNull: false)
   final String? noChargeReason;
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReason', includeIfNull: false)
+  final String? cancelReason;
+  @JsonKey(name: 'CancelReasonNote', includeIfNull: false)
+  final String? cancelReasonNote;
   @JsonKey(name: 'PrintIssuedToAddressFrom', includeIfNull: false)
   final String? printIssuedToAddressFrom;
   @JsonKey(name: 'IssuedToName', includeIfNull: false)
@@ -126051,6 +126734,27 @@ class WebApiModulesAgentOrderGetOrderResponse {
         const DeepCollectionEquality().equals(
           other.noChargeReason,
           noChargeReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReason, cancelReason) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReason,
+          cancelReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonNote, cancelReasonNote) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonNote,
+          cancelReasonNote,
         ))) {
       return false;
     }
@@ -129031,6 +129735,9 @@ class WebApiModulesAgentOrderGetOrderResponse {
       const DeepCollectionEquality().hash(totalTax) ^
       const DeepCollectionEquality().hash(noCharge) ^
       const DeepCollectionEquality().hash(noChargeReason) ^
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReason) ^
+      const DeepCollectionEquality().hash(cancelReasonNote) ^
       const DeepCollectionEquality().hash(printIssuedToAddressFrom) ^
       const DeepCollectionEquality().hash(issuedToName) ^
       const DeepCollectionEquality().hash(issuedToAttention) ^
@@ -129579,6 +130286,9 @@ extension $WebApiModulesAgentOrderGetOrderResponseExtension
     double? totalTax,
     bool? noCharge,
     String? noChargeReason,
+    String? cancelReasonId,
+    String? cancelReason,
+    String? cancelReasonNote,
     String? printIssuedToAddressFrom,
     String? issuedToName,
     String? issuedToAttention,
@@ -130127,6 +130837,9 @@ extension $WebApiModulesAgentOrderGetOrderResponseExtension
       totalTax: totalTax ?? this.totalTax,
       noCharge: noCharge ?? this.noCharge,
       noChargeReason: noChargeReason ?? this.noChargeReason,
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReason: cancelReason ?? this.cancelReason,
+      cancelReasonNote: cancelReasonNote ?? this.cancelReasonNote,
       printIssuedToAddressFrom:
           printIssuedToAddressFrom ?? this.printIssuedToAddressFrom,
       issuedToName: issuedToName ?? this.issuedToName,
@@ -130844,6 +131557,9 @@ extension $WebApiModulesAgentOrderGetOrderResponseExtension
     Wrapped<double?>? totalTax,
     Wrapped<bool?>? noCharge,
     Wrapped<String?>? noChargeReason,
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReason,
+    Wrapped<String?>? cancelReasonNote,
     Wrapped<String?>? printIssuedToAddressFrom,
     Wrapped<String?>? issuedToName,
     Wrapped<String?>? issuedToAttention,
@@ -131539,6 +132255,15 @@ extension $WebApiModulesAgentOrderGetOrderResponseExtension
       noChargeReason: (noChargeReason != null
           ? noChargeReason.value
           : this.noChargeReason),
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReason: (cancelReason != null
+          ? cancelReason.value
+          : this.cancelReason),
+      cancelReasonNote: (cancelReasonNote != null
+          ? cancelReasonNote.value
+          : this.cancelReasonNote),
       printIssuedToAddressFrom: (printIssuedToAddressFrom != null
           ? printIssuedToAddressFrom.value
           : this.printIssuedToAddressFrom),
@@ -133527,6 +134252,9 @@ class WebApiModulesAgentOrderOrder {
     this.totalTax,
     this.noCharge,
     this.noChargeReason,
+    this.cancelReasonId,
+    this.cancelReason,
+    this.cancelReasonNote,
     this.printIssuedToAddressFrom,
     this.issuedToName,
     this.issuedToAttention,
@@ -134208,6 +134936,12 @@ class WebApiModulesAgentOrderOrder {
   final bool? noCharge;
   @JsonKey(name: 'NoChargeReason', includeIfNull: false)
   final String? noChargeReason;
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReason', includeIfNull: false)
+  final String? cancelReason;
+  @JsonKey(name: 'CancelReasonNote', includeIfNull: false)
+  final String? cancelReasonNote;
   @JsonKey(name: 'PrintIssuedToAddressFrom', includeIfNull: false)
   final String? printIssuedToAddressFrom;
   @JsonKey(name: 'IssuedToName', includeIfNull: false)
@@ -135880,6 +136614,27 @@ class WebApiModulesAgentOrderOrder {
         const DeepCollectionEquality().equals(
           other.noChargeReason,
           noChargeReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReason, cancelReason) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReason,
+          cancelReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonNote, cancelReasonNote) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonNote,
+          cancelReasonNote,
         ))) {
       return false;
     }
@@ -138856,6 +139611,9 @@ class WebApiModulesAgentOrderOrder {
       const DeepCollectionEquality().hash(totalTax) ^
       const DeepCollectionEquality().hash(noCharge) ^
       const DeepCollectionEquality().hash(noChargeReason) ^
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReason) ^
+      const DeepCollectionEquality().hash(cancelReasonNote) ^
       const DeepCollectionEquality().hash(printIssuedToAddressFrom) ^
       const DeepCollectionEquality().hash(issuedToName) ^
       const DeepCollectionEquality().hash(issuedToAttention) ^
@@ -139403,6 +140161,9 @@ extension $WebApiModulesAgentOrderOrderExtension
     double? totalTax,
     bool? noCharge,
     String? noChargeReason,
+    String? cancelReasonId,
+    String? cancelReason,
+    String? cancelReasonNote,
     String? printIssuedToAddressFrom,
     String? issuedToName,
     String? issuedToAttention,
@@ -139950,6 +140711,9 @@ extension $WebApiModulesAgentOrderOrderExtension
       totalTax: totalTax ?? this.totalTax,
       noCharge: noCharge ?? this.noCharge,
       noChargeReason: noChargeReason ?? this.noChargeReason,
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReason: cancelReason ?? this.cancelReason,
+      cancelReasonNote: cancelReasonNote ?? this.cancelReasonNote,
       printIssuedToAddressFrom:
           printIssuedToAddressFrom ?? this.printIssuedToAddressFrom,
       issuedToName: issuedToName ?? this.issuedToName,
@@ -140666,6 +141430,9 @@ extension $WebApiModulesAgentOrderOrderExtension
     Wrapped<double?>? totalTax,
     Wrapped<bool?>? noCharge,
     Wrapped<String?>? noChargeReason,
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReason,
+    Wrapped<String?>? cancelReasonNote,
     Wrapped<String?>? printIssuedToAddressFrom,
     Wrapped<String?>? issuedToName,
     Wrapped<String?>? issuedToAttention,
@@ -141360,6 +142127,15 @@ extension $WebApiModulesAgentOrderOrderExtension
       noChargeReason: (noChargeReason != null
           ? noChargeReason.value
           : this.noChargeReason),
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReason: (cancelReason != null
+          ? cancelReason.value
+          : this.cancelReason),
+      cancelReasonNote: (cancelReasonNote != null
+          ? cancelReasonNote.value
+          : this.cancelReasonNote),
       printIssuedToAddressFrom: (printIssuedToAddressFrom != null
           ? printIssuedToAddressFrom.value
           : this.printIssuedToAddressFrom),
@@ -142558,6 +143334,9 @@ class WebApiModulesAgentOrderOrderBase {
     this.totalTax,
     this.noCharge,
     this.noChargeReason,
+    this.cancelReasonId,
+    this.cancelReason,
+    this.cancelReasonNote,
     this.printIssuedToAddressFrom,
     this.issuedToName,
     this.issuedToAttention,
@@ -143219,6 +143998,12 @@ class WebApiModulesAgentOrderOrderBase {
   final bool? noCharge;
   @JsonKey(name: 'NoChargeReason', includeIfNull: false)
   final String? noChargeReason;
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReason', includeIfNull: false)
+  final String? cancelReason;
+  @JsonKey(name: 'CancelReasonNote', includeIfNull: false)
+  final String? cancelReasonNote;
   @JsonKey(name: 'PrintIssuedToAddressFrom', includeIfNull: false)
   final String? printIssuedToAddressFrom;
   @JsonKey(name: 'IssuedToName', includeIfNull: false)
@@ -144817,6 +145602,27 @@ class WebApiModulesAgentOrderOrderBase {
         const DeepCollectionEquality().equals(
           other.noChargeReason,
           noChargeReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReason, cancelReason) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReason,
+          cancelReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonNote, cancelReasonNote) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonNote,
+          cancelReasonNote,
         ))) {
       return false;
     }
@@ -147782,6 +148588,9 @@ class WebApiModulesAgentOrderOrderBase {
       const DeepCollectionEquality().hash(totalTax) ^
       const DeepCollectionEquality().hash(noCharge) ^
       const DeepCollectionEquality().hash(noChargeReason) ^
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReason) ^
+      const DeepCollectionEquality().hash(cancelReasonNote) ^
       const DeepCollectionEquality().hash(printIssuedToAddressFrom) ^
       const DeepCollectionEquality().hash(issuedToName) ^
       const DeepCollectionEquality().hash(issuedToAttention) ^
@@ -148318,6 +149127,9 @@ extension $WebApiModulesAgentOrderOrderBaseExtension
     double? totalTax,
     bool? noCharge,
     String? noChargeReason,
+    String? cancelReasonId,
+    String? cancelReason,
+    String? cancelReasonNote,
     String? printIssuedToAddressFrom,
     String? issuedToName,
     String? issuedToAttention,
@@ -148850,6 +149662,9 @@ extension $WebApiModulesAgentOrderOrderBaseExtension
       totalTax: totalTax ?? this.totalTax,
       noCharge: noCharge ?? this.noCharge,
       noChargeReason: noChargeReason ?? this.noChargeReason,
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReason: cancelReason ?? this.cancelReason,
+      cancelReasonNote: cancelReasonNote ?? this.cancelReasonNote,
       printIssuedToAddressFrom:
           printIssuedToAddressFrom ?? this.printIssuedToAddressFrom,
       issuedToName: issuedToName ?? this.issuedToName,
@@ -149555,6 +150370,9 @@ extension $WebApiModulesAgentOrderOrderBaseExtension
     Wrapped<double?>? totalTax,
     Wrapped<bool?>? noCharge,
     Wrapped<String?>? noChargeReason,
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReason,
+    Wrapped<String?>? cancelReasonNote,
     Wrapped<String?>? printIssuedToAddressFrom,
     Wrapped<String?>? issuedToName,
     Wrapped<String?>? issuedToAttention,
@@ -150223,6 +151041,15 @@ extension $WebApiModulesAgentOrderOrderBaseExtension
       noChargeReason: (noChargeReason != null
           ? noChargeReason.value
           : this.noChargeReason),
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReason: (cancelReason != null
+          ? cancelReason.value
+          : this.cancelReason),
+      cancelReasonNote: (cancelReasonNote != null
+          ? cancelReasonNote.value
+          : this.cancelReasonNote),
       printIssuedToAddressFrom: (printIssuedToAddressFrom != null
           ? printIssuedToAddressFrom.value
           : this.printIssuedToAddressFrom),
@@ -160657,6 +161484,7 @@ extension $WebApiModulesAgentOrderItemOrderItemExtension
 @JsonSerializable(explicitToJson: true)
 class WebApiModulesAgentOrderItemOrderItemDefaultRequest {
   const WebApiModulesAgentOrderItemOrderItemDefaultRequest({
+    this.order,
     this.inventoryId,
     this.classification,
     this.recType,
@@ -160700,6 +161528,8 @@ class WebApiModulesAgentOrderItemOrderItemDefaultRequest {
   Map<String, dynamic> toJson() =>
       _$WebApiModulesAgentOrderItemOrderItemDefaultRequestToJson(this);
 
+  @JsonKey(name: 'Order', includeIfNull: false)
+  final dynamic order;
   @JsonKey(name: 'InventoryId', includeIfNull: false)
   final String? inventoryId;
   @JsonKey(name: 'Classification', includeIfNull: false)
@@ -160771,6 +161601,10 @@ class WebApiModulesAgentOrderItemOrderItemDefaultRequest {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! WebApiModulesAgentOrderItemOrderItemDefaultRequest) {
+      return false;
+    }
+    if (!(identical(other.order, order) ||
+        const DeepCollectionEquality().equals(other.order, order))) {
       return false;
     }
     if (!(identical(other.inventoryId, inventoryId) ||
@@ -160972,6 +161806,7 @@ class WebApiModulesAgentOrderItemOrderItemDefaultRequest {
 
   @override
   int get hashCode =>
+      const DeepCollectionEquality().hash(order) ^
       const DeepCollectionEquality().hash(inventoryId) ^
       const DeepCollectionEquality().hash(classification) ^
       const DeepCollectionEquality().hash(recType) ^
@@ -161010,6 +161845,7 @@ class WebApiModulesAgentOrderItemOrderItemDefaultRequest {
 extension $WebApiModulesAgentOrderItemOrderItemDefaultRequestExtension
     on WebApiModulesAgentOrderItemOrderItemDefaultRequest {
   WebApiModulesAgentOrderItemOrderItemDefaultRequest copyWith({
+    dynamic order,
     String? inventoryId,
     String? classification,
     String? recType,
@@ -161044,6 +161880,7 @@ extension $WebApiModulesAgentOrderItemOrderItemDefaultRequestExtension
     double? replacementCost,
   }) {
     return WebApiModulesAgentOrderItemOrderItemDefaultRequest(
+      order: order ?? this.order,
       inventoryId: inventoryId ?? this.inventoryId,
       classification: classification ?? this.classification,
       recType: recType ?? this.recType,
@@ -161081,6 +161918,7 @@ extension $WebApiModulesAgentOrderItemOrderItemDefaultRequestExtension
   }
 
   WebApiModulesAgentOrderItemOrderItemDefaultRequest copyWithWrapped({
+    Wrapped<dynamic>? order,
     Wrapped<String?>? inventoryId,
     Wrapped<String?>? classification,
     Wrapped<String?>? recType,
@@ -161115,6 +161953,7 @@ extension $WebApiModulesAgentOrderItemOrderItemDefaultRequestExtension
     Wrapped<double?>? replacementCost,
   }) {
     return WebApiModulesAgentOrderItemOrderItemDefaultRequest(
+      order: (order != null ? order.value : this.order),
       inventoryId: (inventoryId != null ? inventoryId.value : this.inventoryId),
       classification: (classification != null
           ? classification.value
@@ -195372,6 +196211,9 @@ class WebApiModulesAgentQuoteQuote {
     this.totalTax,
     this.noCharge,
     this.noChargeReason,
+    this.cancelReasonId,
+    this.cancelReason,
+    this.cancelReasonNote,
     this.printIssuedToAddressFrom,
     this.issuedToName,
     this.issuedToAttention,
@@ -196045,6 +196887,12 @@ class WebApiModulesAgentQuoteQuote {
   final bool? noCharge;
   @JsonKey(name: 'NoChargeReason', includeIfNull: false)
   final String? noChargeReason;
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReason', includeIfNull: false)
+  final String? cancelReason;
+  @JsonKey(name: 'CancelReasonNote', includeIfNull: false)
+  final String? cancelReasonNote;
   @JsonKey(name: 'PrintIssuedToAddressFrom', includeIfNull: false)
   final String? printIssuedToAddressFrom;
   @JsonKey(name: 'IssuedToName', includeIfNull: false)
@@ -197686,6 +198534,27 @@ class WebApiModulesAgentQuoteQuote {
         const DeepCollectionEquality().equals(
           other.noChargeReason,
           noChargeReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReason, cancelReason) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReason,
+          cancelReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonNote, cancelReasonNote) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonNote,
+          cancelReasonNote,
         ))) {
       return false;
     }
@@ -200658,6 +201527,9 @@ class WebApiModulesAgentQuoteQuote {
       const DeepCollectionEquality().hash(totalTax) ^
       const DeepCollectionEquality().hash(noCharge) ^
       const DeepCollectionEquality().hash(noChargeReason) ^
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReason) ^
+      const DeepCollectionEquality().hash(cancelReasonNote) ^
       const DeepCollectionEquality().hash(printIssuedToAddressFrom) ^
       const DeepCollectionEquality().hash(issuedToName) ^
       const DeepCollectionEquality().hash(issuedToAttention) ^
@@ -201201,6 +202073,9 @@ extension $WebApiModulesAgentQuoteQuoteExtension
     double? totalTax,
     bool? noCharge,
     String? noChargeReason,
+    String? cancelReasonId,
+    String? cancelReason,
+    String? cancelReasonNote,
     String? printIssuedToAddressFrom,
     String? issuedToName,
     String? issuedToAttention,
@@ -201741,6 +202616,9 @@ extension $WebApiModulesAgentQuoteQuoteExtension
       totalTax: totalTax ?? this.totalTax,
       noCharge: noCharge ?? this.noCharge,
       noChargeReason: noChargeReason ?? this.noChargeReason,
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReason: cancelReason ?? this.cancelReason,
+      cancelReasonNote: cancelReasonNote ?? this.cancelReasonNote,
       printIssuedToAddressFrom:
           printIssuedToAddressFrom ?? this.printIssuedToAddressFrom,
       issuedToName: issuedToName ?? this.issuedToName,
@@ -202453,6 +203331,9 @@ extension $WebApiModulesAgentQuoteQuoteExtension
     Wrapped<double?>? totalTax,
     Wrapped<bool?>? noCharge,
     Wrapped<String?>? noChargeReason,
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReason,
+    Wrapped<String?>? cancelReasonNote,
     Wrapped<String?>? printIssuedToAddressFrom,
     Wrapped<String?>? issuedToName,
     Wrapped<String?>? issuedToAttention,
@@ -203136,6 +204017,15 @@ extension $WebApiModulesAgentQuoteQuoteExtension
       noChargeReason: (noChargeReason != null
           ? noChargeReason.value
           : this.noChargeReason),
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReason: (cancelReason != null
+          ? cancelReason.value
+          : this.cancelReason),
+      cancelReasonNote: (cancelReasonNote != null
+          ? cancelReasonNote.value
+          : this.cancelReasonNote),
       printIssuedToAddressFrom: (printIssuedToAddressFrom != null
           ? printIssuedToAddressFrom.value
           : this.printIssuedToAddressFrom),
@@ -205488,6 +206378,7 @@ class WebApiModulesAgentScheduleBarCodeReservationEvent {
     this.resource,
     this.orderId,
     this.orderNumber,
+    this.orderType,
     this.rentalItemId,
     this.orderItemId,
     this.barCode,
@@ -205558,6 +206449,8 @@ class WebApiModulesAgentScheduleBarCodeReservationEvent {
   final String? orderId;
   @JsonKey(name: 'orderNumber', includeIfNull: false)
   final String? orderNumber;
+  @JsonKey(name: 'orderType', includeIfNull: false)
+  final String? orderType;
   @JsonKey(name: 'rentalItemId', includeIfNull: false)
   final String? rentalItemId;
   @JsonKey(name: 'orderItemId', includeIfNull: false)
@@ -205701,6 +206594,10 @@ class WebApiModulesAgentScheduleBarCodeReservationEvent {
           other.orderNumber,
           orderNumber,
         ))) {
+      return false;
+    }
+    if (!(identical(other.orderType, orderType) ||
+        const DeepCollectionEquality().equals(other.orderType, orderType))) {
       return false;
     }
     if (!(identical(other.rentalItemId, rentalItemId) ||
@@ -205861,6 +206758,7 @@ class WebApiModulesAgentScheduleBarCodeReservationEvent {
       const DeepCollectionEquality().hash(resource) ^
       const DeepCollectionEquality().hash(orderId) ^
       const DeepCollectionEquality().hash(orderNumber) ^
+      const DeepCollectionEquality().hash(orderType) ^
       const DeepCollectionEquality().hash(rentalItemId) ^
       const DeepCollectionEquality().hash(orderItemId) ^
       const DeepCollectionEquality().hash(barCode) ^
@@ -205909,6 +206807,7 @@ extension $WebApiModulesAgentScheduleBarCodeReservationEventExtension
     String? resource,
     String? orderId,
     String? orderNumber,
+    String? orderType,
     String? rentalItemId,
     String? orderItemId,
     String? barCode,
@@ -205953,6 +206852,7 @@ extension $WebApiModulesAgentScheduleBarCodeReservationEventExtension
       resource: resource ?? this.resource,
       orderId: orderId ?? this.orderId,
       orderNumber: orderNumber ?? this.orderNumber,
+      orderType: orderType ?? this.orderType,
       rentalItemId: rentalItemId ?? this.rentalItemId,
       orderItemId: orderItemId ?? this.orderItemId,
       barCode: barCode ?? this.barCode,
@@ -206000,6 +206900,7 @@ extension $WebApiModulesAgentScheduleBarCodeReservationEventExtension
     Wrapped<String?>? resource,
     Wrapped<String?>? orderId,
     Wrapped<String?>? orderNumber,
+    Wrapped<String?>? orderType,
     Wrapped<String?>? rentalItemId,
     Wrapped<String?>? orderItemId,
     Wrapped<String?>? barCode,
@@ -206050,6 +206951,7 @@ extension $WebApiModulesAgentScheduleBarCodeReservationEventExtension
       resource: (resource != null ? resource.value : this.resource),
       orderId: (orderId != null ? orderId.value : this.orderId),
       orderNumber: (orderNumber != null ? orderNumber.value : this.orderNumber),
+      orderType: (orderType != null ? orderType.value : this.orderType),
       rentalItemId: (rentalItemId != null
           ? rentalItemId.value
           : this.rentalItemId),
@@ -211738,6 +212640,19 @@ class WebApiModulesBillingBillingBilling {
     this.outsideSalesRepresentative,
     this.projectNumber,
     this.projectDescription,
+    this.taxOption,
+    this.tax,
+    this.rentalTax,
+    this.salesTax,
+    this.rentalSaleTax,
+    this.laborTax,
+    this.miscTax,
+    this.outDeliveryToAddress1,
+    this.outDeliveryToAddress2,
+    this.outDeliveryToCity,
+    this.outDeliveryToState,
+    this.outDeliveryToZipCode,
+    this.outDeliveryToCountry,
     this.orderNumberColor,
     this.descriptionColor,
     this.billingStopDateColor,
@@ -211920,6 +212835,32 @@ class WebApiModulesBillingBillingBilling {
   final String? projectNumber;
   @JsonKey(name: 'ProjectDescription', includeIfNull: false)
   final String? projectDescription;
+  @JsonKey(name: 'TaxOption', includeIfNull: false)
+  final String? taxOption;
+  @JsonKey(name: 'Tax', includeIfNull: false)
+  final double? tax;
+  @JsonKey(name: 'RentalTax', includeIfNull: false)
+  final double? rentalTax;
+  @JsonKey(name: 'SalesTax', includeIfNull: false)
+  final double? salesTax;
+  @JsonKey(name: 'RentalSaleTax', includeIfNull: false)
+  final double? rentalSaleTax;
+  @JsonKey(name: 'LaborTax', includeIfNull: false)
+  final double? laborTax;
+  @JsonKey(name: 'MiscTax', includeIfNull: false)
+  final double? miscTax;
+  @JsonKey(name: 'OutDeliveryToAddress1', includeIfNull: false)
+  final String? outDeliveryToAddress1;
+  @JsonKey(name: 'OutDeliveryToAddress2', includeIfNull: false)
+  final String? outDeliveryToAddress2;
+  @JsonKey(name: 'OutDeliveryToCity', includeIfNull: false)
+  final String? outDeliveryToCity;
+  @JsonKey(name: 'OutDeliveryToState', includeIfNull: false)
+  final String? outDeliveryToState;
+  @JsonKey(name: 'OutDeliveryToZipCode', includeIfNull: false)
+  final String? outDeliveryToZipCode;
+  @JsonKey(name: 'OutDeliveryToCountry', includeIfNull: false)
+  final String? outDeliveryToCountry;
   @JsonKey(name: 'OrderNumberColor', includeIfNull: false)
   final String? orderNumberColor;
   @JsonKey(name: 'DescriptionColor', includeIfNull: false)
@@ -212445,6 +213386,79 @@ class WebApiModulesBillingBillingBilling {
         ))) {
       return false;
     }
+    if (!(identical(other.taxOption, taxOption) ||
+        const DeepCollectionEquality().equals(other.taxOption, taxOption))) {
+      return false;
+    }
+    if (!(identical(other.tax, tax) ||
+        const DeepCollectionEquality().equals(other.tax, tax))) {
+      return false;
+    }
+    if (!(identical(other.rentalTax, rentalTax) ||
+        const DeepCollectionEquality().equals(other.rentalTax, rentalTax))) {
+      return false;
+    }
+    if (!(identical(other.salesTax, salesTax) ||
+        const DeepCollectionEquality().equals(other.salesTax, salesTax))) {
+      return false;
+    }
+    if (!(identical(other.rentalSaleTax, rentalSaleTax) ||
+        const DeepCollectionEquality().equals(
+          other.rentalSaleTax,
+          rentalSaleTax,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.laborTax, laborTax) ||
+        const DeepCollectionEquality().equals(other.laborTax, laborTax))) {
+      return false;
+    }
+    if (!(identical(other.miscTax, miscTax) ||
+        const DeepCollectionEquality().equals(other.miscTax, miscTax))) {
+      return false;
+    }
+    if (!(identical(other.outDeliveryToAddress1, outDeliveryToAddress1) ||
+        const DeepCollectionEquality().equals(
+          other.outDeliveryToAddress1,
+          outDeliveryToAddress1,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.outDeliveryToAddress2, outDeliveryToAddress2) ||
+        const DeepCollectionEquality().equals(
+          other.outDeliveryToAddress2,
+          outDeliveryToAddress2,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.outDeliveryToCity, outDeliveryToCity) ||
+        const DeepCollectionEquality().equals(
+          other.outDeliveryToCity,
+          outDeliveryToCity,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.outDeliveryToState, outDeliveryToState) ||
+        const DeepCollectionEquality().equals(
+          other.outDeliveryToState,
+          outDeliveryToState,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.outDeliveryToZipCode, outDeliveryToZipCode) ||
+        const DeepCollectionEquality().equals(
+          other.outDeliveryToZipCode,
+          outDeliveryToZipCode,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.outDeliveryToCountry, outDeliveryToCountry) ||
+        const DeepCollectionEquality().equals(
+          other.outDeliveryToCountry,
+          outDeliveryToCountry,
+        ))) {
+      return false;
+    }
     if (!(identical(other.orderNumberColor, orderNumberColor) ||
         const DeepCollectionEquality().equals(
           other.orderNumberColor,
@@ -212664,6 +213678,19 @@ class WebApiModulesBillingBillingBilling {
       const DeepCollectionEquality().hash(outsideSalesRepresentative) ^
       const DeepCollectionEquality().hash(projectNumber) ^
       const DeepCollectionEquality().hash(projectDescription) ^
+      const DeepCollectionEquality().hash(taxOption) ^
+      const DeepCollectionEquality().hash(tax) ^
+      const DeepCollectionEquality().hash(rentalTax) ^
+      const DeepCollectionEquality().hash(salesTax) ^
+      const DeepCollectionEquality().hash(rentalSaleTax) ^
+      const DeepCollectionEquality().hash(laborTax) ^
+      const DeepCollectionEquality().hash(miscTax) ^
+      const DeepCollectionEquality().hash(outDeliveryToAddress1) ^
+      const DeepCollectionEquality().hash(outDeliveryToAddress2) ^
+      const DeepCollectionEquality().hash(outDeliveryToCity) ^
+      const DeepCollectionEquality().hash(outDeliveryToState) ^
+      const DeepCollectionEquality().hash(outDeliveryToZipCode) ^
+      const DeepCollectionEquality().hash(outDeliveryToCountry) ^
       const DeepCollectionEquality().hash(orderNumberColor) ^
       const DeepCollectionEquality().hash(descriptionColor) ^
       const DeepCollectionEquality().hash(billingStopDateColor) ^
@@ -212767,6 +213794,19 @@ extension $WebApiModulesBillingBillingBillingExtension
     String? outsideSalesRepresentative,
     String? projectNumber,
     String? projectDescription,
+    String? taxOption,
+    double? tax,
+    double? rentalTax,
+    double? salesTax,
+    double? rentalSaleTax,
+    double? laborTax,
+    double? miscTax,
+    String? outDeliveryToAddress1,
+    String? outDeliveryToAddress2,
+    String? outDeliveryToCity,
+    String? outDeliveryToState,
+    String? outDeliveryToZipCode,
+    String? outDeliveryToCountry,
     String? orderNumberColor,
     String? descriptionColor,
     String? billingStopDateColor,
@@ -212876,6 +213916,21 @@ extension $WebApiModulesBillingBillingBillingExtension
           outsideSalesRepresentative ?? this.outsideSalesRepresentative,
       projectNumber: projectNumber ?? this.projectNumber,
       projectDescription: projectDescription ?? this.projectDescription,
+      taxOption: taxOption ?? this.taxOption,
+      tax: tax ?? this.tax,
+      rentalTax: rentalTax ?? this.rentalTax,
+      salesTax: salesTax ?? this.salesTax,
+      rentalSaleTax: rentalSaleTax ?? this.rentalSaleTax,
+      laborTax: laborTax ?? this.laborTax,
+      miscTax: miscTax ?? this.miscTax,
+      outDeliveryToAddress1:
+          outDeliveryToAddress1 ?? this.outDeliveryToAddress1,
+      outDeliveryToAddress2:
+          outDeliveryToAddress2 ?? this.outDeliveryToAddress2,
+      outDeliveryToCity: outDeliveryToCity ?? this.outDeliveryToCity,
+      outDeliveryToState: outDeliveryToState ?? this.outDeliveryToState,
+      outDeliveryToZipCode: outDeliveryToZipCode ?? this.outDeliveryToZipCode,
+      outDeliveryToCountry: outDeliveryToCountry ?? this.outDeliveryToCountry,
       orderNumberColor: orderNumberColor ?? this.orderNumberColor,
       descriptionColor: descriptionColor ?? this.descriptionColor,
       billingStopDateColor: billingStopDateColor ?? this.billingStopDateColor,
@@ -212979,6 +214034,19 @@ extension $WebApiModulesBillingBillingBillingExtension
     Wrapped<String?>? outsideSalesRepresentative,
     Wrapped<String?>? projectNumber,
     Wrapped<String?>? projectDescription,
+    Wrapped<String?>? taxOption,
+    Wrapped<double?>? tax,
+    Wrapped<double?>? rentalTax,
+    Wrapped<double?>? salesTax,
+    Wrapped<double?>? rentalSaleTax,
+    Wrapped<double?>? laborTax,
+    Wrapped<double?>? miscTax,
+    Wrapped<String?>? outDeliveryToAddress1,
+    Wrapped<String?>? outDeliveryToAddress2,
+    Wrapped<String?>? outDeliveryToCity,
+    Wrapped<String?>? outDeliveryToState,
+    Wrapped<String?>? outDeliveryToZipCode,
+    Wrapped<String?>? outDeliveryToCountry,
     Wrapped<String?>? orderNumberColor,
     Wrapped<String?>? descriptionColor,
     Wrapped<String?>? billingStopDateColor,
@@ -213167,6 +214235,33 @@ extension $WebApiModulesBillingBillingBillingExtension
       projectDescription: (projectDescription != null
           ? projectDescription.value
           : this.projectDescription),
+      taxOption: (taxOption != null ? taxOption.value : this.taxOption),
+      tax: (tax != null ? tax.value : this.tax),
+      rentalTax: (rentalTax != null ? rentalTax.value : this.rentalTax),
+      salesTax: (salesTax != null ? salesTax.value : this.salesTax),
+      rentalSaleTax: (rentalSaleTax != null
+          ? rentalSaleTax.value
+          : this.rentalSaleTax),
+      laborTax: (laborTax != null ? laborTax.value : this.laborTax),
+      miscTax: (miscTax != null ? miscTax.value : this.miscTax),
+      outDeliveryToAddress1: (outDeliveryToAddress1 != null
+          ? outDeliveryToAddress1.value
+          : this.outDeliveryToAddress1),
+      outDeliveryToAddress2: (outDeliveryToAddress2 != null
+          ? outDeliveryToAddress2.value
+          : this.outDeliveryToAddress2),
+      outDeliveryToCity: (outDeliveryToCity != null
+          ? outDeliveryToCity.value
+          : this.outDeliveryToCity),
+      outDeliveryToState: (outDeliveryToState != null
+          ? outDeliveryToState.value
+          : this.outDeliveryToState),
+      outDeliveryToZipCode: (outDeliveryToZipCode != null
+          ? outDeliveryToZipCode.value
+          : this.outDeliveryToZipCode),
+      outDeliveryToCountry: (outDeliveryToCountry != null
+          ? outDeliveryToCountry.value
+          : this.outDeliveryToCountry),
       orderNumberColor: (orderNumberColor != null
           ? orderNumberColor.value
           : this.orderNumberColor),
@@ -217990,6 +219085,7 @@ class WebApiModulesBillingInvoiceInvoice {
     this.status,
     this.statusDate,
     this.isNoCharge,
+    this.isDepositInvoice,
     this.isAdjusted,
     this.isBilledHiatus,
     this.episodeNumber,
@@ -218219,6 +219315,8 @@ class WebApiModulesBillingInvoiceInvoice {
   final String? statusDate;
   @JsonKey(name: 'IsNoCharge', includeIfNull: false)
   final bool? isNoCharge;
+  @JsonKey(name: 'IsDepositInvoice', includeIfNull: false)
+  final bool? isDepositInvoice;
   @JsonKey(name: 'IsAdjusted', includeIfNull: false)
   final bool? isAdjusted;
   @JsonKey(name: 'IsBilledHiatus', includeIfNull: false)
@@ -218734,6 +219832,13 @@ class WebApiModulesBillingInvoiceInvoice {
     }
     if (!(identical(other.isNoCharge, isNoCharge) ||
         const DeepCollectionEquality().equals(other.isNoCharge, isNoCharge))) {
+      return false;
+    }
+    if (!(identical(other.isDepositInvoice, isDepositInvoice) ||
+        const DeepCollectionEquality().equals(
+          other.isDepositInvoice,
+          isDepositInvoice,
+        ))) {
       return false;
     }
     if (!(identical(other.isAdjusted, isAdjusted) ||
@@ -219755,6 +220860,7 @@ class WebApiModulesBillingInvoiceInvoice {
       const DeepCollectionEquality().hash(status) ^
       const DeepCollectionEquality().hash(statusDate) ^
       const DeepCollectionEquality().hash(isNoCharge) ^
+      const DeepCollectionEquality().hash(isDepositInvoice) ^
       const DeepCollectionEquality().hash(isAdjusted) ^
       const DeepCollectionEquality().hash(isBilledHiatus) ^
       const DeepCollectionEquality().hash(episodeNumber) ^
@@ -219947,6 +221053,7 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
     String? status,
     String? statusDate,
     bool? isNoCharge,
+    bool? isDepositInvoice,
     bool? isAdjusted,
     bool? isBilledHiatus,
     int? episodeNumber,
@@ -220137,6 +221244,7 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
       status: status ?? this.status,
       statusDate: statusDate ?? this.statusDate,
       isNoCharge: isNoCharge ?? this.isNoCharge,
+      isDepositInvoice: isDepositInvoice ?? this.isDepositInvoice,
       isAdjusted: isAdjusted ?? this.isAdjusted,
       isBilledHiatus: isBilledHiatus ?? this.isBilledHiatus,
       episodeNumber: episodeNumber ?? this.episodeNumber,
@@ -220341,6 +221449,7 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
     Wrapped<String?>? status,
     Wrapped<String?>? statusDate,
     Wrapped<bool?>? isNoCharge,
+    Wrapped<bool?>? isDepositInvoice,
     Wrapped<bool?>? isAdjusted,
     Wrapped<bool?>? isBilledHiatus,
     Wrapped<int?>? episodeNumber,
@@ -220562,6 +221671,9 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
       status: (status != null ? status.value : this.status),
       statusDate: (statusDate != null ? statusDate.value : this.statusDate),
       isNoCharge: (isNoCharge != null ? isNoCharge.value : this.isNoCharge),
+      isDepositInvoice: (isDepositInvoice != null
+          ? isDepositInvoice.value
+          : this.isDepositInvoice),
       isAdjusted: (isAdjusted != null ? isAdjusted.value : this.isAdjusted),
       isBilledHiatus: (isBilledHiatus != null
           ? isBilledHiatus.value
@@ -220955,6 +222067,8 @@ class WebApiModulesBillingInvoiceInvoiceReceipt {
     this.invoiceOrderDescription,
     this.amount,
     this.appliedPaymentTypeFee,
+    this.depletingDepositId,
+    this.isDepositInvoice,
     this.feePercent,
     this.remaining,
     this.appliedById,
@@ -221039,6 +222153,10 @@ class WebApiModulesBillingInvoiceInvoiceReceipt {
   final double? amount;
   @JsonKey(name: 'AppliedPaymentTypeFee', includeIfNull: false)
   final double? appliedPaymentTypeFee;
+  @JsonKey(name: 'DepletingDepositId', includeIfNull: false)
+  final String? depletingDepositId;
+  @JsonKey(name: 'IsDepositInvoice', includeIfNull: false)
+  final bool? isDepositInvoice;
   @JsonKey(name: 'FeePercent', includeIfNull: false)
   final double? feePercent;
   @JsonKey(name: 'Remaining', includeIfNull: false)
@@ -221262,6 +222380,20 @@ class WebApiModulesBillingInvoiceInvoiceReceipt {
         ))) {
       return false;
     }
+    if (!(identical(other.depletingDepositId, depletingDepositId) ||
+        const DeepCollectionEquality().equals(
+          other.depletingDepositId,
+          depletingDepositId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.isDepositInvoice, isDepositInvoice) ||
+        const DeepCollectionEquality().equals(
+          other.isDepositInvoice,
+          isDepositInvoice,
+        ))) {
+      return false;
+    }
     if (!(identical(other.feePercent, feePercent) ||
         const DeepCollectionEquality().equals(other.feePercent, feePercent))) {
       return false;
@@ -221452,6 +222584,8 @@ class WebApiModulesBillingInvoiceInvoiceReceipt {
       const DeepCollectionEquality().hash(invoiceOrderDescription) ^
       const DeepCollectionEquality().hash(amount) ^
       const DeepCollectionEquality().hash(appliedPaymentTypeFee) ^
+      const DeepCollectionEquality().hash(depletingDepositId) ^
+      const DeepCollectionEquality().hash(isDepositInvoice) ^
       const DeepCollectionEquality().hash(feePercent) ^
       const DeepCollectionEquality().hash(remaining) ^
       const DeepCollectionEquality().hash(appliedById) ^
@@ -221508,6 +222642,8 @@ extension $WebApiModulesBillingInvoiceInvoiceReceiptExtension
     String? invoiceOrderDescription,
     double? amount,
     double? appliedPaymentTypeFee,
+    String? depletingDepositId,
+    bool? isDepositInvoice,
     double? feePercent,
     double? remaining,
     String? appliedById,
@@ -221562,6 +222698,8 @@ extension $WebApiModulesBillingInvoiceInvoiceReceiptExtension
       amount: amount ?? this.amount,
       appliedPaymentTypeFee:
           appliedPaymentTypeFee ?? this.appliedPaymentTypeFee,
+      depletingDepositId: depletingDepositId ?? this.depletingDepositId,
+      isDepositInvoice: isDepositInvoice ?? this.isDepositInvoice,
       feePercent: feePercent ?? this.feePercent,
       remaining: remaining ?? this.remaining,
       appliedById: appliedById ?? this.appliedById,
@@ -221618,6 +222756,8 @@ extension $WebApiModulesBillingInvoiceInvoiceReceiptExtension
     Wrapped<String?>? invoiceOrderDescription,
     Wrapped<double?>? amount,
     Wrapped<double?>? appliedPaymentTypeFee,
+    Wrapped<String?>? depletingDepositId,
+    Wrapped<bool?>? isDepositInvoice,
     Wrapped<double?>? feePercent,
     Wrapped<double?>? remaining,
     Wrapped<String?>? appliedById,
@@ -221695,6 +222835,12 @@ extension $WebApiModulesBillingInvoiceInvoiceReceiptExtension
       appliedPaymentTypeFee: (appliedPaymentTypeFee != null
           ? appliedPaymentTypeFee.value
           : this.appliedPaymentTypeFee),
+      depletingDepositId: (depletingDepositId != null
+          ? depletingDepositId.value
+          : this.depletingDepositId),
+      isDepositInvoice: (isDepositInvoice != null
+          ? isDepositInvoice.value
+          : this.isDepositInvoice),
       feePercent: (feePercent != null ? feePercent.value : this.feePercent),
       remaining: (remaining != null ? remaining.value : this.remaining),
       appliedById: (appliedById != null ? appliedById.value : this.appliedById),
@@ -230559,6 +231705,8 @@ class WebApiModulesBillingReceiptInvoiceReceiptInvoice {
     this.currencyId,
     this.currencyCode,
     this.currencySymbol,
+    this.isDepositInvoice,
+    this.depletingDepositId,
     this.auditNote,
     this.recordTitle,
     this.urlIdentifier,
@@ -230636,6 +231784,10 @@ class WebApiModulesBillingReceiptInvoiceReceiptInvoice {
   final String? currencyCode;
   @JsonKey(name: 'CurrencySymbol', includeIfNull: false)
   final String? currencySymbol;
+  @JsonKey(name: 'IsDepositInvoice', includeIfNull: false)
+  final bool? isDepositInvoice;
+  @JsonKey(name: 'DepletingDepositId', includeIfNull: false)
+  final String? depletingDepositId;
   @JsonKey(name: 'AuditNote', includeIfNull: false)
   final String? auditNote;
   @JsonKey(name: 'RecordTitle', includeIfNull: false)
@@ -230826,6 +231978,20 @@ class WebApiModulesBillingReceiptInvoiceReceiptInvoice {
         ))) {
       return false;
     }
+    if (!(identical(other.isDepositInvoice, isDepositInvoice) ||
+        const DeepCollectionEquality().equals(
+          other.isDepositInvoice,
+          isDepositInvoice,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.depletingDepositId, depletingDepositId) ||
+        const DeepCollectionEquality().equals(
+          other.depletingDepositId,
+          depletingDepositId,
+        ))) {
+      return false;
+    }
     if (!(identical(other.auditNote, auditNote) ||
         const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
       return false;
@@ -230956,6 +232122,8 @@ class WebApiModulesBillingReceiptInvoiceReceiptInvoice {
       const DeepCollectionEquality().hash(currencyId) ^
       const DeepCollectionEquality().hash(currencyCode) ^
       const DeepCollectionEquality().hash(currencySymbol) ^
+      const DeepCollectionEquality().hash(isDepositInvoice) ^
+      const DeepCollectionEquality().hash(depletingDepositId) ^
       const DeepCollectionEquality().hash(auditNote) ^
       const DeepCollectionEquality().hash(recordTitle) ^
       const DeepCollectionEquality().hash(urlIdentifier) ^
@@ -231003,6 +232171,8 @@ extension $WebApiModulesBillingReceiptInvoiceReceiptInvoiceExtension
     String? currencyId,
     String? currencyCode,
     String? currencySymbol,
+    bool? isDepositInvoice,
+    String? depletingDepositId,
     String? auditNote,
     String? recordTitle,
     dynamic urlIdentifier,
@@ -231046,6 +232216,8 @@ extension $WebApiModulesBillingReceiptInvoiceReceiptInvoiceExtension
       currencyId: currencyId ?? this.currencyId,
       currencyCode: currencyCode ?? this.currencyCode,
       currencySymbol: currencySymbol ?? this.currencySymbol,
+      isDepositInvoice: isDepositInvoice ?? this.isDepositInvoice,
+      depletingDepositId: depletingDepositId ?? this.depletingDepositId,
       auditNote: auditNote ?? this.auditNote,
       recordTitle: recordTitle ?? this.recordTitle,
       urlIdentifier: urlIdentifier ?? this.urlIdentifier,
@@ -231092,6 +232264,8 @@ extension $WebApiModulesBillingReceiptInvoiceReceiptInvoiceExtension
     Wrapped<String?>? currencyId,
     Wrapped<String?>? currencyCode,
     Wrapped<String?>? currencySymbol,
+    Wrapped<bool?>? isDepositInvoice,
+    Wrapped<String?>? depletingDepositId,
     Wrapped<String?>? auditNote,
     Wrapped<String?>? recordTitle,
     Wrapped<dynamic>? urlIdentifier,
@@ -231150,6 +232324,12 @@ extension $WebApiModulesBillingReceiptInvoiceReceiptInvoiceExtension
       currencySymbol: (currencySymbol != null
           ? currencySymbol.value
           : this.currencySymbol),
+      isDepositInvoice: (isDepositInvoice != null
+          ? isDepositInvoice.value
+          : this.isDepositInvoice),
+      depletingDepositId: (depletingDepositId != null
+          ? depletingDepositId.value
+          : this.depletingDepositId),
       auditNote: (auditNote != null ? auditNote.value : this.auditNote),
       recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
       urlIdentifier: (urlIdentifier != null
@@ -238077,6 +239257,7 @@ class WebApiModulesCompanyCompanyTaxOptionCompanyTaxOption {
     this.companyId,
     this.locationId,
     this.location,
+    this.locationOrderBy,
     this.taxOptionId,
     this.taxOption,
     this.taxCountry,
@@ -238135,6 +239316,8 @@ class WebApiModulesCompanyCompanyTaxOptionCompanyTaxOption {
   final String? locationId;
   @JsonKey(name: 'Location', includeIfNull: false)
   final String? location;
+  @JsonKey(name: 'LocationOrderBy', includeIfNull: false)
+  final int? locationOrderBy;
   @JsonKey(name: 'TaxOptionId', includeIfNull: false)
   final String? taxOptionId;
   @JsonKey(name: 'TaxOption', includeIfNull: false)
@@ -238255,6 +239438,13 @@ class WebApiModulesCompanyCompanyTaxOptionCompanyTaxOption {
     }
     if (!(identical(other.location, location) ||
         const DeepCollectionEquality().equals(other.location, location))) {
+      return false;
+    }
+    if (!(identical(other.locationOrderBy, locationOrderBy) ||
+        const DeepCollectionEquality().equals(
+          other.locationOrderBy,
+          locationOrderBy,
+        ))) {
       return false;
     }
     if (!(identical(other.taxOptionId, taxOptionId) ||
@@ -238499,6 +239689,7 @@ class WebApiModulesCompanyCompanyTaxOptionCompanyTaxOption {
       const DeepCollectionEquality().hash(companyId) ^
       const DeepCollectionEquality().hash(locationId) ^
       const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(locationOrderBy) ^
       const DeepCollectionEquality().hash(taxOptionId) ^
       const DeepCollectionEquality().hash(taxOption) ^
       const DeepCollectionEquality().hash(taxCountry) ^
@@ -238547,6 +239738,7 @@ extension $WebApiModulesCompanyCompanyTaxOptionCompanyTaxOptionExtension
     String? companyId,
     String? locationId,
     String? location,
+    int? locationOrderBy,
     String? taxOptionId,
     String? taxOption,
     String? taxCountry,
@@ -238591,6 +239783,7 @@ extension $WebApiModulesCompanyCompanyTaxOptionCompanyTaxOptionExtension
       companyId: companyId ?? this.companyId,
       locationId: locationId ?? this.locationId,
       location: location ?? this.location,
+      locationOrderBy: locationOrderBy ?? this.locationOrderBy,
       taxOptionId: taxOptionId ?? this.taxOptionId,
       taxOption: taxOption ?? this.taxOption,
       taxCountry: taxCountry ?? this.taxCountry,
@@ -238638,6 +239831,7 @@ extension $WebApiModulesCompanyCompanyTaxOptionCompanyTaxOptionExtension
     Wrapped<String?>? companyId,
     Wrapped<String?>? locationId,
     Wrapped<String?>? location,
+    Wrapped<int?>? locationOrderBy,
     Wrapped<String?>? taxOptionId,
     Wrapped<String?>? taxOption,
     Wrapped<String?>? taxCountry,
@@ -238685,6 +239879,9 @@ extension $WebApiModulesCompanyCompanyTaxOptionCompanyTaxOptionExtension
       companyId: (companyId != null ? companyId.value : this.companyId),
       locationId: (locationId != null ? locationId.value : this.locationId),
       location: (location != null ? location.value : this.location),
+      locationOrderBy: (locationOrderBy != null
+          ? locationOrderBy.value
+          : this.locationOrderBy),
       taxOptionId: (taxOptionId != null ? taxOptionId.value : this.taxOptionId),
       taxOption: (taxOption != null ? taxOption.value : this.taxOption),
       taxCountry: (taxCountry != null ? taxCountry.value : this.taxCountry),
@@ -239885,6 +241082,1017 @@ extension $WebApiModulesContainersContainerContainerExtension
       modifiedDateTime: (modifiedDateTime != null
           ? modifiedDateTime.value
           : this.modifiedDateTime),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesContainersContainerContractContainerContractDocument {
+  const WebApiModulesContainersContainerContractContainerContractDocument({
+    this.contractId,
+    this.copying,
+    this.documentId,
+    this.documentTypeId,
+    this.uniqueId1,
+    this.uniqueId2,
+    this.uniqueId1Int,
+    this.description,
+    this.inputByUsersId,
+    this.attachDate,
+    this.attachTime,
+    this.attachToEmail,
+    this.inactive,
+    this.dateStamp,
+    this.extension,
+    this.fileExtension,
+    this.documentType,
+    this.inputBy,
+    this.hasImage,
+    this.hasFile,
+    this.imageDocumentCount,
+    this.fileIsModified,
+    this.fileDataUrl,
+    this.filePath,
+    this.auditNote,
+    this.recordTitle,
+    this.urlIdentifier,
+    this.fields,
+    this.custom,
+    this.defaultFieldAttributes,
+    this.original,
+    this.translation,
+    this.hasImport,
+    this.hasDocuments,
+    this.createdByUserId,
+    this.createdByUserName,
+    this.createdDateTime,
+    this.modifiedByUserId,
+    this.modifiedByUserName,
+    this.modifiedDateTime,
+  });
+
+  factory WebApiModulesContainersContainerContractContainerContractDocument.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesContainersContainerContractContainerContractDocumentFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesContainersContainerContractContainerContractDocumentToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesContainersContainerContractContainerContractDocumentToJson(
+        this,
+      );
+
+  @JsonKey(name: 'ContractId', includeIfNull: false)
+  final String? contractId;
+  @JsonKey(name: 'copying', includeIfNull: false)
+  final bool? copying;
+  @JsonKey(name: 'DocumentId', includeIfNull: false)
+  final String? documentId;
+  @JsonKey(name: 'DocumentTypeId', includeIfNull: false)
+  final String? documentTypeId;
+  @JsonKey(name: 'UniqueId1', includeIfNull: false)
+  final String? uniqueId1;
+  @JsonKey(name: 'UniqueId2', includeIfNull: false)
+  final String? uniqueId2;
+  @JsonKey(name: 'UniqueId1Int', includeIfNull: false)
+  final int? uniqueId1Int;
+  @JsonKey(name: 'Description', includeIfNull: false)
+  final String? description;
+  @JsonKey(name: 'InputByUsersId', includeIfNull: false)
+  final String? inputByUsersId;
+  @JsonKey(name: 'AttachDate', includeIfNull: false)
+  final String? attachDate;
+  @JsonKey(name: 'AttachTime', includeIfNull: false)
+  final String? attachTime;
+  @JsonKey(name: 'AttachToEmail', includeIfNull: false)
+  final bool? attachToEmail;
+  @JsonKey(name: 'Inactive', includeIfNull: false)
+  final bool? inactive;
+  @JsonKey(name: 'DateStamp', includeIfNull: false)
+  final String? dateStamp;
+  @JsonKey(name: 'Extension', includeIfNull: false)
+  final String? extension;
+  @JsonKey(name: 'FileExtension', includeIfNull: false)
+  final String? fileExtension;
+  @JsonKey(name: 'DocumentType', includeIfNull: false)
+  final String? documentType;
+  @JsonKey(name: 'InputBy', includeIfNull: false)
+  final String? inputBy;
+  @JsonKey(name: 'HasImage', includeIfNull: false)
+  final bool? hasImage;
+  @JsonKey(name: 'HasFile', includeIfNull: false)
+  final bool? hasFile;
+  @JsonKey(name: 'ImageDocumentCount', includeIfNull: false)
+  final int? imageDocumentCount;
+  @JsonKey(name: 'FileIsModified', includeIfNull: false)
+  final bool? fileIsModified;
+  @JsonKey(name: 'FileDataUrl', includeIfNull: false)
+  final String? fileDataUrl;
+  @JsonKey(name: 'FilePath', includeIfNull: false)
+  final String? filePath;
+  @JsonKey(name: 'AuditNote', includeIfNull: false)
+  final String? auditNote;
+  @JsonKey(name: 'RecordTitle', includeIfNull: false)
+  final String? recordTitle;
+  @JsonKey(name: 'UrlIdentifier', includeIfNull: false)
+  final dynamic urlIdentifier;
+  @JsonKey(
+    name: '_Fields',
+    includeIfNull: false,
+    defaultValue: <FwStandardBusinessLogicFwBusinessLogicFieldDefinition>[],
+  )
+  final List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields;
+  @JsonKey(
+    name: '_Custom',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwCustomValue>[],
+  )
+  final List<FwStandardDataFwCustomValue>? custom;
+  @JsonKey(
+    name: '_DefaultFieldAttributes',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwDefaultAttribute>[],
+  )
+  final List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes;
+  @JsonKey(name: '_Original', includeIfNull: false)
+  final FwStandardBusinessLogicFwBusinessLogic? original;
+  @JsonKey(
+    name: '_Translation',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwTranslatedValue>[],
+  )
+  final List<FwStandardDataFwTranslatedValue>? translation;
+  @JsonKey(name: '_HasImport', includeIfNull: false)
+  final bool? hasImport;
+  @JsonKey(name: '_HasDocuments', includeIfNull: false)
+  final bool? hasDocuments;
+  @JsonKey(name: 'CreatedByUserId', includeIfNull: false)
+  final String? createdByUserId;
+  @JsonKey(name: 'CreatedByUserName', includeIfNull: false)
+  final String? createdByUserName;
+  @JsonKey(name: 'CreatedDateTime', includeIfNull: false)
+  final String? createdDateTime;
+  @JsonKey(name: 'ModifiedByUserId', includeIfNull: false)
+  final String? modifiedByUserId;
+  @JsonKey(name: 'ModifiedByUserName', includeIfNull: false)
+  final String? modifiedByUserName;
+  @JsonKey(name: 'ModifiedDateTime', includeIfNull: false)
+  final String? modifiedDateTime;
+  static const fromJsonFactory =
+      _$WebApiModulesContainersContainerContractContainerContractDocumentFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesContainersContainerContractContainerContractDocument) {
+      return false;
+    }
+    if (!(identical(other.contractId, contractId) ||
+        const DeepCollectionEquality().equals(other.contractId, contractId))) {
+      return false;
+    }
+    if (!(identical(other.copying, copying) ||
+        const DeepCollectionEquality().equals(other.copying, copying))) {
+      return false;
+    }
+    if (!(identical(other.documentId, documentId) ||
+        const DeepCollectionEquality().equals(other.documentId, documentId))) {
+      return false;
+    }
+    if (!(identical(other.documentTypeId, documentTypeId) ||
+        const DeepCollectionEquality().equals(
+          other.documentTypeId,
+          documentTypeId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.uniqueId1, uniqueId1) ||
+        const DeepCollectionEquality().equals(other.uniqueId1, uniqueId1))) {
+      return false;
+    }
+    if (!(identical(other.uniqueId2, uniqueId2) ||
+        const DeepCollectionEquality().equals(other.uniqueId2, uniqueId2))) {
+      return false;
+    }
+    if (!(identical(other.uniqueId1Int, uniqueId1Int) ||
+        const DeepCollectionEquality().equals(
+          other.uniqueId1Int,
+          uniqueId1Int,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.description, description) ||
+        const DeepCollectionEquality().equals(
+          other.description,
+          description,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.inputByUsersId, inputByUsersId) ||
+        const DeepCollectionEquality().equals(
+          other.inputByUsersId,
+          inputByUsersId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.attachDate, attachDate) ||
+        const DeepCollectionEquality().equals(other.attachDate, attachDate))) {
+      return false;
+    }
+    if (!(identical(other.attachTime, attachTime) ||
+        const DeepCollectionEquality().equals(other.attachTime, attachTime))) {
+      return false;
+    }
+    if (!(identical(other.attachToEmail, attachToEmail) ||
+        const DeepCollectionEquality().equals(
+          other.attachToEmail,
+          attachToEmail,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.inactive, inactive) ||
+        const DeepCollectionEquality().equals(other.inactive, inactive))) {
+      return false;
+    }
+    if (!(identical(other.dateStamp, dateStamp) ||
+        const DeepCollectionEquality().equals(other.dateStamp, dateStamp))) {
+      return false;
+    }
+    if (!(identical(other.extension, extension) ||
+        const DeepCollectionEquality().equals(other.extension, extension))) {
+      return false;
+    }
+    if (!(identical(other.fileExtension, fileExtension) ||
+        const DeepCollectionEquality().equals(
+          other.fileExtension,
+          fileExtension,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.documentType, documentType) ||
+        const DeepCollectionEquality().equals(
+          other.documentType,
+          documentType,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.inputBy, inputBy) ||
+        const DeepCollectionEquality().equals(other.inputBy, inputBy))) {
+      return false;
+    }
+    if (!(identical(other.hasImage, hasImage) ||
+        const DeepCollectionEquality().equals(other.hasImage, hasImage))) {
+      return false;
+    }
+    if (!(identical(other.hasFile, hasFile) ||
+        const DeepCollectionEquality().equals(other.hasFile, hasFile))) {
+      return false;
+    }
+    if (!(identical(other.imageDocumentCount, imageDocumentCount) ||
+        const DeepCollectionEquality().equals(
+          other.imageDocumentCount,
+          imageDocumentCount,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fileIsModified, fileIsModified) ||
+        const DeepCollectionEquality().equals(
+          other.fileIsModified,
+          fileIsModified,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fileDataUrl, fileDataUrl) ||
+        const DeepCollectionEquality().equals(
+          other.fileDataUrl,
+          fileDataUrl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.filePath, filePath) ||
+        const DeepCollectionEquality().equals(other.filePath, filePath))) {
+      return false;
+    }
+    if (!(identical(other.auditNote, auditNote) ||
+        const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
+      return false;
+    }
+    if (!(identical(other.recordTitle, recordTitle) ||
+        const DeepCollectionEquality().equals(
+          other.recordTitle,
+          recordTitle,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.urlIdentifier, urlIdentifier) ||
+        const DeepCollectionEquality().equals(
+          other.urlIdentifier,
+          urlIdentifier,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fields, fields) ||
+        const DeepCollectionEquality().equals(other.fields, fields))) {
+      return false;
+    }
+    if (!(identical(other.custom, custom) ||
+        const DeepCollectionEquality().equals(other.custom, custom))) {
+      return false;
+    }
+    if (!(identical(other.defaultFieldAttributes, defaultFieldAttributes) ||
+        const DeepCollectionEquality().equals(
+          other.defaultFieldAttributes,
+          defaultFieldAttributes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.original, original) ||
+        const DeepCollectionEquality().equals(other.original, original))) {
+      return false;
+    }
+    if (!(identical(other.translation, translation) ||
+        const DeepCollectionEquality().equals(
+          other.translation,
+          translation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.hasImport, hasImport) ||
+        const DeepCollectionEquality().equals(other.hasImport, hasImport))) {
+      return false;
+    }
+    if (!(identical(other.hasDocuments, hasDocuments) ||
+        const DeepCollectionEquality().equals(
+          other.hasDocuments,
+          hasDocuments,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserId, createdByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserId,
+          createdByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserName, createdByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserName,
+          createdByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdDateTime, createdDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.createdDateTime,
+          createdDateTime,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserId, modifiedByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserId,
+          modifiedByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserName, modifiedByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserName,
+          modifiedByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedDateTime, modifiedDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedDateTime,
+          modifiedDateTime,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(contractId) ^
+      const DeepCollectionEquality().hash(copying) ^
+      const DeepCollectionEquality().hash(documentId) ^
+      const DeepCollectionEquality().hash(documentTypeId) ^
+      const DeepCollectionEquality().hash(uniqueId1) ^
+      const DeepCollectionEquality().hash(uniqueId2) ^
+      const DeepCollectionEquality().hash(uniqueId1Int) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(inputByUsersId) ^
+      const DeepCollectionEquality().hash(attachDate) ^
+      const DeepCollectionEquality().hash(attachTime) ^
+      const DeepCollectionEquality().hash(attachToEmail) ^
+      const DeepCollectionEquality().hash(inactive) ^
+      const DeepCollectionEquality().hash(dateStamp) ^
+      const DeepCollectionEquality().hash(extension) ^
+      const DeepCollectionEquality().hash(fileExtension) ^
+      const DeepCollectionEquality().hash(documentType) ^
+      const DeepCollectionEquality().hash(inputBy) ^
+      const DeepCollectionEquality().hash(hasImage) ^
+      const DeepCollectionEquality().hash(hasFile) ^
+      const DeepCollectionEquality().hash(imageDocumentCount) ^
+      const DeepCollectionEquality().hash(fileIsModified) ^
+      const DeepCollectionEquality().hash(fileDataUrl) ^
+      const DeepCollectionEquality().hash(filePath) ^
+      const DeepCollectionEquality().hash(auditNote) ^
+      const DeepCollectionEquality().hash(recordTitle) ^
+      const DeepCollectionEquality().hash(urlIdentifier) ^
+      const DeepCollectionEquality().hash(fields) ^
+      const DeepCollectionEquality().hash(custom) ^
+      const DeepCollectionEquality().hash(defaultFieldAttributes) ^
+      const DeepCollectionEquality().hash(original) ^
+      const DeepCollectionEquality().hash(translation) ^
+      const DeepCollectionEquality().hash(hasImport) ^
+      const DeepCollectionEquality().hash(hasDocuments) ^
+      const DeepCollectionEquality().hash(createdByUserId) ^
+      const DeepCollectionEquality().hash(createdByUserName) ^
+      const DeepCollectionEquality().hash(createdDateTime) ^
+      const DeepCollectionEquality().hash(modifiedByUserId) ^
+      const DeepCollectionEquality().hash(modifiedByUserName) ^
+      const DeepCollectionEquality().hash(modifiedDateTime) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesContainersContainerContractContainerContractDocumentExtension
+    on WebApiModulesContainersContainerContractContainerContractDocument {
+  WebApiModulesContainersContainerContractContainerContractDocument copyWith({
+    String? contractId,
+    bool? copying,
+    String? documentId,
+    String? documentTypeId,
+    String? uniqueId1,
+    String? uniqueId2,
+    int? uniqueId1Int,
+    String? description,
+    String? inputByUsersId,
+    String? attachDate,
+    String? attachTime,
+    bool? attachToEmail,
+    bool? inactive,
+    String? dateStamp,
+    String? extension,
+    String? fileExtension,
+    String? documentType,
+    String? inputBy,
+    bool? hasImage,
+    bool? hasFile,
+    int? imageDocumentCount,
+    bool? fileIsModified,
+    String? fileDataUrl,
+    String? filePath,
+    String? auditNote,
+    String? recordTitle,
+    dynamic urlIdentifier,
+    List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields,
+    List<FwStandardDataFwCustomValue>? custom,
+    List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes,
+    FwStandardBusinessLogicFwBusinessLogic? original,
+    List<FwStandardDataFwTranslatedValue>? translation,
+    bool? hasImport,
+    bool? hasDocuments,
+    String? createdByUserId,
+    String? createdByUserName,
+    String? createdDateTime,
+    String? modifiedByUserId,
+    String? modifiedByUserName,
+    String? modifiedDateTime,
+  }) {
+    return WebApiModulesContainersContainerContractContainerContractDocument(
+      contractId: contractId ?? this.contractId,
+      copying: copying ?? this.copying,
+      documentId: documentId ?? this.documentId,
+      documentTypeId: documentTypeId ?? this.documentTypeId,
+      uniqueId1: uniqueId1 ?? this.uniqueId1,
+      uniqueId2: uniqueId2 ?? this.uniqueId2,
+      uniqueId1Int: uniqueId1Int ?? this.uniqueId1Int,
+      description: description ?? this.description,
+      inputByUsersId: inputByUsersId ?? this.inputByUsersId,
+      attachDate: attachDate ?? this.attachDate,
+      attachTime: attachTime ?? this.attachTime,
+      attachToEmail: attachToEmail ?? this.attachToEmail,
+      inactive: inactive ?? this.inactive,
+      dateStamp: dateStamp ?? this.dateStamp,
+      extension: extension ?? this.extension,
+      fileExtension: fileExtension ?? this.fileExtension,
+      documentType: documentType ?? this.documentType,
+      inputBy: inputBy ?? this.inputBy,
+      hasImage: hasImage ?? this.hasImage,
+      hasFile: hasFile ?? this.hasFile,
+      imageDocumentCount: imageDocumentCount ?? this.imageDocumentCount,
+      fileIsModified: fileIsModified ?? this.fileIsModified,
+      fileDataUrl: fileDataUrl ?? this.fileDataUrl,
+      filePath: filePath ?? this.filePath,
+      auditNote: auditNote ?? this.auditNote,
+      recordTitle: recordTitle ?? this.recordTitle,
+      urlIdentifier: urlIdentifier ?? this.urlIdentifier,
+      fields: fields ?? this.fields,
+      custom: custom ?? this.custom,
+      defaultFieldAttributes:
+          defaultFieldAttributes ?? this.defaultFieldAttributes,
+      original: original ?? this.original,
+      translation: translation ?? this.translation,
+      hasImport: hasImport ?? this.hasImport,
+      hasDocuments: hasDocuments ?? this.hasDocuments,
+      createdByUserId: createdByUserId ?? this.createdByUserId,
+      createdByUserName: createdByUserName ?? this.createdByUserName,
+      createdDateTime: createdDateTime ?? this.createdDateTime,
+      modifiedByUserId: modifiedByUserId ?? this.modifiedByUserId,
+      modifiedByUserName: modifiedByUserName ?? this.modifiedByUserName,
+      modifiedDateTime: modifiedDateTime ?? this.modifiedDateTime,
+    );
+  }
+
+  WebApiModulesContainersContainerContractContainerContractDocument
+  copyWithWrapped({
+    Wrapped<String?>? contractId,
+    Wrapped<bool?>? copying,
+    Wrapped<String?>? documentId,
+    Wrapped<String?>? documentTypeId,
+    Wrapped<String?>? uniqueId1,
+    Wrapped<String?>? uniqueId2,
+    Wrapped<int?>? uniqueId1Int,
+    Wrapped<String?>? description,
+    Wrapped<String?>? inputByUsersId,
+    Wrapped<String?>? attachDate,
+    Wrapped<String?>? attachTime,
+    Wrapped<bool?>? attachToEmail,
+    Wrapped<bool?>? inactive,
+    Wrapped<String?>? dateStamp,
+    Wrapped<String?>? extension,
+    Wrapped<String?>? fileExtension,
+    Wrapped<String?>? documentType,
+    Wrapped<String?>? inputBy,
+    Wrapped<bool?>? hasImage,
+    Wrapped<bool?>? hasFile,
+    Wrapped<int?>? imageDocumentCount,
+    Wrapped<bool?>? fileIsModified,
+    Wrapped<String?>? fileDataUrl,
+    Wrapped<String?>? filePath,
+    Wrapped<String?>? auditNote,
+    Wrapped<String?>? recordTitle,
+    Wrapped<dynamic>? urlIdentifier,
+    Wrapped<List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>?>?
+    fields,
+    Wrapped<List<FwStandardDataFwCustomValue>?>? custom,
+    Wrapped<List<FwStandardDataFwDefaultAttribute>?>? defaultFieldAttributes,
+    Wrapped<FwStandardBusinessLogicFwBusinessLogic?>? original,
+    Wrapped<List<FwStandardDataFwTranslatedValue>?>? translation,
+    Wrapped<bool?>? hasImport,
+    Wrapped<bool?>? hasDocuments,
+    Wrapped<String?>? createdByUserId,
+    Wrapped<String?>? createdByUserName,
+    Wrapped<String?>? createdDateTime,
+    Wrapped<String?>? modifiedByUserId,
+    Wrapped<String?>? modifiedByUserName,
+    Wrapped<String?>? modifiedDateTime,
+  }) {
+    return WebApiModulesContainersContainerContractContainerContractDocument(
+      contractId: (contractId != null ? contractId.value : this.contractId),
+      copying: (copying != null ? copying.value : this.copying),
+      documentId: (documentId != null ? documentId.value : this.documentId),
+      documentTypeId: (documentTypeId != null
+          ? documentTypeId.value
+          : this.documentTypeId),
+      uniqueId1: (uniqueId1 != null ? uniqueId1.value : this.uniqueId1),
+      uniqueId2: (uniqueId2 != null ? uniqueId2.value : this.uniqueId2),
+      uniqueId1Int: (uniqueId1Int != null
+          ? uniqueId1Int.value
+          : this.uniqueId1Int),
+      description: (description != null ? description.value : this.description),
+      inputByUsersId: (inputByUsersId != null
+          ? inputByUsersId.value
+          : this.inputByUsersId),
+      attachDate: (attachDate != null ? attachDate.value : this.attachDate),
+      attachTime: (attachTime != null ? attachTime.value : this.attachTime),
+      attachToEmail: (attachToEmail != null
+          ? attachToEmail.value
+          : this.attachToEmail),
+      inactive: (inactive != null ? inactive.value : this.inactive),
+      dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
+      extension: (extension != null ? extension.value : this.extension),
+      fileExtension: (fileExtension != null
+          ? fileExtension.value
+          : this.fileExtension),
+      documentType: (documentType != null
+          ? documentType.value
+          : this.documentType),
+      inputBy: (inputBy != null ? inputBy.value : this.inputBy),
+      hasImage: (hasImage != null ? hasImage.value : this.hasImage),
+      hasFile: (hasFile != null ? hasFile.value : this.hasFile),
+      imageDocumentCount: (imageDocumentCount != null
+          ? imageDocumentCount.value
+          : this.imageDocumentCount),
+      fileIsModified: (fileIsModified != null
+          ? fileIsModified.value
+          : this.fileIsModified),
+      fileDataUrl: (fileDataUrl != null ? fileDataUrl.value : this.fileDataUrl),
+      filePath: (filePath != null ? filePath.value : this.filePath),
+      auditNote: (auditNote != null ? auditNote.value : this.auditNote),
+      recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
+      urlIdentifier: (urlIdentifier != null
+          ? urlIdentifier.value
+          : this.urlIdentifier),
+      fields: (fields != null ? fields.value : this.fields),
+      custom: (custom != null ? custom.value : this.custom),
+      defaultFieldAttributes: (defaultFieldAttributes != null
+          ? defaultFieldAttributes.value
+          : this.defaultFieldAttributes),
+      original: (original != null ? original.value : this.original),
+      translation: (translation != null ? translation.value : this.translation),
+      hasImport: (hasImport != null ? hasImport.value : this.hasImport),
+      hasDocuments: (hasDocuments != null
+          ? hasDocuments.value
+          : this.hasDocuments),
+      createdByUserId: (createdByUserId != null
+          ? createdByUserId.value
+          : this.createdByUserId),
+      createdByUserName: (createdByUserName != null
+          ? createdByUserName.value
+          : this.createdByUserName),
+      createdDateTime: (createdDateTime != null
+          ? createdDateTime.value
+          : this.createdDateTime),
+      modifiedByUserId: (modifiedByUserId != null
+          ? modifiedByUserId.value
+          : this.modifiedByUserId),
+      modifiedByUserName: (modifiedByUserName != null
+          ? modifiedByUserName.value
+          : this.modifiedByUserName),
+      modifiedDateTime: (modifiedDateTime != null
+          ? modifiedDateTime.value
+          : this.modifiedDateTime),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesContainersContainerContractContainerContractDocumentPostRequest {
+  const WebApiModulesContainersContainerContractContainerContractDocumentPostRequest({
+    this.contractId,
+    this.documentTypeId,
+    this.description,
+    this.attachToEmail,
+    this.inactive,
+    this.fileIsModified,
+    this.fileDataUrl,
+    this.filePath,
+  });
+
+  factory WebApiModulesContainersContainerContractContainerContractDocumentPostRequest.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPostRequestFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPostRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPostRequestToJson(
+        this,
+      );
+
+  @JsonKey(name: 'ContractId', includeIfNull: false)
+  final String? contractId;
+  @JsonKey(name: 'DocumentTypeId', includeIfNull: false)
+  final String? documentTypeId;
+  @JsonKey(name: 'Description', includeIfNull: false)
+  final String? description;
+  @JsonKey(name: 'AttachToEmail', includeIfNull: false)
+  final bool? attachToEmail;
+  @JsonKey(name: 'Inactive', includeIfNull: false)
+  final bool? inactive;
+  @JsonKey(name: 'FileIsModified', includeIfNull: false)
+  final bool? fileIsModified;
+  @JsonKey(name: 'FileDataUrl', includeIfNull: false)
+  final String? fileDataUrl;
+  @JsonKey(name: 'FilePath', includeIfNull: false)
+  final String? filePath;
+  static const fromJsonFactory =
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPostRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesContainersContainerContractContainerContractDocumentPostRequest) {
+      return false;
+    }
+    if (!(identical(other.contractId, contractId) ||
+        const DeepCollectionEquality().equals(other.contractId, contractId))) {
+      return false;
+    }
+    if (!(identical(other.documentTypeId, documentTypeId) ||
+        const DeepCollectionEquality().equals(
+          other.documentTypeId,
+          documentTypeId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.description, description) ||
+        const DeepCollectionEquality().equals(
+          other.description,
+          description,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.attachToEmail, attachToEmail) ||
+        const DeepCollectionEquality().equals(
+          other.attachToEmail,
+          attachToEmail,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.inactive, inactive) ||
+        const DeepCollectionEquality().equals(other.inactive, inactive))) {
+      return false;
+    }
+    if (!(identical(other.fileIsModified, fileIsModified) ||
+        const DeepCollectionEquality().equals(
+          other.fileIsModified,
+          fileIsModified,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fileDataUrl, fileDataUrl) ||
+        const DeepCollectionEquality().equals(
+          other.fileDataUrl,
+          fileDataUrl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.filePath, filePath) ||
+        const DeepCollectionEquality().equals(other.filePath, filePath))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(contractId) ^
+      const DeepCollectionEquality().hash(documentTypeId) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(attachToEmail) ^
+      const DeepCollectionEquality().hash(inactive) ^
+      const DeepCollectionEquality().hash(fileIsModified) ^
+      const DeepCollectionEquality().hash(fileDataUrl) ^
+      const DeepCollectionEquality().hash(filePath) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesContainersContainerContractContainerContractDocumentPostRequestExtension
+    on WebApiModulesContainersContainerContractContainerContractDocumentPostRequest {
+  WebApiModulesContainersContainerContractContainerContractDocumentPostRequest
+  copyWith({
+    String? contractId,
+    String? documentTypeId,
+    String? description,
+    bool? attachToEmail,
+    bool? inactive,
+    bool? fileIsModified,
+    String? fileDataUrl,
+    String? filePath,
+  }) {
+    return WebApiModulesContainersContainerContractContainerContractDocumentPostRequest(
+      contractId: contractId ?? this.contractId,
+      documentTypeId: documentTypeId ?? this.documentTypeId,
+      description: description ?? this.description,
+      attachToEmail: attachToEmail ?? this.attachToEmail,
+      inactive: inactive ?? this.inactive,
+      fileIsModified: fileIsModified ?? this.fileIsModified,
+      fileDataUrl: fileDataUrl ?? this.fileDataUrl,
+      filePath: filePath ?? this.filePath,
+    );
+  }
+
+  WebApiModulesContainersContainerContractContainerContractDocumentPostRequest
+  copyWithWrapped({
+    Wrapped<String?>? contractId,
+    Wrapped<String?>? documentTypeId,
+    Wrapped<String?>? description,
+    Wrapped<bool?>? attachToEmail,
+    Wrapped<bool?>? inactive,
+    Wrapped<bool?>? fileIsModified,
+    Wrapped<String?>? fileDataUrl,
+    Wrapped<String?>? filePath,
+  }) {
+    return WebApiModulesContainersContainerContractContainerContractDocumentPostRequest(
+      contractId: (contractId != null ? contractId.value : this.contractId),
+      documentTypeId: (documentTypeId != null
+          ? documentTypeId.value
+          : this.documentTypeId),
+      description: (description != null ? description.value : this.description),
+      attachToEmail: (attachToEmail != null
+          ? attachToEmail.value
+          : this.attachToEmail),
+      inactive: (inactive != null ? inactive.value : this.inactive),
+      fileIsModified: (fileIsModified != null
+          ? fileIsModified.value
+          : this.fileIsModified),
+      fileDataUrl: (fileDataUrl != null ? fileDataUrl.value : this.fileDataUrl),
+      filePath: (filePath != null ? filePath.value : this.filePath),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesContainersContainerContractContainerContractDocumentPutRequest {
+  const WebApiModulesContainersContainerContractContainerContractDocumentPutRequest({
+    this.contractId,
+    this.documentId,
+    this.documentTypeId,
+    this.description,
+    this.attachToEmail,
+    this.inactive,
+    this.fileIsModified,
+    this.fileDataUrl,
+    this.filePath,
+  });
+
+  factory WebApiModulesContainersContainerContractContainerContractDocumentPutRequest.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPutRequestFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPutRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPutRequestToJson(
+        this,
+      );
+
+  @JsonKey(name: 'ContractId', includeIfNull: false)
+  final String? contractId;
+  @JsonKey(name: 'DocumentId', includeIfNull: false)
+  final String? documentId;
+  @JsonKey(name: 'DocumentTypeId', includeIfNull: false)
+  final String? documentTypeId;
+  @JsonKey(name: 'Description', includeIfNull: false)
+  final String? description;
+  @JsonKey(name: 'AttachToEmail', includeIfNull: false)
+  final bool? attachToEmail;
+  @JsonKey(name: 'Inactive', includeIfNull: false)
+  final bool? inactive;
+  @JsonKey(name: 'FileIsModified', includeIfNull: false)
+  final bool? fileIsModified;
+  @JsonKey(name: 'FileDataUrl', includeIfNull: false)
+  final String? fileDataUrl;
+  @JsonKey(name: 'FilePath', includeIfNull: false)
+  final String? filePath;
+  static const fromJsonFactory =
+      _$WebApiModulesContainersContainerContractContainerContractDocumentPutRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesContainersContainerContractContainerContractDocumentPutRequest) {
+      return false;
+    }
+    if (!(identical(other.contractId, contractId) ||
+        const DeepCollectionEquality().equals(other.contractId, contractId))) {
+      return false;
+    }
+    if (!(identical(other.documentId, documentId) ||
+        const DeepCollectionEquality().equals(other.documentId, documentId))) {
+      return false;
+    }
+    if (!(identical(other.documentTypeId, documentTypeId) ||
+        const DeepCollectionEquality().equals(
+          other.documentTypeId,
+          documentTypeId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.description, description) ||
+        const DeepCollectionEquality().equals(
+          other.description,
+          description,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.attachToEmail, attachToEmail) ||
+        const DeepCollectionEquality().equals(
+          other.attachToEmail,
+          attachToEmail,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.inactive, inactive) ||
+        const DeepCollectionEquality().equals(other.inactive, inactive))) {
+      return false;
+    }
+    if (!(identical(other.fileIsModified, fileIsModified) ||
+        const DeepCollectionEquality().equals(
+          other.fileIsModified,
+          fileIsModified,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fileDataUrl, fileDataUrl) ||
+        const DeepCollectionEquality().equals(
+          other.fileDataUrl,
+          fileDataUrl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.filePath, filePath) ||
+        const DeepCollectionEquality().equals(other.filePath, filePath))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(contractId) ^
+      const DeepCollectionEquality().hash(documentId) ^
+      const DeepCollectionEquality().hash(documentTypeId) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(attachToEmail) ^
+      const DeepCollectionEquality().hash(inactive) ^
+      const DeepCollectionEquality().hash(fileIsModified) ^
+      const DeepCollectionEquality().hash(fileDataUrl) ^
+      const DeepCollectionEquality().hash(filePath) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesContainersContainerContractContainerContractDocumentPutRequestExtension
+    on WebApiModulesContainersContainerContractContainerContractDocumentPutRequest {
+  WebApiModulesContainersContainerContractContainerContractDocumentPutRequest
+  copyWith({
+    String? contractId,
+    String? documentId,
+    String? documentTypeId,
+    String? description,
+    bool? attachToEmail,
+    bool? inactive,
+    bool? fileIsModified,
+    String? fileDataUrl,
+    String? filePath,
+  }) {
+    return WebApiModulesContainersContainerContractContainerContractDocumentPutRequest(
+      contractId: contractId ?? this.contractId,
+      documentId: documentId ?? this.documentId,
+      documentTypeId: documentTypeId ?? this.documentTypeId,
+      description: description ?? this.description,
+      attachToEmail: attachToEmail ?? this.attachToEmail,
+      inactive: inactive ?? this.inactive,
+      fileIsModified: fileIsModified ?? this.fileIsModified,
+      fileDataUrl: fileDataUrl ?? this.fileDataUrl,
+      filePath: filePath ?? this.filePath,
+    );
+  }
+
+  WebApiModulesContainersContainerContractContainerContractDocumentPutRequest
+  copyWithWrapped({
+    Wrapped<String?>? contractId,
+    Wrapped<String?>? documentId,
+    Wrapped<String?>? documentTypeId,
+    Wrapped<String?>? description,
+    Wrapped<bool?>? attachToEmail,
+    Wrapped<bool?>? inactive,
+    Wrapped<bool?>? fileIsModified,
+    Wrapped<String?>? fileDataUrl,
+    Wrapped<String?>? filePath,
+  }) {
+    return WebApiModulesContainersContainerContractContainerContractDocumentPutRequest(
+      contractId: (contractId != null ? contractId.value : this.contractId),
+      documentId: (documentId != null ? documentId.value : this.documentId),
+      documentTypeId: (documentTypeId != null
+          ? documentTypeId.value
+          : this.documentTypeId),
+      description: (description != null ? description.value : this.description),
+      attachToEmail: (attachToEmail != null
+          ? attachToEmail.value
+          : this.attachToEmail),
+      inactive: (inactive != null ? inactive.value : this.inactive),
+      fileIsModified: (fileIsModified != null
+          ? fileIsModified.value
+          : this.fileIsModified),
+      fileDataUrl: (fileDataUrl != null ? fileDataUrl.value : this.fileDataUrl),
+      filePath: (filePath != null ? filePath.value : this.filePath),
     );
   }
 }
@@ -315578,6 +317786,323 @@ extension $WebApiModulesInventoryRepairKissFlowUpdateRepairOrderTransferRequestE
 }
 
 @JsonSerializable(explicitToJson: true)
+class WebApiModulesInventoryRepairMassRetireRepairItemError {
+  const WebApiModulesInventoryRepairMassRetireRepairItemError({
+    this.repairId,
+    this.repairNumber,
+    this.msg,
+  });
+
+  factory WebApiModulesInventoryRepairMassRetireRepairItemError.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiModulesInventoryRepairMassRetireRepairItemErrorFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiModulesInventoryRepairMassRetireRepairItemErrorToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesInventoryRepairMassRetireRepairItemErrorToJson(this);
+
+  @JsonKey(name: 'RepairId', includeIfNull: false)
+  final String? repairId;
+  @JsonKey(name: 'RepairNumber', includeIfNull: false)
+  final String? repairNumber;
+  @JsonKey(name: 'msg', includeIfNull: false)
+  final String? msg;
+  static const fromJsonFactory =
+      _$WebApiModulesInventoryRepairMassRetireRepairItemErrorFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesInventoryRepairMassRetireRepairItemError) {
+      return false;
+    }
+    if (!(identical(other.repairId, repairId) ||
+        const DeepCollectionEquality().equals(other.repairId, repairId))) {
+      return false;
+    }
+    if (!(identical(other.repairNumber, repairNumber) ||
+        const DeepCollectionEquality().equals(
+          other.repairNumber,
+          repairNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.msg, msg) ||
+        const DeepCollectionEquality().equals(other.msg, msg))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(repairId) ^
+      const DeepCollectionEquality().hash(repairNumber) ^
+      const DeepCollectionEquality().hash(msg) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesInventoryRepairMassRetireRepairItemErrorExtension
+    on WebApiModulesInventoryRepairMassRetireRepairItemError {
+  WebApiModulesInventoryRepairMassRetireRepairItemError copyWith({
+    String? repairId,
+    String? repairNumber,
+    String? msg,
+  }) {
+    return WebApiModulesInventoryRepairMassRetireRepairItemError(
+      repairId: repairId ?? this.repairId,
+      repairNumber: repairNumber ?? this.repairNumber,
+      msg: msg ?? this.msg,
+    );
+  }
+
+  WebApiModulesInventoryRepairMassRetireRepairItemError copyWithWrapped({
+    Wrapped<String?>? repairId,
+    Wrapped<String?>? repairNumber,
+    Wrapped<String?>? msg,
+  }) {
+    return WebApiModulesInventoryRepairMassRetireRepairItemError(
+      repairId: (repairId != null ? repairId.value : this.repairId),
+      repairNumber: (repairNumber != null
+          ? repairNumber.value
+          : this.repairNumber),
+      msg: (msg != null ? msg.value : this.msg),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesInventoryRepairMassRetireRepairItemsRequest {
+  const WebApiModulesInventoryRepairMassRetireRepairItemsRequest({
+    required this.repairIds,
+    required this.retiredReasonId,
+    this.notes,
+    this.completeRepair,
+  });
+
+  factory WebApiModulesInventoryRepairMassRetireRepairItemsRequest.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiModulesInventoryRepairMassRetireRepairItemsRequestFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiModulesInventoryRepairMassRetireRepairItemsRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesInventoryRepairMassRetireRepairItemsRequestToJson(this);
+
+  @JsonKey(name: 'RepairIds', includeIfNull: false, defaultValue: <String>[])
+  final List<String> repairIds;
+  @JsonKey(name: 'RetiredReasonId', includeIfNull: false)
+  final String retiredReasonId;
+  @JsonKey(name: 'Notes', includeIfNull: false)
+  final String? notes;
+  @JsonKey(name: 'CompleteRepair', includeIfNull: false)
+  final bool? completeRepair;
+  static const fromJsonFactory =
+      _$WebApiModulesInventoryRepairMassRetireRepairItemsRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesInventoryRepairMassRetireRepairItemsRequest) {
+      return false;
+    }
+    if (!(identical(other.repairIds, repairIds) ||
+        const DeepCollectionEquality().equals(other.repairIds, repairIds))) {
+      return false;
+    }
+    if (!(identical(other.retiredReasonId, retiredReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.retiredReasonId,
+          retiredReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.notes, notes) ||
+        const DeepCollectionEquality().equals(other.notes, notes))) {
+      return false;
+    }
+    if (!(identical(other.completeRepair, completeRepair) ||
+        const DeepCollectionEquality().equals(
+          other.completeRepair,
+          completeRepair,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(repairIds) ^
+      const DeepCollectionEquality().hash(retiredReasonId) ^
+      const DeepCollectionEquality().hash(notes) ^
+      const DeepCollectionEquality().hash(completeRepair) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesInventoryRepairMassRetireRepairItemsRequestExtension
+    on WebApiModulesInventoryRepairMassRetireRepairItemsRequest {
+  WebApiModulesInventoryRepairMassRetireRepairItemsRequest copyWith({
+    List<String>? repairIds,
+    String? retiredReasonId,
+    String? notes,
+    bool? completeRepair,
+  }) {
+    return WebApiModulesInventoryRepairMassRetireRepairItemsRequest(
+      repairIds: repairIds ?? this.repairIds,
+      retiredReasonId: retiredReasonId ?? this.retiredReasonId,
+      notes: notes ?? this.notes,
+      completeRepair: completeRepair ?? this.completeRepair,
+    );
+  }
+
+  WebApiModulesInventoryRepairMassRetireRepairItemsRequest copyWithWrapped({
+    Wrapped<List<String>>? repairIds,
+    Wrapped<String>? retiredReasonId,
+    Wrapped<String?>? notes,
+    Wrapped<bool?>? completeRepair,
+  }) {
+    return WebApiModulesInventoryRepairMassRetireRepairItemsRequest(
+      repairIds: (repairIds != null ? repairIds.value : this.repairIds),
+      retiredReasonId: (retiredReasonId != null
+          ? retiredReasonId.value
+          : this.retiredReasonId),
+      notes: (notes != null ? notes.value : this.notes),
+      completeRepair: (completeRepair != null
+          ? completeRepair.value
+          : this.completeRepair),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesInventoryRepairMassRetireRepairItemsResponse {
+  const WebApiModulesInventoryRepairMassRetireRepairItemsResponse({
+    this.status,
+    this.success,
+    this.msg,
+    this.retiredCount,
+    this.errors,
+  });
+
+  factory WebApiModulesInventoryRepairMassRetireRepairItemsResponse.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesInventoryRepairMassRetireRepairItemsResponseFromJson(json);
+
+  static const toJsonFactory =
+      _$WebApiModulesInventoryRepairMassRetireRepairItemsResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesInventoryRepairMassRetireRepairItemsResponseToJson(this);
+
+  @JsonKey(name: 'status', includeIfNull: false)
+  final int? status;
+  @JsonKey(name: 'success', includeIfNull: false)
+  final bool? success;
+  @JsonKey(name: 'msg', includeIfNull: false)
+  final String? msg;
+  @JsonKey(name: 'RetiredCount', includeIfNull: false)
+  final int? retiredCount;
+  @JsonKey(
+    name: 'Errors',
+    includeIfNull: false,
+    defaultValue: <WebApiModulesInventoryRepairMassRetireRepairItemError>[],
+  )
+  final List<WebApiModulesInventoryRepairMassRetireRepairItemError>? errors;
+  static const fromJsonFactory =
+      _$WebApiModulesInventoryRepairMassRetireRepairItemsResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesInventoryRepairMassRetireRepairItemsResponse) {
+      return false;
+    }
+    if (!(identical(other.status, status) ||
+        const DeepCollectionEquality().equals(other.status, status))) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.msg, msg) ||
+        const DeepCollectionEquality().equals(other.msg, msg))) {
+      return false;
+    }
+    if (!(identical(other.retiredCount, retiredCount) ||
+        const DeepCollectionEquality().equals(
+          other.retiredCount,
+          retiredCount,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.errors, errors) ||
+        const DeepCollectionEquality().equals(other.errors, errors))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(success) ^
+      const DeepCollectionEquality().hash(msg) ^
+      const DeepCollectionEquality().hash(retiredCount) ^
+      const DeepCollectionEquality().hash(errors) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesInventoryRepairMassRetireRepairItemsResponseExtension
+    on WebApiModulesInventoryRepairMassRetireRepairItemsResponse {
+  WebApiModulesInventoryRepairMassRetireRepairItemsResponse copyWith({
+    int? status,
+    bool? success,
+    String? msg,
+    int? retiredCount,
+    List<WebApiModulesInventoryRepairMassRetireRepairItemError>? errors,
+  }) {
+    return WebApiModulesInventoryRepairMassRetireRepairItemsResponse(
+      status: status ?? this.status,
+      success: success ?? this.success,
+      msg: msg ?? this.msg,
+      retiredCount: retiredCount ?? this.retiredCount,
+      errors: errors ?? this.errors,
+    );
+  }
+
+  WebApiModulesInventoryRepairMassRetireRepairItemsResponse copyWithWrapped({
+    Wrapped<int?>? status,
+    Wrapped<bool?>? success,
+    Wrapped<String?>? msg,
+    Wrapped<int?>? retiredCount,
+    Wrapped<List<WebApiModulesInventoryRepairMassRetireRepairItemError>?>?
+    errors,
+  }) {
+    return WebApiModulesInventoryRepairMassRetireRepairItemsResponse(
+      status: (status != null ? status.value : this.status),
+      success: (success != null ? success.value : this.success),
+      msg: (msg != null ? msg.value : this.msg),
+      retiredCount: (retiredCount != null
+          ? retiredCount.value
+          : this.retiredCount),
+      errors: (errors != null ? errors.value : this.errors),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesInventoryRepairRepair {
   const WebApiModulesInventoryRepairRepair({
     this.repairId,
@@ -360129,1008 +362654,6 @@ extension $WebApiModulesWarehouseContractCancelContractRequestExtension
 }
 
 @JsonSerializable(explicitToJson: true)
-class WebApiModulesWarehouseContractContainerContractDocument {
-  const WebApiModulesWarehouseContractContainerContractDocument({
-    this.contractId,
-    this.copying,
-    this.documentId,
-    this.documentTypeId,
-    this.uniqueId1,
-    this.uniqueId2,
-    this.uniqueId1Int,
-    this.description,
-    this.inputByUsersId,
-    this.attachDate,
-    this.attachTime,
-    this.attachToEmail,
-    this.inactive,
-    this.dateStamp,
-    this.extension,
-    this.fileExtension,
-    this.documentType,
-    this.inputBy,
-    this.hasImage,
-    this.hasFile,
-    this.imageDocumentCount,
-    this.fileIsModified,
-    this.fileDataUrl,
-    this.filePath,
-    this.auditNote,
-    this.recordTitle,
-    this.urlIdentifier,
-    this.fields,
-    this.custom,
-    this.defaultFieldAttributes,
-    this.original,
-    this.translation,
-    this.hasImport,
-    this.hasDocuments,
-    this.createdByUserId,
-    this.createdByUserName,
-    this.createdDateTime,
-    this.modifiedByUserId,
-    this.modifiedByUserName,
-    this.modifiedDateTime,
-  });
-
-  factory WebApiModulesWarehouseContractContainerContractDocument.fromJson(
-    Map<String, dynamic> json,
-  ) => _$WebApiModulesWarehouseContractContainerContractDocumentFromJson(json);
-
-  static const toJsonFactory =
-      _$WebApiModulesWarehouseContractContainerContractDocumentToJson;
-  Map<String, dynamic> toJson() =>
-      _$WebApiModulesWarehouseContractContainerContractDocumentToJson(this);
-
-  @JsonKey(name: 'ContractId', includeIfNull: false)
-  final String? contractId;
-  @JsonKey(name: 'copying', includeIfNull: false)
-  final bool? copying;
-  @JsonKey(name: 'DocumentId', includeIfNull: false)
-  final String? documentId;
-  @JsonKey(name: 'DocumentTypeId', includeIfNull: false)
-  final String? documentTypeId;
-  @JsonKey(name: 'UniqueId1', includeIfNull: false)
-  final String? uniqueId1;
-  @JsonKey(name: 'UniqueId2', includeIfNull: false)
-  final String? uniqueId2;
-  @JsonKey(name: 'UniqueId1Int', includeIfNull: false)
-  final int? uniqueId1Int;
-  @JsonKey(name: 'Description', includeIfNull: false)
-  final String? description;
-  @JsonKey(name: 'InputByUsersId', includeIfNull: false)
-  final String? inputByUsersId;
-  @JsonKey(name: 'AttachDate', includeIfNull: false)
-  final String? attachDate;
-  @JsonKey(name: 'AttachTime', includeIfNull: false)
-  final String? attachTime;
-  @JsonKey(name: 'AttachToEmail', includeIfNull: false)
-  final bool? attachToEmail;
-  @JsonKey(name: 'Inactive', includeIfNull: false)
-  final bool? inactive;
-  @JsonKey(name: 'DateStamp', includeIfNull: false)
-  final String? dateStamp;
-  @JsonKey(name: 'Extension', includeIfNull: false)
-  final String? extension;
-  @JsonKey(name: 'FileExtension', includeIfNull: false)
-  final String? fileExtension;
-  @JsonKey(name: 'DocumentType', includeIfNull: false)
-  final String? documentType;
-  @JsonKey(name: 'InputBy', includeIfNull: false)
-  final String? inputBy;
-  @JsonKey(name: 'HasImage', includeIfNull: false)
-  final bool? hasImage;
-  @JsonKey(name: 'HasFile', includeIfNull: false)
-  final bool? hasFile;
-  @JsonKey(name: 'ImageDocumentCount', includeIfNull: false)
-  final int? imageDocumentCount;
-  @JsonKey(name: 'FileIsModified', includeIfNull: false)
-  final bool? fileIsModified;
-  @JsonKey(name: 'FileDataUrl', includeIfNull: false)
-  final String? fileDataUrl;
-  @JsonKey(name: 'FilePath', includeIfNull: false)
-  final String? filePath;
-  @JsonKey(name: 'AuditNote', includeIfNull: false)
-  final String? auditNote;
-  @JsonKey(name: 'RecordTitle', includeIfNull: false)
-  final String? recordTitle;
-  @JsonKey(name: 'UrlIdentifier', includeIfNull: false)
-  final dynamic urlIdentifier;
-  @JsonKey(
-    name: '_Fields',
-    includeIfNull: false,
-    defaultValue: <FwStandardBusinessLogicFwBusinessLogicFieldDefinition>[],
-  )
-  final List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields;
-  @JsonKey(
-    name: '_Custom',
-    includeIfNull: false,
-    defaultValue: <FwStandardDataFwCustomValue>[],
-  )
-  final List<FwStandardDataFwCustomValue>? custom;
-  @JsonKey(
-    name: '_DefaultFieldAttributes',
-    includeIfNull: false,
-    defaultValue: <FwStandardDataFwDefaultAttribute>[],
-  )
-  final List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes;
-  @JsonKey(name: '_Original', includeIfNull: false)
-  final FwStandardBusinessLogicFwBusinessLogic? original;
-  @JsonKey(
-    name: '_Translation',
-    includeIfNull: false,
-    defaultValue: <FwStandardDataFwTranslatedValue>[],
-  )
-  final List<FwStandardDataFwTranslatedValue>? translation;
-  @JsonKey(name: '_HasImport', includeIfNull: false)
-  final bool? hasImport;
-  @JsonKey(name: '_HasDocuments', includeIfNull: false)
-  final bool? hasDocuments;
-  @JsonKey(name: 'CreatedByUserId', includeIfNull: false)
-  final String? createdByUserId;
-  @JsonKey(name: 'CreatedByUserName', includeIfNull: false)
-  final String? createdByUserName;
-  @JsonKey(name: 'CreatedDateTime', includeIfNull: false)
-  final String? createdDateTime;
-  @JsonKey(name: 'ModifiedByUserId', includeIfNull: false)
-  final String? modifiedByUserId;
-  @JsonKey(name: 'ModifiedByUserName', includeIfNull: false)
-  final String? modifiedByUserName;
-  @JsonKey(name: 'ModifiedDateTime', includeIfNull: false)
-  final String? modifiedDateTime;
-  static const fromJsonFactory =
-      _$WebApiModulesWarehouseContractContainerContractDocumentFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! WebApiModulesWarehouseContractContainerContractDocument) {
-      return false;
-    }
-    if (!(identical(other.contractId, contractId) ||
-        const DeepCollectionEquality().equals(other.contractId, contractId))) {
-      return false;
-    }
-    if (!(identical(other.copying, copying) ||
-        const DeepCollectionEquality().equals(other.copying, copying))) {
-      return false;
-    }
-    if (!(identical(other.documentId, documentId) ||
-        const DeepCollectionEquality().equals(other.documentId, documentId))) {
-      return false;
-    }
-    if (!(identical(other.documentTypeId, documentTypeId) ||
-        const DeepCollectionEquality().equals(
-          other.documentTypeId,
-          documentTypeId,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.uniqueId1, uniqueId1) ||
-        const DeepCollectionEquality().equals(other.uniqueId1, uniqueId1))) {
-      return false;
-    }
-    if (!(identical(other.uniqueId2, uniqueId2) ||
-        const DeepCollectionEquality().equals(other.uniqueId2, uniqueId2))) {
-      return false;
-    }
-    if (!(identical(other.uniqueId1Int, uniqueId1Int) ||
-        const DeepCollectionEquality().equals(
-          other.uniqueId1Int,
-          uniqueId1Int,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.description, description) ||
-        const DeepCollectionEquality().equals(
-          other.description,
-          description,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.inputByUsersId, inputByUsersId) ||
-        const DeepCollectionEquality().equals(
-          other.inputByUsersId,
-          inputByUsersId,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.attachDate, attachDate) ||
-        const DeepCollectionEquality().equals(other.attachDate, attachDate))) {
-      return false;
-    }
-    if (!(identical(other.attachTime, attachTime) ||
-        const DeepCollectionEquality().equals(other.attachTime, attachTime))) {
-      return false;
-    }
-    if (!(identical(other.attachToEmail, attachToEmail) ||
-        const DeepCollectionEquality().equals(
-          other.attachToEmail,
-          attachToEmail,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.inactive, inactive) ||
-        const DeepCollectionEquality().equals(other.inactive, inactive))) {
-      return false;
-    }
-    if (!(identical(other.dateStamp, dateStamp) ||
-        const DeepCollectionEquality().equals(other.dateStamp, dateStamp))) {
-      return false;
-    }
-    if (!(identical(other.extension, extension) ||
-        const DeepCollectionEquality().equals(other.extension, extension))) {
-      return false;
-    }
-    if (!(identical(other.fileExtension, fileExtension) ||
-        const DeepCollectionEquality().equals(
-          other.fileExtension,
-          fileExtension,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.documentType, documentType) ||
-        const DeepCollectionEquality().equals(
-          other.documentType,
-          documentType,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.inputBy, inputBy) ||
-        const DeepCollectionEquality().equals(other.inputBy, inputBy))) {
-      return false;
-    }
-    if (!(identical(other.hasImage, hasImage) ||
-        const DeepCollectionEquality().equals(other.hasImage, hasImage))) {
-      return false;
-    }
-    if (!(identical(other.hasFile, hasFile) ||
-        const DeepCollectionEquality().equals(other.hasFile, hasFile))) {
-      return false;
-    }
-    if (!(identical(other.imageDocumentCount, imageDocumentCount) ||
-        const DeepCollectionEquality().equals(
-          other.imageDocumentCount,
-          imageDocumentCount,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.fileIsModified, fileIsModified) ||
-        const DeepCollectionEquality().equals(
-          other.fileIsModified,
-          fileIsModified,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.fileDataUrl, fileDataUrl) ||
-        const DeepCollectionEquality().equals(
-          other.fileDataUrl,
-          fileDataUrl,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.filePath, filePath) ||
-        const DeepCollectionEquality().equals(other.filePath, filePath))) {
-      return false;
-    }
-    if (!(identical(other.auditNote, auditNote) ||
-        const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
-      return false;
-    }
-    if (!(identical(other.recordTitle, recordTitle) ||
-        const DeepCollectionEquality().equals(
-          other.recordTitle,
-          recordTitle,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.urlIdentifier, urlIdentifier) ||
-        const DeepCollectionEquality().equals(
-          other.urlIdentifier,
-          urlIdentifier,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.fields, fields) ||
-        const DeepCollectionEquality().equals(other.fields, fields))) {
-      return false;
-    }
-    if (!(identical(other.custom, custom) ||
-        const DeepCollectionEquality().equals(other.custom, custom))) {
-      return false;
-    }
-    if (!(identical(other.defaultFieldAttributes, defaultFieldAttributes) ||
-        const DeepCollectionEquality().equals(
-          other.defaultFieldAttributes,
-          defaultFieldAttributes,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.original, original) ||
-        const DeepCollectionEquality().equals(other.original, original))) {
-      return false;
-    }
-    if (!(identical(other.translation, translation) ||
-        const DeepCollectionEquality().equals(
-          other.translation,
-          translation,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.hasImport, hasImport) ||
-        const DeepCollectionEquality().equals(other.hasImport, hasImport))) {
-      return false;
-    }
-    if (!(identical(other.hasDocuments, hasDocuments) ||
-        const DeepCollectionEquality().equals(
-          other.hasDocuments,
-          hasDocuments,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.createdByUserId, createdByUserId) ||
-        const DeepCollectionEquality().equals(
-          other.createdByUserId,
-          createdByUserId,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.createdByUserName, createdByUserName) ||
-        const DeepCollectionEquality().equals(
-          other.createdByUserName,
-          createdByUserName,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.createdDateTime, createdDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.createdDateTime,
-          createdDateTime,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.modifiedByUserId, modifiedByUserId) ||
-        const DeepCollectionEquality().equals(
-          other.modifiedByUserId,
-          modifiedByUserId,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.modifiedByUserName, modifiedByUserName) ||
-        const DeepCollectionEquality().equals(
-          other.modifiedByUserName,
-          modifiedByUserName,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.modifiedDateTime, modifiedDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.modifiedDateTime,
-          modifiedDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(contractId) ^
-      const DeepCollectionEquality().hash(copying) ^
-      const DeepCollectionEquality().hash(documentId) ^
-      const DeepCollectionEquality().hash(documentTypeId) ^
-      const DeepCollectionEquality().hash(uniqueId1) ^
-      const DeepCollectionEquality().hash(uniqueId2) ^
-      const DeepCollectionEquality().hash(uniqueId1Int) ^
-      const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(inputByUsersId) ^
-      const DeepCollectionEquality().hash(attachDate) ^
-      const DeepCollectionEquality().hash(attachTime) ^
-      const DeepCollectionEquality().hash(attachToEmail) ^
-      const DeepCollectionEquality().hash(inactive) ^
-      const DeepCollectionEquality().hash(dateStamp) ^
-      const DeepCollectionEquality().hash(extension) ^
-      const DeepCollectionEquality().hash(fileExtension) ^
-      const DeepCollectionEquality().hash(documentType) ^
-      const DeepCollectionEquality().hash(inputBy) ^
-      const DeepCollectionEquality().hash(hasImage) ^
-      const DeepCollectionEquality().hash(hasFile) ^
-      const DeepCollectionEquality().hash(imageDocumentCount) ^
-      const DeepCollectionEquality().hash(fileIsModified) ^
-      const DeepCollectionEquality().hash(fileDataUrl) ^
-      const DeepCollectionEquality().hash(filePath) ^
-      const DeepCollectionEquality().hash(auditNote) ^
-      const DeepCollectionEquality().hash(recordTitle) ^
-      const DeepCollectionEquality().hash(urlIdentifier) ^
-      const DeepCollectionEquality().hash(fields) ^
-      const DeepCollectionEquality().hash(custom) ^
-      const DeepCollectionEquality().hash(defaultFieldAttributes) ^
-      const DeepCollectionEquality().hash(original) ^
-      const DeepCollectionEquality().hash(translation) ^
-      const DeepCollectionEquality().hash(hasImport) ^
-      const DeepCollectionEquality().hash(hasDocuments) ^
-      const DeepCollectionEquality().hash(createdByUserId) ^
-      const DeepCollectionEquality().hash(createdByUserName) ^
-      const DeepCollectionEquality().hash(createdDateTime) ^
-      const DeepCollectionEquality().hash(modifiedByUserId) ^
-      const DeepCollectionEquality().hash(modifiedByUserName) ^
-      const DeepCollectionEquality().hash(modifiedDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $WebApiModulesWarehouseContractContainerContractDocumentExtension
-    on WebApiModulesWarehouseContractContainerContractDocument {
-  WebApiModulesWarehouseContractContainerContractDocument copyWith({
-    String? contractId,
-    bool? copying,
-    String? documentId,
-    String? documentTypeId,
-    String? uniqueId1,
-    String? uniqueId2,
-    int? uniqueId1Int,
-    String? description,
-    String? inputByUsersId,
-    String? attachDate,
-    String? attachTime,
-    bool? attachToEmail,
-    bool? inactive,
-    String? dateStamp,
-    String? extension,
-    String? fileExtension,
-    String? documentType,
-    String? inputBy,
-    bool? hasImage,
-    bool? hasFile,
-    int? imageDocumentCount,
-    bool? fileIsModified,
-    String? fileDataUrl,
-    String? filePath,
-    String? auditNote,
-    String? recordTitle,
-    dynamic urlIdentifier,
-    List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields,
-    List<FwStandardDataFwCustomValue>? custom,
-    List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes,
-    FwStandardBusinessLogicFwBusinessLogic? original,
-    List<FwStandardDataFwTranslatedValue>? translation,
-    bool? hasImport,
-    bool? hasDocuments,
-    String? createdByUserId,
-    String? createdByUserName,
-    String? createdDateTime,
-    String? modifiedByUserId,
-    String? modifiedByUserName,
-    String? modifiedDateTime,
-  }) {
-    return WebApiModulesWarehouseContractContainerContractDocument(
-      contractId: contractId ?? this.contractId,
-      copying: copying ?? this.copying,
-      documentId: documentId ?? this.documentId,
-      documentTypeId: documentTypeId ?? this.documentTypeId,
-      uniqueId1: uniqueId1 ?? this.uniqueId1,
-      uniqueId2: uniqueId2 ?? this.uniqueId2,
-      uniqueId1Int: uniqueId1Int ?? this.uniqueId1Int,
-      description: description ?? this.description,
-      inputByUsersId: inputByUsersId ?? this.inputByUsersId,
-      attachDate: attachDate ?? this.attachDate,
-      attachTime: attachTime ?? this.attachTime,
-      attachToEmail: attachToEmail ?? this.attachToEmail,
-      inactive: inactive ?? this.inactive,
-      dateStamp: dateStamp ?? this.dateStamp,
-      extension: extension ?? this.extension,
-      fileExtension: fileExtension ?? this.fileExtension,
-      documentType: documentType ?? this.documentType,
-      inputBy: inputBy ?? this.inputBy,
-      hasImage: hasImage ?? this.hasImage,
-      hasFile: hasFile ?? this.hasFile,
-      imageDocumentCount: imageDocumentCount ?? this.imageDocumentCount,
-      fileIsModified: fileIsModified ?? this.fileIsModified,
-      fileDataUrl: fileDataUrl ?? this.fileDataUrl,
-      filePath: filePath ?? this.filePath,
-      auditNote: auditNote ?? this.auditNote,
-      recordTitle: recordTitle ?? this.recordTitle,
-      urlIdentifier: urlIdentifier ?? this.urlIdentifier,
-      fields: fields ?? this.fields,
-      custom: custom ?? this.custom,
-      defaultFieldAttributes:
-          defaultFieldAttributes ?? this.defaultFieldAttributes,
-      original: original ?? this.original,
-      translation: translation ?? this.translation,
-      hasImport: hasImport ?? this.hasImport,
-      hasDocuments: hasDocuments ?? this.hasDocuments,
-      createdByUserId: createdByUserId ?? this.createdByUserId,
-      createdByUserName: createdByUserName ?? this.createdByUserName,
-      createdDateTime: createdDateTime ?? this.createdDateTime,
-      modifiedByUserId: modifiedByUserId ?? this.modifiedByUserId,
-      modifiedByUserName: modifiedByUserName ?? this.modifiedByUserName,
-      modifiedDateTime: modifiedDateTime ?? this.modifiedDateTime,
-    );
-  }
-
-  WebApiModulesWarehouseContractContainerContractDocument copyWithWrapped({
-    Wrapped<String?>? contractId,
-    Wrapped<bool?>? copying,
-    Wrapped<String?>? documentId,
-    Wrapped<String?>? documentTypeId,
-    Wrapped<String?>? uniqueId1,
-    Wrapped<String?>? uniqueId2,
-    Wrapped<int?>? uniqueId1Int,
-    Wrapped<String?>? description,
-    Wrapped<String?>? inputByUsersId,
-    Wrapped<String?>? attachDate,
-    Wrapped<String?>? attachTime,
-    Wrapped<bool?>? attachToEmail,
-    Wrapped<bool?>? inactive,
-    Wrapped<String?>? dateStamp,
-    Wrapped<String?>? extension,
-    Wrapped<String?>? fileExtension,
-    Wrapped<String?>? documentType,
-    Wrapped<String?>? inputBy,
-    Wrapped<bool?>? hasImage,
-    Wrapped<bool?>? hasFile,
-    Wrapped<int?>? imageDocumentCount,
-    Wrapped<bool?>? fileIsModified,
-    Wrapped<String?>? fileDataUrl,
-    Wrapped<String?>? filePath,
-    Wrapped<String?>? auditNote,
-    Wrapped<String?>? recordTitle,
-    Wrapped<dynamic>? urlIdentifier,
-    Wrapped<List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>?>?
-    fields,
-    Wrapped<List<FwStandardDataFwCustomValue>?>? custom,
-    Wrapped<List<FwStandardDataFwDefaultAttribute>?>? defaultFieldAttributes,
-    Wrapped<FwStandardBusinessLogicFwBusinessLogic?>? original,
-    Wrapped<List<FwStandardDataFwTranslatedValue>?>? translation,
-    Wrapped<bool?>? hasImport,
-    Wrapped<bool?>? hasDocuments,
-    Wrapped<String?>? createdByUserId,
-    Wrapped<String?>? createdByUserName,
-    Wrapped<String?>? createdDateTime,
-    Wrapped<String?>? modifiedByUserId,
-    Wrapped<String?>? modifiedByUserName,
-    Wrapped<String?>? modifiedDateTime,
-  }) {
-    return WebApiModulesWarehouseContractContainerContractDocument(
-      contractId: (contractId != null ? contractId.value : this.contractId),
-      copying: (copying != null ? copying.value : this.copying),
-      documentId: (documentId != null ? documentId.value : this.documentId),
-      documentTypeId: (documentTypeId != null
-          ? documentTypeId.value
-          : this.documentTypeId),
-      uniqueId1: (uniqueId1 != null ? uniqueId1.value : this.uniqueId1),
-      uniqueId2: (uniqueId2 != null ? uniqueId2.value : this.uniqueId2),
-      uniqueId1Int: (uniqueId1Int != null
-          ? uniqueId1Int.value
-          : this.uniqueId1Int),
-      description: (description != null ? description.value : this.description),
-      inputByUsersId: (inputByUsersId != null
-          ? inputByUsersId.value
-          : this.inputByUsersId),
-      attachDate: (attachDate != null ? attachDate.value : this.attachDate),
-      attachTime: (attachTime != null ? attachTime.value : this.attachTime),
-      attachToEmail: (attachToEmail != null
-          ? attachToEmail.value
-          : this.attachToEmail),
-      inactive: (inactive != null ? inactive.value : this.inactive),
-      dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
-      extension: (extension != null ? extension.value : this.extension),
-      fileExtension: (fileExtension != null
-          ? fileExtension.value
-          : this.fileExtension),
-      documentType: (documentType != null
-          ? documentType.value
-          : this.documentType),
-      inputBy: (inputBy != null ? inputBy.value : this.inputBy),
-      hasImage: (hasImage != null ? hasImage.value : this.hasImage),
-      hasFile: (hasFile != null ? hasFile.value : this.hasFile),
-      imageDocumentCount: (imageDocumentCount != null
-          ? imageDocumentCount.value
-          : this.imageDocumentCount),
-      fileIsModified: (fileIsModified != null
-          ? fileIsModified.value
-          : this.fileIsModified),
-      fileDataUrl: (fileDataUrl != null ? fileDataUrl.value : this.fileDataUrl),
-      filePath: (filePath != null ? filePath.value : this.filePath),
-      auditNote: (auditNote != null ? auditNote.value : this.auditNote),
-      recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
-      urlIdentifier: (urlIdentifier != null
-          ? urlIdentifier.value
-          : this.urlIdentifier),
-      fields: (fields != null ? fields.value : this.fields),
-      custom: (custom != null ? custom.value : this.custom),
-      defaultFieldAttributes: (defaultFieldAttributes != null
-          ? defaultFieldAttributes.value
-          : this.defaultFieldAttributes),
-      original: (original != null ? original.value : this.original),
-      translation: (translation != null ? translation.value : this.translation),
-      hasImport: (hasImport != null ? hasImport.value : this.hasImport),
-      hasDocuments: (hasDocuments != null
-          ? hasDocuments.value
-          : this.hasDocuments),
-      createdByUserId: (createdByUserId != null
-          ? createdByUserId.value
-          : this.createdByUserId),
-      createdByUserName: (createdByUserName != null
-          ? createdByUserName.value
-          : this.createdByUserName),
-      createdDateTime: (createdDateTime != null
-          ? createdDateTime.value
-          : this.createdDateTime),
-      modifiedByUserId: (modifiedByUserId != null
-          ? modifiedByUserId.value
-          : this.modifiedByUserId),
-      modifiedByUserName: (modifiedByUserName != null
-          ? modifiedByUserName.value
-          : this.modifiedByUserName),
-      modifiedDateTime: (modifiedDateTime != null
-          ? modifiedDateTime.value
-          : this.modifiedDateTime),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class WebApiModulesWarehouseContractContainerContractDocumentPostRequest {
-  const WebApiModulesWarehouseContractContainerContractDocumentPostRequest({
-    this.contractId,
-    this.documentTypeId,
-    this.description,
-    this.attachToEmail,
-    this.inactive,
-    this.fileIsModified,
-    this.fileDataUrl,
-    this.filePath,
-  });
-
-  factory WebApiModulesWarehouseContractContainerContractDocumentPostRequest.fromJson(
-    Map<String, dynamic> json,
-  ) =>
-      _$WebApiModulesWarehouseContractContainerContractDocumentPostRequestFromJson(
-        json,
-      );
-
-  static const toJsonFactory =
-      _$WebApiModulesWarehouseContractContainerContractDocumentPostRequestToJson;
-  Map<String, dynamic> toJson() =>
-      _$WebApiModulesWarehouseContractContainerContractDocumentPostRequestToJson(
-        this,
-      );
-
-  @JsonKey(name: 'ContractId', includeIfNull: false)
-  final String? contractId;
-  @JsonKey(name: 'DocumentTypeId', includeIfNull: false)
-  final String? documentTypeId;
-  @JsonKey(name: 'Description', includeIfNull: false)
-  final String? description;
-  @JsonKey(name: 'AttachToEmail', includeIfNull: false)
-  final bool? attachToEmail;
-  @JsonKey(name: 'Inactive', includeIfNull: false)
-  final bool? inactive;
-  @JsonKey(name: 'FileIsModified', includeIfNull: false)
-  final bool? fileIsModified;
-  @JsonKey(name: 'FileDataUrl', includeIfNull: false)
-  final String? fileDataUrl;
-  @JsonKey(name: 'FilePath', includeIfNull: false)
-  final String? filePath;
-  static const fromJsonFactory =
-      _$WebApiModulesWarehouseContractContainerContractDocumentPostRequestFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other
-        is! WebApiModulesWarehouseContractContainerContractDocumentPostRequest) {
-      return false;
-    }
-    if (!(identical(other.contractId, contractId) ||
-        const DeepCollectionEquality().equals(other.contractId, contractId))) {
-      return false;
-    }
-    if (!(identical(other.documentTypeId, documentTypeId) ||
-        const DeepCollectionEquality().equals(
-          other.documentTypeId,
-          documentTypeId,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.description, description) ||
-        const DeepCollectionEquality().equals(
-          other.description,
-          description,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.attachToEmail, attachToEmail) ||
-        const DeepCollectionEquality().equals(
-          other.attachToEmail,
-          attachToEmail,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.inactive, inactive) ||
-        const DeepCollectionEquality().equals(other.inactive, inactive))) {
-      return false;
-    }
-    if (!(identical(other.fileIsModified, fileIsModified) ||
-        const DeepCollectionEquality().equals(
-          other.fileIsModified,
-          fileIsModified,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.fileDataUrl, fileDataUrl) ||
-        const DeepCollectionEquality().equals(
-          other.fileDataUrl,
-          fileDataUrl,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.filePath, filePath) ||
-        const DeepCollectionEquality().equals(other.filePath, filePath))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(contractId) ^
-      const DeepCollectionEquality().hash(documentTypeId) ^
-      const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(attachToEmail) ^
-      const DeepCollectionEquality().hash(inactive) ^
-      const DeepCollectionEquality().hash(fileIsModified) ^
-      const DeepCollectionEquality().hash(fileDataUrl) ^
-      const DeepCollectionEquality().hash(filePath) ^
-      runtimeType.hashCode;
-}
-
-extension $WebApiModulesWarehouseContractContainerContractDocumentPostRequestExtension
-    on WebApiModulesWarehouseContractContainerContractDocumentPostRequest {
-  WebApiModulesWarehouseContractContainerContractDocumentPostRequest copyWith({
-    String? contractId,
-    String? documentTypeId,
-    String? description,
-    bool? attachToEmail,
-    bool? inactive,
-    bool? fileIsModified,
-    String? fileDataUrl,
-    String? filePath,
-  }) {
-    return WebApiModulesWarehouseContractContainerContractDocumentPostRequest(
-      contractId: contractId ?? this.contractId,
-      documentTypeId: documentTypeId ?? this.documentTypeId,
-      description: description ?? this.description,
-      attachToEmail: attachToEmail ?? this.attachToEmail,
-      inactive: inactive ?? this.inactive,
-      fileIsModified: fileIsModified ?? this.fileIsModified,
-      fileDataUrl: fileDataUrl ?? this.fileDataUrl,
-      filePath: filePath ?? this.filePath,
-    );
-  }
-
-  WebApiModulesWarehouseContractContainerContractDocumentPostRequest
-  copyWithWrapped({
-    Wrapped<String?>? contractId,
-    Wrapped<String?>? documentTypeId,
-    Wrapped<String?>? description,
-    Wrapped<bool?>? attachToEmail,
-    Wrapped<bool?>? inactive,
-    Wrapped<bool?>? fileIsModified,
-    Wrapped<String?>? fileDataUrl,
-    Wrapped<String?>? filePath,
-  }) {
-    return WebApiModulesWarehouseContractContainerContractDocumentPostRequest(
-      contractId: (contractId != null ? contractId.value : this.contractId),
-      documentTypeId: (documentTypeId != null
-          ? documentTypeId.value
-          : this.documentTypeId),
-      description: (description != null ? description.value : this.description),
-      attachToEmail: (attachToEmail != null
-          ? attachToEmail.value
-          : this.attachToEmail),
-      inactive: (inactive != null ? inactive.value : this.inactive),
-      fileIsModified: (fileIsModified != null
-          ? fileIsModified.value
-          : this.fileIsModified),
-      fileDataUrl: (fileDataUrl != null ? fileDataUrl.value : this.fileDataUrl),
-      filePath: (filePath != null ? filePath.value : this.filePath),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class WebApiModulesWarehouseContractContainerContractDocumentPutRequest {
-  const WebApiModulesWarehouseContractContainerContractDocumentPutRequest({
-    this.contractId,
-    this.documentId,
-    this.documentTypeId,
-    this.description,
-    this.attachToEmail,
-    this.inactive,
-    this.fileIsModified,
-    this.fileDataUrl,
-    this.filePath,
-  });
-
-  factory WebApiModulesWarehouseContractContainerContractDocumentPutRequest.fromJson(
-    Map<String, dynamic> json,
-  ) =>
-      _$WebApiModulesWarehouseContractContainerContractDocumentPutRequestFromJson(
-        json,
-      );
-
-  static const toJsonFactory =
-      _$WebApiModulesWarehouseContractContainerContractDocumentPutRequestToJson;
-  Map<String, dynamic> toJson() =>
-      _$WebApiModulesWarehouseContractContainerContractDocumentPutRequestToJson(
-        this,
-      );
-
-  @JsonKey(name: 'ContractId', includeIfNull: false)
-  final String? contractId;
-  @JsonKey(name: 'DocumentId', includeIfNull: false)
-  final String? documentId;
-  @JsonKey(name: 'DocumentTypeId', includeIfNull: false)
-  final String? documentTypeId;
-  @JsonKey(name: 'Description', includeIfNull: false)
-  final String? description;
-  @JsonKey(name: 'AttachToEmail', includeIfNull: false)
-  final bool? attachToEmail;
-  @JsonKey(name: 'Inactive', includeIfNull: false)
-  final bool? inactive;
-  @JsonKey(name: 'FileIsModified', includeIfNull: false)
-  final bool? fileIsModified;
-  @JsonKey(name: 'FileDataUrl', includeIfNull: false)
-  final String? fileDataUrl;
-  @JsonKey(name: 'FilePath', includeIfNull: false)
-  final String? filePath;
-  static const fromJsonFactory =
-      _$WebApiModulesWarehouseContractContainerContractDocumentPutRequestFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other
-        is! WebApiModulesWarehouseContractContainerContractDocumentPutRequest) {
-      return false;
-    }
-    if (!(identical(other.contractId, contractId) ||
-        const DeepCollectionEquality().equals(other.contractId, contractId))) {
-      return false;
-    }
-    if (!(identical(other.documentId, documentId) ||
-        const DeepCollectionEquality().equals(other.documentId, documentId))) {
-      return false;
-    }
-    if (!(identical(other.documentTypeId, documentTypeId) ||
-        const DeepCollectionEquality().equals(
-          other.documentTypeId,
-          documentTypeId,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.description, description) ||
-        const DeepCollectionEquality().equals(
-          other.description,
-          description,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.attachToEmail, attachToEmail) ||
-        const DeepCollectionEquality().equals(
-          other.attachToEmail,
-          attachToEmail,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.inactive, inactive) ||
-        const DeepCollectionEquality().equals(other.inactive, inactive))) {
-      return false;
-    }
-    if (!(identical(other.fileIsModified, fileIsModified) ||
-        const DeepCollectionEquality().equals(
-          other.fileIsModified,
-          fileIsModified,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.fileDataUrl, fileDataUrl) ||
-        const DeepCollectionEquality().equals(
-          other.fileDataUrl,
-          fileDataUrl,
-        ))) {
-      return false;
-    }
-    if (!(identical(other.filePath, filePath) ||
-        const DeepCollectionEquality().equals(other.filePath, filePath))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(contractId) ^
-      const DeepCollectionEquality().hash(documentId) ^
-      const DeepCollectionEquality().hash(documentTypeId) ^
-      const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(attachToEmail) ^
-      const DeepCollectionEquality().hash(inactive) ^
-      const DeepCollectionEquality().hash(fileIsModified) ^
-      const DeepCollectionEquality().hash(fileDataUrl) ^
-      const DeepCollectionEquality().hash(filePath) ^
-      runtimeType.hashCode;
-}
-
-extension $WebApiModulesWarehouseContractContainerContractDocumentPutRequestExtension
-    on WebApiModulesWarehouseContractContainerContractDocumentPutRequest {
-  WebApiModulesWarehouseContractContainerContractDocumentPutRequest copyWith({
-    String? contractId,
-    String? documentId,
-    String? documentTypeId,
-    String? description,
-    bool? attachToEmail,
-    bool? inactive,
-    bool? fileIsModified,
-    String? fileDataUrl,
-    String? filePath,
-  }) {
-    return WebApiModulesWarehouseContractContainerContractDocumentPutRequest(
-      contractId: contractId ?? this.contractId,
-      documentId: documentId ?? this.documentId,
-      documentTypeId: documentTypeId ?? this.documentTypeId,
-      description: description ?? this.description,
-      attachToEmail: attachToEmail ?? this.attachToEmail,
-      inactive: inactive ?? this.inactive,
-      fileIsModified: fileIsModified ?? this.fileIsModified,
-      fileDataUrl: fileDataUrl ?? this.fileDataUrl,
-      filePath: filePath ?? this.filePath,
-    );
-  }
-
-  WebApiModulesWarehouseContractContainerContractDocumentPutRequest
-  copyWithWrapped({
-    Wrapped<String?>? contractId,
-    Wrapped<String?>? documentId,
-    Wrapped<String?>? documentTypeId,
-    Wrapped<String?>? description,
-    Wrapped<bool?>? attachToEmail,
-    Wrapped<bool?>? inactive,
-    Wrapped<bool?>? fileIsModified,
-    Wrapped<String?>? fileDataUrl,
-    Wrapped<String?>? filePath,
-  }) {
-    return WebApiModulesWarehouseContractContainerContractDocumentPutRequest(
-      contractId: (contractId != null ? contractId.value : this.contractId),
-      documentId: (documentId != null ? documentId.value : this.documentId),
-      documentTypeId: (documentTypeId != null
-          ? documentTypeId.value
-          : this.documentTypeId),
-      description: (description != null ? description.value : this.description),
-      attachToEmail: (attachToEmail != null
-          ? attachToEmail.value
-          : this.attachToEmail),
-      inactive: (inactive != null ? inactive.value : this.inactive),
-      fileIsModified: (fileIsModified != null
-          ? fileIsModified.value
-          : this.fileIsModified),
-      fileDataUrl: (fileDataUrl != null ? fileDataUrl.value : this.fileDataUrl),
-      filePath: (filePath != null ? filePath.value : this.filePath),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
 class WebApiModulesWarehouseContractContract {
   const WebApiModulesWarehouseContractContract({
     this.contractId,
@@ -385739,6 +387262,7 @@ class WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReservatio
     this.toDateTime,
     this.estimatedStopDate,
     this.toDateTimeDisplay,
+    this.firstStagedDateTime,
     this.isFuture,
     this.roundTripRental,
     this.late,
@@ -385871,6 +387395,8 @@ class WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReservatio
   final DateTime? estimatedStopDate;
   @JsonKey(name: 'ToDateTimeDisplay', includeIfNull: false)
   final String? toDateTimeDisplay;
+  @JsonKey(name: 'FirstStagedDateTime', includeIfNull: false)
+  final DateTime? firstStagedDateTime;
   @JsonKey(name: 'IsFuture', includeIfNull: false)
   final bool? isFuture;
   @JsonKey(name: 'RoundTripRental', includeIfNull: false)
@@ -386174,6 +387700,13 @@ class WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReservatio
         ))) {
       return false;
     }
+    if (!(identical(other.firstStagedDateTime, firstStagedDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.firstStagedDateTime,
+          firstStagedDateTime,
+        ))) {
+      return false;
+    }
     if (!(identical(other.isFuture, isFuture) ||
         const DeepCollectionEquality().equals(other.isFuture, isFuture))) {
       return false;
@@ -386464,6 +387997,7 @@ class WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReservatio
       const DeepCollectionEquality().hash(toDateTime) ^
       const DeepCollectionEquality().hash(estimatedStopDate) ^
       const DeepCollectionEquality().hash(toDateTimeDisplay) ^
+      const DeepCollectionEquality().hash(firstStagedDateTime) ^
       const DeepCollectionEquality().hash(isFuture) ^
       const DeepCollectionEquality().hash(roundTripRental) ^
       const DeepCollectionEquality().hash(late) ^
@@ -386553,6 +388087,7 @@ extension $WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReser
     DateTime? toDateTime,
     DateTime? estimatedStopDate,
     String? toDateTimeDisplay,
+    DateTime? firstStagedDateTime,
     bool? isFuture,
     bool? roundTripRental,
     bool? late,
@@ -386633,6 +388168,7 @@ extension $WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReser
       toDateTime: toDateTime ?? this.toDateTime,
       estimatedStopDate: estimatedStopDate ?? this.estimatedStopDate,
       toDateTimeDisplay: toDateTimeDisplay ?? this.toDateTimeDisplay,
+      firstStagedDateTime: firstStagedDateTime ?? this.firstStagedDateTime,
       isFuture: isFuture ?? this.isFuture,
       roundTripRental: roundTripRental ?? this.roundTripRental,
       late: late ?? this.late,
@@ -386749,6 +388285,7 @@ extension $WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReser
     Wrapped<DateTime?>? toDateTime,
     Wrapped<DateTime?>? estimatedStopDate,
     Wrapped<String?>? toDateTimeDisplay,
+    Wrapped<DateTime?>? firstStagedDateTime,
     Wrapped<bool?>? isFuture,
     Wrapped<bool?>? roundTripRental,
     Wrapped<bool?>? late,
@@ -386862,6 +388399,9 @@ extension $WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReser
       toDateTimeDisplay: (toDateTimeDisplay != null
           ? toDateTimeDisplay.value
           : this.toDateTimeDisplay),
+      firstStagedDateTime: (firstStagedDateTime != null
+          ? firstStagedDateTime.value
+          : this.firstStagedDateTime),
       isFuture: (isFuture != null ? isFuture.value : this.isFuture),
       roundTripRental: (roundTripRental != null
           ? roundTripRental.value
@@ -393327,9 +394867,9 @@ class $JsonSerializableConverter extends chopper.JsonConverter {
 
     if (ResultType == DateTime) {
       return response.copyWith(
-        body:
-            DateTime.parse((response.body as String).replaceAll('"', ''))
-                as ResultType,
+        body: DateTime.parse(
+          (response.body as String).replaceAll('"', ''),
+        ) as ResultType,
       );
     }
 
