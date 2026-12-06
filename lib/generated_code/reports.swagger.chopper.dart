@@ -9080,33 +9080,6 @@ final class _$Reports extends Reports {
   }
 
   @override
-  Future<Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/fwutility/serverutcdatetime');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      FwCoreControllersGetServerUtcDateTimeResponse
-    >($request);
-  }
-
-  @override
   Future<Response<FwStandardReportingFwReportRenderResponse>>
   _gldistributionreportRenderPost({
     required FwStandardReportingFwReportRenderRequest? body,
@@ -12752,7 +12725,7 @@ final class _$Reports extends Reports {
   @override
   Future<Response<WebApiModulesBillingInvoiceInvoice>>
   _invoicereportInvoiceInvoiceidGet({
-    required String? invoiceId,
+    required String? invoiceid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -12764,7 +12737,7 @@ final class _$Reports extends Reports {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/invoicereport/invoice/{invoiceid}');
+    final Uri $url = Uri.parse('/invoicereport/invoice/${invoiceid}');
     final Request $request = Request(
       'GET',
       $url,
@@ -12780,7 +12753,7 @@ final class _$Reports extends Reports {
   @override
   Future<Response<WebApiModulesReportsBillingInvoiceReportPaymentLinkResponse>>
   _invoicereportPaymentlinkOfficelocationidGet({
-    required String? officeLocationId,
+    required String? officelocationid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -12792,7 +12765,9 @@ final class _$Reports extends Reports {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/invoicereport/paymentlink/{officelocationid}');
+    final Uri $url = Uri.parse(
+      '/invoicereport/paymentlink/${officelocationid}',
+    );
     final Request $request = Request(
       'GET',
       $url,

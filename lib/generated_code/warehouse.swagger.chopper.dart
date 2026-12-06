@@ -360,31 +360,4 @@ final class _$Warehouse extends Warehouse {
       FwStandardSqlServerFwJsonDataTable
     >($request);
   }
-
-  @override
-  Future<Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/fwutility/serverutcdatetime');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      FwCoreControllersGetServerUtcDateTimeResponse
-    >($request);
-  }
 }

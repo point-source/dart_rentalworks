@@ -27,21 +27,6 @@ _$FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResultToJson(
   instance,
 ) => <String, dynamic>{'downloadUrl': ?instance.downloadUrl};
 
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
-
 FwStandardBusinessLogicFwBusinessLogic
 _$FwStandardBusinessLogicFwBusinessLogicFromJson(
   Map<String, dynamic> json,
@@ -3528,6 +3513,38 @@ _$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsActivityTypeA
   'Sort': ?instance.sort,
 };
 
+FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+_$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogicFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic(
+  items:
+      (json['Items'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WebApiModulesSettingsOrderSettingsCancelReasonCancelReason.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  pageNo: (json['PageNo'] as num?)?.toInt(),
+  pageSize: (json['PageSize'] as num?)?.toInt(),
+  totalItems: (json['TotalItems'] as num?)?.toInt(),
+  sort: json['Sort'] as String?,
+);
+
+Map<String, dynamic>
+_$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogicToJson(
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+  instance,
+) => <String, dynamic>{
+  'Items': ?instance.items?.map((e) => e.toJson()).toList(),
+  'PageNo': ?instance.pageNo,
+  'PageSize': ?instance.pageSize,
+  'TotalItems': ?instance.totalItems,
+  'Sort': ?instance.sort,
+};
+
 FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsDiscountReasonDiscountReasonLogic
 _$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsDiscountReasonDiscountReasonLogicFromJson(
   Map<String, dynamic> json,
@@ -4771,6 +4788,38 @@ _$FwStandardModelsFwQueryResponseWebApiModulesSettingsRepairSettingsRepairItemSt
   'Sort': ?instance.sort,
 };
 
+FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+_$FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogicFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic(
+  items:
+      (json['Items'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  pageNo: (json['PageNo'] as num?)?.toInt(),
+  pageSize: (json['PageSize'] as num?)?.toInt(),
+  totalItems: (json['TotalItems'] as num?)?.toInt(),
+  sort: json['Sort'] as String?,
+);
+
+Map<String, dynamic>
+_$FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogicToJson(
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+  instance,
+) => <String, dynamic>{
+  'Items': ?instance.items?.map((e) => e.toJson()).toList(),
+  'PageNo': ?instance.pageNo,
+  'PageSize': ?instance.pageSize,
+  'TotalItems': ?instance.totalItems,
+  'Sort': ?instance.sort,
+};
+
 FwStandardModelsFwQueryResponseWebApiModulesSettingsSetSettingsOpeningOpeningLogic
 _$FwStandardModelsFwQueryResponseWebApiModulesSettingsSetSettingsOpeningOpeningLogicFromJson(
   Map<String, dynamic> json,
@@ -5370,6 +5419,38 @@ _$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsPoAccrualSer
 Map<String, dynamic>
 _$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsPoAccrualServiceSettingsPoAccrualServiceSettingsLogicToJson(
   FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsPoAccrualServiceSettingsPoAccrualServiceSettingsLogic
+  instance,
+) => <String, dynamic>{
+  'Items': ?instance.items?.map((e) => e.toJson()).toList(),
+  'PageNo': ?instance.pageNo,
+  'PageSize': ?instance.pageSize,
+  'TotalItems': ?instance.totalItems,
+  'Sort': ?instance.sort,
+};
+
+FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+_$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogicFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic(
+  items:
+      (json['Items'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  pageNo: (json['PageNo'] as num?)?.toInt(),
+  pageSize: (json['PageSize'] as num?)?.toInt(),
+  totalItems: (json['TotalItems'] as num?)?.toInt(),
+  sort: json['Sort'] as String?,
+);
+
+Map<String, dynamic>
+_$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogicToJson(
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
   instance,
 ) => <String, dynamic>{
   'Items': ?instance.items?.map((e) => e.toJson()).toList(),
@@ -6816,6 +6897,23 @@ Map<String, dynamic> _$FwStandardSqlServerTSpStatusResponseToJson(
   'status': ?instance.status,
   'success': ?instance.success,
   'msg': ?instance.msg,
+};
+
+FwStandardUtilitiesFwEmailUtilitySendEmailResponse
+_$FwStandardUtilitiesFwEmailUtilitySendEmailResponseFromJson(
+  Map<String, dynamic> json,
+) => FwStandardUtilitiesFwEmailUtilitySendEmailResponse(
+  success: json['Success'] as bool?,
+  statusCode: json['StatusCode'] as String?,
+  statusMessage: json['StatusMessage'] as String?,
+);
+
+Map<String, dynamic> _$FwStandardUtilitiesFwEmailUtilitySendEmailResponseToJson(
+  FwStandardUtilitiesFwEmailUtilitySendEmailResponse instance,
+) => <String, dynamic>{
+  'Success': ?instance.success,
+  'StatusCode': ?instance.statusCode,
+  'StatusMessage': ?instance.statusMessage,
 };
 
 MicrosoftAspNetCoreMvcActionResult _$MicrosoftAspNetCoreMvcActionResultFromJson(
@@ -15316,6 +15414,7 @@ _$WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalogFromJson(
 ) => WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog(
   storefrontCatalogId: json['StorefrontCatalogId'] as String?,
   description: json['Description'] as String?,
+  orderBy: (json['OrderBy'] as num?)?.toInt(),
   rental: json['Rental'] as bool?,
   sales: json['Sales'] as bool?,
   integration: json['Integration'] as String?,
@@ -15400,6 +15499,7 @@ _$WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalogToJson(
 ) => <String, dynamic>{
   'StorefrontCatalogId': ?instance.storefrontCatalogId,
   'Description': ?instance.description,
+  'OrderBy': ?instance.orderBy,
   'Rental': ?instance.rental,
   'Sales': ?instance.sales,
   'Integration': ?instance.integration,
@@ -18785,6 +18885,96 @@ _$WebApiModulesSettingsOrderSettingsActivityTypeActivityTypeToJson(
   'IsWarehouseOutbound': ?instance.isWarehouseOutbound,
   'IsWarehouseInbound': ?instance.isWarehouseInbound,
   'IsWarehouseDispatch': ?instance.isWarehouseDispatch,
+  'Inactive': ?instance.inactive,
+  'DateStamp': ?instance.dateStamp,
+  'AuditNote': ?instance.auditNote,
+  'RecordTitle': ?instance.recordTitle,
+  'UrlIdentifier': ?instance.urlIdentifier,
+  '_Fields': ?instance.fields?.map((e) => e.toJson()).toList(),
+  '_Custom': ?instance.custom?.map((e) => e.toJson()).toList(),
+  '_DefaultFieldAttributes': ?instance.defaultFieldAttributes
+      ?.map((e) => e.toJson())
+      .toList(),
+  '_Original': ?instance.original?.toJson(),
+  '_Translation': ?instance.translation?.map((e) => e.toJson()).toList(),
+  '_HasImport': ?instance.hasImport,
+  '_HasDocuments': ?instance.hasDocuments,
+  'CreatedByUserId': ?instance.createdByUserId,
+  'CreatedByUserName': ?instance.createdByUserName,
+  'CreatedDateTime': ?instance.createdDateTime,
+  'ModifiedByUserId': ?instance.modifiedByUserId,
+  'ModifiedByUserName': ?instance.modifiedByUserName,
+  'ModifiedDateTime': ?instance.modifiedDateTime,
+};
+
+WebApiModulesSettingsOrderSettingsCancelReasonCancelReason
+_$WebApiModulesSettingsOrderSettingsCancelReasonCancelReasonFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesSettingsOrderSettingsCancelReasonCancelReason(
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReason: json['CancelReason'] as String?,
+  inactive: json['Inactive'] as bool?,
+  dateStamp: json['DateStamp'] as String?,
+  auditNote: json['AuditNote'] as String?,
+  recordTitle: json['RecordTitle'] as String?,
+  urlIdentifier: json['UrlIdentifier'],
+  fields:
+      (json['_Fields'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardBusinessLogicFwBusinessLogicFieldDefinition.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  custom:
+      (json['_Custom'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardDataFwCustomValue.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      [],
+  defaultFieldAttributes:
+      (json['_DefaultFieldAttributes'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwDefaultAttribute.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  original: json['_Original'] == null
+      ? null
+      : FwStandardBusinessLogicFwBusinessLogic.fromJson(
+          json['_Original'] as Map<String, dynamic>,
+        ),
+  translation:
+      (json['_Translation'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwTranslatedValue.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  hasImport: json['_HasImport'] as bool?,
+  hasDocuments: json['_HasDocuments'] as bool?,
+  createdByUserId: json['CreatedByUserId'] as String?,
+  createdByUserName: json['CreatedByUserName'] as String?,
+  createdDateTime: json['CreatedDateTime'] as String?,
+  modifiedByUserId: json['ModifiedByUserId'] as String?,
+  modifiedByUserName: json['ModifiedByUserName'] as String?,
+  modifiedDateTime: json['ModifiedDateTime'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesSettingsOrderSettingsCancelReasonCancelReasonToJson(
+  WebApiModulesSettingsOrderSettingsCancelReasonCancelReason instance,
+) => <String, dynamic>{
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReason': ?instance.cancelReason,
   'Inactive': ?instance.inactive,
   'DateStamp': ?instance.dateStamp,
   'AuditNote': ?instance.auditNote,
@@ -22977,6 +23167,102 @@ _$WebApiModulesSettingsRepairSettingsRepairItemStatusRepairItemStatusToJson(
   'ModifiedDateTime': ?instance.modifiedDateTime,
 };
 
+WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog
+_$WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog(
+  id: (json['Id'] as num?)?.toInt(),
+  serviceName: json['ServiceName'] as String?,
+  serverName: json['ServerName'] as String?,
+  logDateTime: json['LogDateTime'] == null
+      ? null
+      : DateTime.parse(json['LogDateTime'] as String),
+  logMessage: json['LogMessage'] as String?,
+  dateStamp: json['DateStamp'] as String?,
+  auditNote: json['AuditNote'] as String?,
+  recordTitle: json['RecordTitle'] as String?,
+  urlIdentifier: json['UrlIdentifier'],
+  fields:
+      (json['_Fields'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardBusinessLogicFwBusinessLogicFieldDefinition.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  custom:
+      (json['_Custom'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardDataFwCustomValue.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      [],
+  defaultFieldAttributes:
+      (json['_DefaultFieldAttributes'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwDefaultAttribute.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  original: json['_Original'] == null
+      ? null
+      : FwStandardBusinessLogicFwBusinessLogic.fromJson(
+          json['_Original'] as Map<String, dynamic>,
+        ),
+  translation:
+      (json['_Translation'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwTranslatedValue.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  hasImport: json['_HasImport'] as bool?,
+  hasDocuments: json['_HasDocuments'] as bool?,
+  createdByUserId: json['CreatedByUserId'] as String?,
+  createdByUserName: json['CreatedByUserName'] as String?,
+  createdDateTime: json['CreatedDateTime'] as String?,
+  modifiedByUserId: json['ModifiedByUserId'] as String?,
+  modifiedByUserName: json['ModifiedByUserName'] as String?,
+  modifiedDateTime: json['ModifiedDateTime'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogToJson(
+  WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog instance,
+) => <String, dynamic>{
+  'Id': ?instance.id,
+  'ServiceName': ?instance.serviceName,
+  'ServerName': ?instance.serverName,
+  'LogDateTime': ?instance.logDateTime?.toIso8601String(),
+  'LogMessage': ?instance.logMessage,
+  'DateStamp': ?instance.dateStamp,
+  'AuditNote': ?instance.auditNote,
+  'RecordTitle': ?instance.recordTitle,
+  'UrlIdentifier': ?instance.urlIdentifier,
+  '_Fields': ?instance.fields?.map((e) => e.toJson()).toList(),
+  '_Custom': ?instance.custom?.map((e) => e.toJson()).toList(),
+  '_DefaultFieldAttributes': ?instance.defaultFieldAttributes
+      ?.map((e) => e.toJson())
+      .toList(),
+  '_Original': ?instance.original?.toJson(),
+  '_Translation': ?instance.translation?.map((e) => e.toJson()).toList(),
+  '_HasImport': ?instance.hasImport,
+  '_HasDocuments': ?instance.hasDocuments,
+  'CreatedByUserId': ?instance.createdByUserId,
+  'CreatedByUserName': ?instance.createdByUserName,
+  'CreatedDateTime': ?instance.createdDateTime,
+  'ModifiedByUserId': ?instance.modifiedByUserId,
+  'ModifiedByUserName': ?instance.modifiedByUserName,
+  'ModifiedDateTime': ?instance.modifiedDateTime,
+};
+
 WebApiModulesSettingsSetSettingsOpeningOpening
 _$WebApiModulesSettingsSetSettingsOpeningOpeningFromJson(
   Map<String, dynamic> json,
@@ -24750,6 +25036,20 @@ _$WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsToJson(
   'ModifiedDateTime': ?instance.modifiedDateTime,
 };
 
+WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest
+_$WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequestFromJson(
+  Map<String, dynamic> json,
+) =>
+    WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest(
+      recipient: json['Recipient'] as String,
+    );
+
+Map<String, dynamic>
+_$WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequestToJson(
+  WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest
+  instance,
+) => <String, dynamic>{'Recipient': instance.recipient};
+
 WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings
 _$WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettingsFromJson(
   Map<String, dynamic> json,
@@ -24811,6 +25111,7 @@ _$WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettingsFromJson(
   physicalInventoryRetiredReason:
       json['PhysicalInventoryRetiredReason'] as String?,
   physicalInventoryDefaultCost: json['PhysicalInventoryDefaultCost'] as String?,
+  purchaseUtilityDefaultCost: json['PurchaseUtilityDefaultCost'] as String?,
   physicalInventoryAdjustmentReasonId:
       json['PhysicalInventoryAdjustmentReasonId'] as String?,
   physicalInventoryAdjustmentReason:
@@ -24943,6 +25244,7 @@ _$WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettingsToJson(
       ?instance.physicalInventoryRetiredReasonId,
   'PhysicalInventoryRetiredReason': ?instance.physicalInventoryRetiredReason,
   'PhysicalInventoryDefaultCost': ?instance.physicalInventoryDefaultCost,
+  'PurchaseUtilityDefaultCost': ?instance.purchaseUtilityDefaultCost,
   'PhysicalInventoryAdjustmentReasonId':
       ?instance.physicalInventoryAdjustmentReasonId,
   'PhysicalInventoryAdjustmentReason':
@@ -25173,6 +25475,95 @@ _$WebApiModulesSettingsSystemSettingsPoAccrualServiceSettingsPoAccrualServiceSet
   'ModifiedDateTime': ?instance.modifiedDateTime,
 };
 
+WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+_$WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings(
+  controlId: json['ControlId'] as String?,
+  s3ProcessingServiceSettings: json['S3ProcessingServiceSettings'] as String?,
+  dateStamp: json['DateStamp'] as String?,
+  auditNote: json['AuditNote'] as String?,
+  recordTitle: json['RecordTitle'] as String?,
+  urlIdentifier: json['UrlIdentifier'],
+  fields:
+      (json['_Fields'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardBusinessLogicFwBusinessLogicFieldDefinition.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  custom:
+      (json['_Custom'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardDataFwCustomValue.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      [],
+  defaultFieldAttributes:
+      (json['_DefaultFieldAttributes'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwDefaultAttribute.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  original: json['_Original'] == null
+      ? null
+      : FwStandardBusinessLogicFwBusinessLogic.fromJson(
+          json['_Original'] as Map<String, dynamic>,
+        ),
+  translation:
+      (json['_Translation'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwTranslatedValue.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  hasImport: json['_HasImport'] as bool?,
+  hasDocuments: json['_HasDocuments'] as bool?,
+  createdByUserId: json['CreatedByUserId'] as String?,
+  createdByUserName: json['CreatedByUserName'] as String?,
+  createdDateTime: json['CreatedDateTime'] as String?,
+  modifiedByUserId: json['ModifiedByUserId'] as String?,
+  modifiedByUserName: json['ModifiedByUserName'] as String?,
+  modifiedDateTime: json['ModifiedDateTime'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsToJson(
+  WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+  instance,
+) => <String, dynamic>{
+  'ControlId': ?instance.controlId,
+  'S3ProcessingServiceSettings': ?instance.s3ProcessingServiceSettings,
+  'DateStamp': ?instance.dateStamp,
+  'AuditNote': ?instance.auditNote,
+  'RecordTitle': ?instance.recordTitle,
+  'UrlIdentifier': ?instance.urlIdentifier,
+  '_Fields': ?instance.fields?.map((e) => e.toJson()).toList(),
+  '_Custom': ?instance.custom?.map((e) => e.toJson()).toList(),
+  '_DefaultFieldAttributes': ?instance.defaultFieldAttributes
+      ?.map((e) => e.toJson())
+      .toList(),
+  '_Original': ?instance.original?.toJson(),
+  '_Translation': ?instance.translation?.map((e) => e.toJson()).toList(),
+  '_HasImport': ?instance.hasImport,
+  '_HasDocuments': ?instance.hasDocuments,
+  'CreatedByUserId': ?instance.createdByUserId,
+  'CreatedByUserName': ?instance.createdByUserName,
+  'CreatedDateTime': ?instance.createdDateTime,
+  'ModifiedByUserId': ?instance.modifiedByUserId,
+  'ModifiedByUserName': ?instance.modifiedByUserName,
+  'ModifiedDateTime': ?instance.modifiedDateTime,
+};
+
 WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings
 _$WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsFromJson(
   Map<String, dynamic> json,
@@ -25187,6 +25578,8 @@ _$WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsFromJson(
   enableVendorInvoice: json['EnableVendorInvoice'] as bool?,
   autoCreateInternalVendorInvoices:
       json['AutoCreateInternalVendorInvoices'] as bool?,
+  includeInternalPurchaseOrderCost:
+      json['IncludeInternalPurchaseOrderCost'] as bool?,
   closePoReminingInvoiceAmount: (json['ClosePoReminingInvoiceAmount'] as num?)
       ?.toDouble(),
   enableBetaUpdates: json['EnableBetaUpdates'] as bool?,
@@ -25229,6 +25622,8 @@ _$WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsFromJson(
   deleteDataHealthDays: (json['DeleteDataHealthDays'] as num?)?.toInt(),
   allCaps: json['AllCaps'] as bool?,
   enableQuikLocate: json['EnableQuikLocate'] as bool?,
+  defaultQuikLocateRegionWarehouses:
+      json['DefaultQuikLocateRegionWarehouses'] as bool?,
   enableOrderItemViews: json['EnableOrderItemViews'] as bool?,
   quikSearchDontUpdateBottomLine:
       json['QuikSearchDontUpdateBottomLine'] as bool?,
@@ -25326,6 +25721,8 @@ _$WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsToJson(
   'EnableVendorInvoice': ?instance.enableVendorInvoice,
   'AutoCreateInternalVendorInvoices':
       ?instance.autoCreateInternalVendorInvoices,
+  'IncludeInternalPurchaseOrderCost':
+      ?instance.includeInternalPurchaseOrderCost,
   'ClosePoReminingInvoiceAmount': ?instance.closePoReminingInvoiceAmount,
   'EnableBetaUpdates': ?instance.enableBetaUpdates,
   'EnableQaUpdates': ?instance.enableQaUpdates,
@@ -25366,6 +25763,8 @@ _$WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsToJson(
   'DeleteDataHealthDays': ?instance.deleteDataHealthDays,
   'AllCaps': ?instance.allCaps,
   'EnableQuikLocate': ?instance.enableQuikLocate,
+  'DefaultQuikLocateRegionWarehouses':
+      ?instance.defaultQuikLocateRegionWarehouses,
   'EnableOrderItemViews': ?instance.enableOrderItemViews,
   'QuikSearchDontUpdateBottomLine': ?instance.quikSearchDontUpdateBottomLine,
   'HasInternalVendors': ?instance.hasInternalVendors,

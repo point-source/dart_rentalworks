@@ -6,6 +6,392 @@ part of 'plugins.swagger.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+AmazonRuntimeResponseMetadata _$AmazonRuntimeResponseMetadataFromJson(
+  Map<String, dynamic> json,
+) => AmazonRuntimeResponseMetadata(
+  requestId: json['RequestId'] as String?,
+  metadata: json['Metadata'] as Map<String, dynamic>?,
+  checksumAlgorithm: amazonRuntimeCoreChecksumAlgorithmNullableFromJson(
+    json['ChecksumAlgorithm'],
+  ),
+  checksumValidationStatus:
+      amazonRuntimeChecksumValidationStatusNullableFromJson(
+        json['ChecksumValidationStatus'],
+      ),
+);
+
+Map<String, dynamic> _$AmazonRuntimeResponseMetadataToJson(
+  AmazonRuntimeResponseMetadata instance,
+) => <String, dynamic>{
+  'RequestId': ?instance.requestId,
+  'Metadata': ?instance.metadata,
+  'ChecksumAlgorithm': ?amazonRuntimeCoreChecksumAlgorithmNullableToJson(
+    instance.checksumAlgorithm,
+  ),
+  'ChecksumValidationStatus':
+      ?amazonRuntimeChecksumValidationStatusNullableToJson(
+        instance.checksumValidationStatus,
+      ),
+};
+
+AmazonS3ChecksumType _$AmazonS3ChecksumTypeFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ChecksumType(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3ChecksumTypeToJson(
+  AmazonS3ChecksumType instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
+AmazonS3ModelExpiration _$AmazonS3ModelExpirationFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ModelExpiration(
+  expiryDate: json['ExpiryDate'] == null
+      ? null
+      : DateTime.parse(json['ExpiryDate'] as String),
+  ruleId: json['RuleId'] as String?,
+);
+
+Map<String, dynamic> _$AmazonS3ModelExpirationToJson(
+  AmazonS3ModelExpiration instance,
+) => <String, dynamic>{
+  'ExpiryDate': ?instance.expiryDate?.toIso8601String(),
+  'RuleId': ?instance.ruleId,
+};
+
+AmazonS3ModelGetObjectResponse _$AmazonS3ModelGetObjectResponseFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ModelGetObjectResponse(
+  expiresString: json['ExpiresString'] as String?,
+  bucketName: json['BucketName'] as String?,
+  key: json['Key'] as String?,
+  deleteMarker: json['DeleteMarker'] as String?,
+  headers: json['Headers'] == null
+      ? null
+      : AmazonS3ModelHeadersCollection.fromJson(
+          json['Headers'] as Map<String, dynamic>,
+        ),
+  metadata: json['Metadata'] == null
+      ? null
+      : AmazonS3ModelMetadataCollection.fromJson(
+          json['Metadata'] as Map<String, dynamic>,
+        ),
+  acceptRanges: json['AcceptRanges'] as String?,
+  contentRange: json['ContentRange'] as String?,
+  contentLanguage: json['ContentLanguage'] as String?,
+  expiration: json['Expiration'] == null
+      ? null
+      : AmazonS3ModelExpiration.fromJson(
+          json['Expiration'] as Map<String, dynamic>,
+        ),
+  restoreExpiration: json['RestoreExpiration'] == null
+      ? null
+      : DateTime.parse(json['RestoreExpiration'] as String),
+  restoreInProgress: json['RestoreInProgress'] as bool?,
+  lastModified: json['LastModified'] == null
+      ? null
+      : DateTime.parse(json['LastModified'] as String),
+  eTag: json['ETag'] as String?,
+  missingMeta: (json['MissingMeta'] as num?)?.toInt(),
+  versionId: json['VersionId'] as String?,
+  objectLockLegalHoldStatus: json['ObjectLockLegalHoldStatus'] == null
+      ? null
+      : AmazonS3ObjectLockLegalHoldStatus.fromJson(
+          json['ObjectLockLegalHoldStatus'] as Map<String, dynamic>,
+        ),
+  objectLockMode: json['ObjectLockMode'] == null
+      ? null
+      : AmazonS3ObjectLockMode.fromJson(
+          json['ObjectLockMode'] as Map<String, dynamic>,
+        ),
+  objectLockRetainUntilDate: json['ObjectLockRetainUntilDate'] == null
+      ? null
+      : DateTime.parse(json['ObjectLockRetainUntilDate'] as String),
+  websiteRedirectLocation: json['WebsiteRedirectLocation'] as String?,
+  serverSideEncryptionMethod: json['ServerSideEncryptionMethod'] == null
+      ? null
+      : AmazonS3ServerSideEncryptionMethod.fromJson(
+          json['ServerSideEncryptionMethod'] as Map<String, dynamic>,
+        ),
+  storageClass: json['StorageClass'] == null
+      ? null
+      : AmazonS3S3StorageClass.fromJson(
+          json['StorageClass'] as Map<String, dynamic>,
+        ),
+  serverSideEncryptionKeyManagementServiceKeyId:
+      json['ServerSideEncryptionKeyManagementServiceKeyId'] as String?,
+  replicationStatus: json['ReplicationStatus'] == null
+      ? null
+      : AmazonS3ReplicationStatus.fromJson(
+          json['ReplicationStatus'] as Map<String, dynamic>,
+        ),
+  partsCount: (json['PartsCount'] as num?)?.toInt(),
+  serverSideEncryptionCustomerMethod:
+      json['ServerSideEncryptionCustomerMethod'] == null
+      ? null
+      : AmazonS3ServerSideEncryptionCustomerMethod.fromJson(
+          json['ServerSideEncryptionCustomerMethod'] as Map<String, dynamic>,
+        ),
+  serverSideEncryptionCustomerProvidedKeyMD5:
+      json['ServerSideEncryptionCustomerProvidedKeyMD5'] as String?,
+  requestCharged: json['RequestCharged'] == null
+      ? null
+      : AmazonS3RequestCharged.fromJson(
+          json['RequestCharged'] as Map<String, dynamic>,
+        ),
+  tagCount: (json['TagCount'] as num?)?.toInt(),
+  bucketKeyEnabled: json['BucketKeyEnabled'] as bool?,
+  checksumCRC32: json['ChecksumCRC32'] as String?,
+  checksumCRC32C: json['ChecksumCRC32C'] as String?,
+  checksumCRC64NVME: json['ChecksumCRC64NVME'] as String?,
+  checksumSHA1: json['ChecksumSHA1'] as String?,
+  checksumSHA256: json['ChecksumSHA256'] as String?,
+  checksumType: json['ChecksumType'] == null
+      ? null
+      : AmazonS3ChecksumType.fromJson(
+          json['ChecksumType'] as Map<String, dynamic>,
+        ),
+  responseStream: json['ResponseStream'] == null
+      ? null
+      : SystemIOStream.fromJson(json['ResponseStream'] as Map<String, dynamic>),
+  responseMetadata: json['ResponseMetadata'] == null
+      ? null
+      : AmazonRuntimeResponseMetadata.fromJson(
+          json['ResponseMetadata'] as Map<String, dynamic>,
+        ),
+  contentLength: (json['ContentLength'] as num?)?.toInt(),
+  httpStatusCode: systemNetHttpStatusCodeNullableFromJson(
+    json['HttpStatusCode'],
+  ),
+);
+
+Map<String, dynamic> _$AmazonS3ModelGetObjectResponseToJson(
+  AmazonS3ModelGetObjectResponse instance,
+) => <String, dynamic>{
+  'ExpiresString': ?instance.expiresString,
+  'BucketName': ?instance.bucketName,
+  'Key': ?instance.key,
+  'DeleteMarker': ?instance.deleteMarker,
+  'Headers': ?instance.headers?.toJson(),
+  'Metadata': ?instance.metadata?.toJson(),
+  'AcceptRanges': ?instance.acceptRanges,
+  'ContentRange': ?instance.contentRange,
+  'ContentLanguage': ?instance.contentLanguage,
+  'Expiration': ?instance.expiration?.toJson(),
+  'RestoreExpiration': ?instance.restoreExpiration?.toIso8601String(),
+  'RestoreInProgress': ?instance.restoreInProgress,
+  'LastModified': ?instance.lastModified?.toIso8601String(),
+  'ETag': ?instance.eTag,
+  'MissingMeta': ?instance.missingMeta,
+  'VersionId': ?instance.versionId,
+  'ObjectLockLegalHoldStatus': ?instance.objectLockLegalHoldStatus?.toJson(),
+  'ObjectLockMode': ?instance.objectLockMode?.toJson(),
+  'ObjectLockRetainUntilDate': ?instance.objectLockRetainUntilDate
+      ?.toIso8601String(),
+  'WebsiteRedirectLocation': ?instance.websiteRedirectLocation,
+  'ServerSideEncryptionMethod': ?instance.serverSideEncryptionMethod?.toJson(),
+  'StorageClass': ?instance.storageClass?.toJson(),
+  'ServerSideEncryptionKeyManagementServiceKeyId':
+      ?instance.serverSideEncryptionKeyManagementServiceKeyId,
+  'ReplicationStatus': ?instance.replicationStatus?.toJson(),
+  'PartsCount': ?instance.partsCount,
+  'ServerSideEncryptionCustomerMethod': ?instance
+      .serverSideEncryptionCustomerMethod
+      ?.toJson(),
+  'ServerSideEncryptionCustomerProvidedKeyMD5':
+      ?instance.serverSideEncryptionCustomerProvidedKeyMD5,
+  'RequestCharged': ?instance.requestCharged?.toJson(),
+  'TagCount': ?instance.tagCount,
+  'BucketKeyEnabled': ?instance.bucketKeyEnabled,
+  'ChecksumCRC32': ?instance.checksumCRC32,
+  'ChecksumCRC32C': ?instance.checksumCRC32C,
+  'ChecksumCRC64NVME': ?instance.checksumCRC64NVME,
+  'ChecksumSHA1': ?instance.checksumSHA1,
+  'ChecksumSHA256': ?instance.checksumSHA256,
+  'ChecksumType': ?instance.checksumType?.toJson(),
+  'ResponseStream': ?instance.responseStream?.toJson(),
+  'ResponseMetadata': ?instance.responseMetadata?.toJson(),
+  'ContentLength': ?instance.contentLength,
+  'HttpStatusCode': ?systemNetHttpStatusCodeNullableToJson(
+    instance.httpStatusCode,
+  ),
+};
+
+AmazonS3ModelHeadersCollection _$AmazonS3ModelHeadersCollectionFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ModelHeadersCollection(
+  count: (json['Count'] as num?)?.toInt(),
+  keys:
+      (json['Keys'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  cacheControl: json['CacheControl'] as String?,
+  contentDisposition: json['ContentDisposition'] as String?,
+  contentEncoding: json['ContentEncoding'] as String?,
+  contentLength: (json['ContentLength'] as num?)?.toInt(),
+  contentMD5: json['ContentMD5'] as String?,
+  contentType: json['ContentType'] as String?,
+  expires: json['Expires'] == null
+      ? null
+      : DateTime.parse(json['Expires'] as String),
+);
+
+Map<String, dynamic> _$AmazonS3ModelHeadersCollectionToJson(
+  AmazonS3ModelHeadersCollection instance,
+) => <String, dynamic>{
+  'Count': ?instance.count,
+  'Keys': ?instance.keys,
+  'CacheControl': ?instance.cacheControl,
+  'ContentDisposition': ?instance.contentDisposition,
+  'ContentEncoding': ?instance.contentEncoding,
+  'ContentLength': ?instance.contentLength,
+  'ContentMD5': ?instance.contentMD5,
+  'ContentType': ?instance.contentType,
+  'Expires': ?instance.expires?.toIso8601String(),
+};
+
+AmazonS3ModelMetadataCollection _$AmazonS3ModelMetadataCollectionFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ModelMetadataCollection(
+  count: (json['Count'] as num?)?.toInt(),
+  keys:
+      (json['Keys'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+);
+
+Map<String, dynamic> _$AmazonS3ModelMetadataCollectionToJson(
+  AmazonS3ModelMetadataCollection instance,
+) => <String, dynamic>{'Count': ?instance.count, 'Keys': ?instance.keys};
+
+AmazonS3ModelOwner _$AmazonS3ModelOwnerFromJson(Map<String, dynamic> json) =>
+    AmazonS3ModelOwner(
+      displayName: json['DisplayName'] as String?,
+      id: json['Id'] as String?,
+    );
+
+Map<String, dynamic> _$AmazonS3ModelOwnerToJson(AmazonS3ModelOwner instance) =>
+    <String, dynamic>{'DisplayName': ?instance.displayName, 'Id': ?instance.id};
+
+AmazonS3ModelRestoreStatus _$AmazonS3ModelRestoreStatusFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ModelRestoreStatus(
+  isRestoreInProgress: json['IsRestoreInProgress'] as bool?,
+  restoreExpiryDate: json['RestoreExpiryDate'] == null
+      ? null
+      : DateTime.parse(json['RestoreExpiryDate'] as String),
+);
+
+Map<String, dynamic> _$AmazonS3ModelRestoreStatusToJson(
+  AmazonS3ModelRestoreStatus instance,
+) => <String, dynamic>{
+  'IsRestoreInProgress': ?instance.isRestoreInProgress,
+  'RestoreExpiryDate': ?instance.restoreExpiryDate?.toIso8601String(),
+};
+
+AmazonS3ModelS3Object _$AmazonS3ModelS3ObjectFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ModelS3Object(
+  bucketName: json['BucketName'] as String?,
+  checksumAlgorithm:
+      (json['ChecksumAlgorithm'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  checksumType: json['ChecksumType'] == null
+      ? null
+      : AmazonS3ChecksumType.fromJson(
+          json['ChecksumType'] as Map<String, dynamic>,
+        ),
+  eTag: json['ETag'] as String?,
+  key: json['Key'] as String?,
+  lastModified: json['LastModified'] == null
+      ? null
+      : DateTime.parse(json['LastModified'] as String),
+  owner: json['Owner'] == null
+      ? null
+      : AmazonS3ModelOwner.fromJson(json['Owner'] as Map<String, dynamic>),
+  restoreStatus: json['RestoreStatus'] == null
+      ? null
+      : AmazonS3ModelRestoreStatus.fromJson(
+          json['RestoreStatus'] as Map<String, dynamic>,
+        ),
+  size: (json['Size'] as num?)?.toInt(),
+  storageClass: json['StorageClass'] == null
+      ? null
+      : AmazonS3S3StorageClass.fromJson(
+          json['StorageClass'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$AmazonS3ModelS3ObjectToJson(
+  AmazonS3ModelS3Object instance,
+) => <String, dynamic>{
+  'BucketName': ?instance.bucketName,
+  'ChecksumAlgorithm': ?instance.checksumAlgorithm,
+  'ChecksumType': ?instance.checksumType?.toJson(),
+  'ETag': ?instance.eTag,
+  'Key': ?instance.key,
+  'LastModified': ?instance.lastModified?.toIso8601String(),
+  'Owner': ?instance.owner?.toJson(),
+  'RestoreStatus': ?instance.restoreStatus?.toJson(),
+  'Size': ?instance.size,
+  'StorageClass': ?instance.storageClass?.toJson(),
+};
+
+AmazonS3ObjectLockLegalHoldStatus _$AmazonS3ObjectLockLegalHoldStatusFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ObjectLockLegalHoldStatus(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3ObjectLockLegalHoldStatusToJson(
+  AmazonS3ObjectLockLegalHoldStatus instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
+AmazonS3ObjectLockMode _$AmazonS3ObjectLockModeFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ObjectLockMode(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3ObjectLockModeToJson(
+  AmazonS3ObjectLockMode instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
+AmazonS3ReplicationStatus _$AmazonS3ReplicationStatusFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ReplicationStatus(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3ReplicationStatusToJson(
+  AmazonS3ReplicationStatus instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
+AmazonS3RequestCharged _$AmazonS3RequestChargedFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3RequestCharged(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3RequestChargedToJson(
+  AmazonS3RequestCharged instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
+AmazonS3S3StorageClass _$AmazonS3S3StorageClassFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3S3StorageClass(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3S3StorageClassToJson(
+  AmazonS3S3StorageClass instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
+AmazonS3ServerSideEncryptionCustomerMethod
+_$AmazonS3ServerSideEncryptionCustomerMethodFromJson(
+  Map<String, dynamic> json,
+) =>
+    AmazonS3ServerSideEncryptionCustomerMethod(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3ServerSideEncryptionCustomerMethodToJson(
+  AmazonS3ServerSideEncryptionCustomerMethod instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
+AmazonS3ServerSideEncryptionMethod _$AmazonS3ServerSideEncryptionMethodFromJson(
+  Map<String, dynamic> json,
+) => AmazonS3ServerSideEncryptionMethod(value: json['Value'] as String?);
+
+Map<String, dynamic> _$AmazonS3ServerSideEncryptionMethodToJson(
+  AmazonS3ServerSideEncryptionMethod instance,
+) => <String, dynamic>{'Value': ?instance.value};
+
 FwCoreApiSwashbuckleBadRequestResponse
 _$FwCoreApiSwashbuckleBadRequestResponseFromJson(Map<String, dynamic> json) =>
     FwCoreApiSwashbuckleBadRequestResponse();
@@ -26,21 +412,6 @@ _$FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResultToJson(
   FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
   instance,
 ) => <String, dynamic>{'downloadUrl': ?instance.downloadUrl};
-
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
 
 FwStandardBusinessLogicFwBusinessLogic
 _$FwStandardBusinessLogicFwBusinessLogicFromJson(
@@ -539,6 +910,116 @@ _$FwStandardModelsFwQueryResponseWebApiModulesPluginsCreditCardProcessCreditCard
   'Sort': ?instance.sort,
 };
 
+FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings
+_$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettingsFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings(
+  s3BucketName: json['S3BucketName'] as String?,
+  s3AccessKey: json['S3AccessKey'] as String?,
+  s3SecretKey: json['S3SecretKey'] as String?,
+  s3Region: json['S3Region'] as String?,
+);
+
+Map<String, dynamic>
+_$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettingsToJson(
+  FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings
+  instance,
+) => <String, dynamic>{
+  'S3BucketName': ?instance.s3BucketName,
+  'S3AccessKey': ?instance.s3AccessKey,
+  'S3SecretKey': ?instance.s3SecretKey,
+  'S3Region': ?instance.s3Region,
+};
+
+FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse
+_$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponseFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse(
+  getObjectResponse: json['getObjectResponse'] == null
+      ? null
+      : AmazonS3ModelGetObjectResponse.fromJson(
+          json['getObjectResponse'] as Map<String, dynamic>,
+        ),
+  listObjects:
+      (json['listObjects'] as List<dynamic>?)
+          ?.map(
+            (e) => AmazonS3ModelS3Object.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      [],
+  status: (json['status'] as num?)?.toInt(),
+  success: json['success'] as bool?,
+  msg: json['msg'] as String?,
+  s3ObjectUrl: json['S3ObjectUrl'] as String?,
+  s3ObjectFileStream: json['S3ObjectFileStream'] == null
+      ? null
+      : SystemIOStream.fromJson(
+          json['S3ObjectFileStream'] as Map<String, dynamic>,
+        ),
+  s3ObjectKey: json['S3ObjectKey'] as String?,
+  s3BucketSize: (json['S3BucketSize'] as num?)?.toDouble(),
+  s3ObjectAmount: (json['S3ObjectAmount'] as num?)?.toInt(),
+);
+
+Map<String, dynamic>
+_$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponseToJson(
+  FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse instance,
+) => <String, dynamic>{
+  'getObjectResponse': ?instance.getObjectResponse?.toJson(),
+  'listObjects': ?instance.listObjects?.map((e) => e.toJson()).toList(),
+  'status': ?instance.status,
+  'success': ?instance.success,
+  'msg': ?instance.msg,
+  'S3ObjectUrl': ?instance.s3ObjectUrl,
+  'S3ObjectFileStream': ?instance.s3ObjectFileStream?.toJson(),
+  'S3ObjectKey': ?instance.s3ObjectKey,
+  'S3BucketSize': ?instance.s3BucketSize,
+  'S3ObjectAmount': ?instance.s3ObjectAmount,
+};
+
+FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse
+_$FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponseFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse(
+  status: (json['status'] as num?)?.toInt(),
+  success: json['success'] as bool?,
+  msg: json['msg'] as String?,
+  ownershipStatus:
+      fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusNullableFromJson(
+        json['ownershipStatus'],
+      ),
+  ourLinkFileName: json['ourLinkFileName'] as String?,
+  conflictingLinkFileName: json['conflictingLinkFileName'] as String?,
+);
+
+Map<String, dynamic>
+_$FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponseToJson(
+  FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse instance,
+) => <String, dynamic>{
+  'status': ?instance.status,
+  'success': ?instance.success,
+  'msg': ?instance.msg,
+  'ownershipStatus':
+      ?fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusNullableToJson(
+        instance.ownershipStatus,
+      ),
+  'ourLinkFileName': ?instance.ourLinkFileName,
+  'conflictingLinkFileName': ?instance.conflictingLinkFileName,
+};
+
+FwStandardModulesPluginsAmazonWebServicesS3RegionOption
+_$FwStandardModulesPluginsAmazonWebServicesS3RegionOptionFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModulesPluginsAmazonWebServicesS3RegionOption(
+  value: json['value'] as String?,
+  text: json['text'] as String?,
+);
+
+Map<String, dynamic>
+_$FwStandardModulesPluginsAmazonWebServicesS3RegionOptionToJson(
+  FwStandardModulesPluginsAmazonWebServicesS3RegionOption instance,
+) => <String, dynamic>{'value': ?instance.value, 'text': ?instance.text};
+
 FwStandardSqlServerFwJsonDataTable _$FwStandardSqlServerFwJsonDataTableFromJson(
   Map<String, dynamic> json,
 ) => FwStandardSqlServerFwJsonDataTable(
@@ -634,6 +1115,30 @@ Map<String, dynamic> _$FwStandardSqlServerTSpStatusResponseToJson(
   'success': ?instance.success,
   'msg': ?instance.msg,
 };
+
+SystemIOStream _$SystemIOStreamFromJson(Map<String, dynamic> json) =>
+    SystemIOStream(
+      canRead: json['CanRead'] as bool?,
+      canWrite: json['CanWrite'] as bool?,
+      canSeek: json['CanSeek'] as bool?,
+      canTimeout: json['CanTimeout'] as bool?,
+      length: (json['Length'] as num?)?.toInt(),
+      position: (json['Position'] as num?)?.toInt(),
+      readTimeout: (json['ReadTimeout'] as num?)?.toInt(),
+      writeTimeout: (json['WriteTimeout'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$SystemIOStreamToJson(SystemIOStream instance) =>
+    <String, dynamic>{
+      'CanRead': ?instance.canRead,
+      'CanWrite': ?instance.canWrite,
+      'CanSeek': ?instance.canSeek,
+      'CanTimeout': ?instance.canTimeout,
+      'Length': ?instance.length,
+      'Position': ?instance.position,
+      'ReadTimeout': ?instance.readTimeout,
+      'WriteTimeout': ?instance.writeTimeout,
+    };
 
 WebApiModulesAgentOrderOrder _$WebApiModulesAgentOrderOrderFromJson(
   Map<String, dynamic> json,
@@ -805,6 +1310,9 @@ WebApiModulesAgentOrderOrder _$WebApiModulesAgentOrderOrderFromJson(
   totalTax: (json['TotalTax'] as num?)?.toDouble(),
   noCharge: json['NoCharge'] as bool?,
   noChargeReason: json['NoChargeReason'] as String?,
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReason: json['CancelReason'] as String?,
+  cancelReasonNote: json['CancelReasonNote'] as String?,
   printIssuedToAddressFrom: json['PrintIssuedToAddressFrom'] as String?,
   issuedToName: json['IssuedToName'] as String?,
   issuedToAttention: json['IssuedToAttention'] as String?,
@@ -1419,6 +1927,9 @@ Map<String, dynamic> _$WebApiModulesAgentOrderOrderToJson(
   'TotalTax': ?instance.totalTax,
   'NoCharge': ?instance.noCharge,
   'NoChargeReason': ?instance.noChargeReason,
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReason': ?instance.cancelReason,
+  'CancelReasonNote': ?instance.cancelReasonNote,
   'PrintIssuedToAddressFrom': ?instance.printIssuedToAddressFrom,
   'IssuedToName': ?instance.issuedToName,
   'IssuedToAttention': ?instance.issuedToAttention,
@@ -2801,6 +3312,9 @@ WebApiModulesAgentQuoteQuote _$WebApiModulesAgentQuoteQuoteFromJson(
   totalTax: (json['TotalTax'] as num?)?.toDouble(),
   noCharge: json['NoCharge'] as bool?,
   noChargeReason: json['NoChargeReason'] as String?,
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReason: json['CancelReason'] as String?,
+  cancelReasonNote: json['CancelReasonNote'] as String?,
   printIssuedToAddressFrom: json['PrintIssuedToAddressFrom'] as String?,
   issuedToName: json['IssuedToName'] as String?,
   issuedToAttention: json['IssuedToAttention'] as String?,
@@ -3410,6 +3924,9 @@ Map<String, dynamic> _$WebApiModulesAgentQuoteQuoteToJson(
   'TotalTax': ?instance.totalTax,
   'NoCharge': ?instance.noCharge,
   'NoChargeReason': ?instance.noChargeReason,
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReason': ?instance.cancelReason,
+  'CancelReasonNote': ?instance.cancelReasonNote,
   'PrintIssuedToAddressFrom': ?instance.printIssuedToAddressFrom,
   'IssuedToName': ?instance.issuedToName,
   'IssuedToAttention': ?instance.issuedToAttention,

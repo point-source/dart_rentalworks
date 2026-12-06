@@ -3,6 +3,7 @@
 // ignore_for_file: unused_element_parameter
 
 import 'package:json_annotation/json_annotation.dart';
+import 'package:json_annotation/json_annotation.dart' as json;
 import 'package:collection/collection.dart';
 
 import 'dart:convert';
@@ -14,6 +15,7 @@ import 'client_mapping.dart';
 import 'dart:async';
 
 import 'package:http/http.dart' as http;
+import 'package:http/http.dart' show MultipartFile;
 import 'package:chopper/chopper.dart' as chopper;
 
 import 'utilities.enums.swagger.dart' as enums;
@@ -1144,7 +1146,7 @@ abstract class Utilities extends ChopperService {
   });
 
   ///
-  ///@param widgetApiName
+  ///@param widgetapiname
   ///@param dataPoints
   ///@param filters
   ///@param filterValues
@@ -1158,7 +1160,7 @@ abstract class Utilities extends ChopperService {
   ///@param timezoneOffset
   Future<chopper.Response<FwStandardModulesSettingsWidgetSettingsWidgetWidget>>
   dashboardLoadwidgetbynameWidgetapinameGet({
-    required String? widgetApiName,
+    required String? widgetapiname,
     int? dataPoints,
     String? filters,
     String? filterValues,
@@ -1177,7 +1179,7 @@ abstract class Utilities extends ChopperService {
     );
 
     return _dashboardLoadwidgetbynameWidgetapinameGet(
-      widgetApiName: widgetApiName,
+      widgetapiname: widgetapiname,
       dataPoints: dataPoints,
       filters: filters,
       filterValues: filterValues,
@@ -1193,7 +1195,7 @@ abstract class Utilities extends ChopperService {
   }
 
   ///
-  ///@param widgetApiName
+  ///@param widgetapiname
   ///@param dataPoints
   ///@param filters
   ///@param filterValues
@@ -1208,7 +1210,7 @@ abstract class Utilities extends ChopperService {
   @GET(path: '/dashboard/loadwidgetbyname/{widgetapiname}')
   Future<chopper.Response<FwStandardModulesSettingsWidgetSettingsWidgetWidget>>
   _dashboardLoadwidgetbynameWidgetapinameGet({
-    @Path('widgetApiName') required String? widgetApiName,
+    @Path('widgetapiname') required String? widgetapiname,
     @Query('dataPoints') int? dataPoints,
     @Query('filters') String? filters,
     @Query('filterValues') String? filterValues,
@@ -4037,8 +4039,7 @@ abstract class Utilities extends ChopperService {
   ///@param receivecontractid
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/barcodes/contract/{receivecontractid}/warehouse/{warehouseid}',
+    path: '/labeldesign/barcodes/contract/{receivecontractid}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<String>>
   _labeldesignBarcodesContractReceivecontractidWarehouseWarehouseidGet({
@@ -4047,8 +4048,7 @@ abstract class Utilities extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get a comma separated list of barcodes from a receive contract for printing labels.',
+      summary: 'Get a comma separated list of barcodes from a receive contract for printing labels.',
       operationId: '',
       consumes: [],
       produces: [],
@@ -4076,8 +4076,7 @@ abstract class Utilities extends ChopperService {
   ///@param purchaseorderid
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/barcodes/purchaseorder/{purchaseorderid}/warehouse/{warehouseid}',
+    path: '/labeldesign/barcodes/purchaseorder/{purchaseorderid}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<String>>
   _labeldesignBarcodesPurchaseorderPurchaseorderidWarehouseWarehouseidGet({
@@ -4086,8 +4085,7 @@ abstract class Utilities extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get a comma separated list of barcodes from a purchase order for printing labels.',
+      summary: 'Get a comma separated list of barcodes from a purchase order for printing labels.',
       operationId: '',
       consumes: [],
       produces: [],
@@ -4115,8 +4113,7 @@ abstract class Utilities extends ChopperService {
   ///@param rentalinventoryid
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/barcodes/rentalinventory/{rentalinventoryid}/warehouse/{warehouseid}',
+    path: '/labeldesign/barcodes/rentalinventory/{rentalinventoryid}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<String>>
   _labeldesignBarcodesRentalinventoryRentalinventoryidWarehouseWarehouseidGet({
@@ -4125,8 +4122,7 @@ abstract class Utilities extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get a comma separated list of barcodes from a purchase order for printing labels.',
+      summary: 'Get a comma separated list of barcodes from a purchase order for printing labels.',
       operationId: '',
       consumes: [],
       produces: [],
@@ -4154,8 +4150,7 @@ abstract class Utilities extends ChopperService {
   ///@param salesinventoryid
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/barcodes/salesinventory/{salesinventoryid}/warehouse/{warehouseid}',
+    path: '/labeldesign/barcodes/salesinventory/{salesinventoryid}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<String>>
   _labeldesignBarcodesSalesinventorySalesinventoryidWarehouseWarehouseidGet({
@@ -4164,8 +4159,7 @@ abstract class Utilities extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get a comma separated list of barcodes from a purchase order for printing labels.',
+      summary: 'Get a comma separated list of barcodes from a purchase order for printing labels.',
       operationId: '',
       consumes: [],
       produces: [],
@@ -4197,8 +4191,7 @@ abstract class Utilities extends ChopperService {
   ///@param tobarcode
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/barcodes/from/{frombarcode}/to/{tobarcode}/warehouse/{warehouseid}',
+    path: '/labeldesign/barcodes/from/{frombarcode}/to/{tobarcode}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<String>>
   _labeldesignBarcodesFromFrombarcodeToTobarcodeWarehouseWarehouseidGet({
@@ -4208,8 +4201,7 @@ abstract class Utilities extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get a comma separated list of barcodes by a range of barcodes for printing labels.',
+      summary: 'Get a comma separated list of barcodes by a range of barcodes for printing labels.',
       operationId: '',
       consumes: [],
       produces: [],
@@ -4239,8 +4231,7 @@ abstract class Utilities extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get a comma separated list of barcodes by inventory purchase utility sessionid for printing labels.',
+      summary: 'Get a comma separated list of barcodes by inventory purchase utility sessionid for printing labels.',
       operationId: '',
       consumes: [],
       produces: [],
@@ -4268,8 +4259,7 @@ abstract class Utilities extends ChopperService {
   ///@param orderid
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/purchaseordernumber/orderid/{orderid}/warehouse/{warehouseid}',
+    path: '/labeldesign/purchaseordernumber/orderid/{orderid}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<String>>
   _labeldesignPurchaseordernumberOrderidOrderidWarehouseWarehouseidGet({
@@ -4306,8 +4296,7 @@ abstract class Utilities extends ChopperService {
   ///@param contractid
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/contractnumber/contractid/{contractid}/warehouse/{warehouseid}',
+    path: '/labeldesign/contractnumber/contractid/{contractid}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<String>>
   _labeldesignContractnumberContractidContractidWarehouseWarehouseidGet({
@@ -4349,8 +4338,7 @@ abstract class Utilities extends ChopperService {
   ///@param barcode
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/labeldata/asset/barcode/{barcode}/warehouse/{warehouseid}',
+    path: '/labeldesign/labeldata/asset/barcode/{barcode}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<WebApiModulesUtilitiesLabelDesignBarcodeLabel>>
   _labeldesignLabeldataAssetBarcodeBarcodeWarehouseWarehouseidGet({
@@ -4427,8 +4415,7 @@ abstract class Utilities extends ChopperService {
   ///@param barcode
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/labeldata/receivecontract/{contractid}/barcode/{barcode}/warehouse/{warehouseid}',
+    path: '/labeldesign/labeldata/receivecontract/{contractid}/barcode/{barcode}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<WebApiModulesUtilitiesLabelDesignBarcodeLabel>>
   _labeldesignLabeldataReceivecontractContractidBarcodeBarcodeWarehouseWarehouseidGet({
@@ -4438,8 +4425,7 @@ abstract class Utilities extends ChopperService {
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
-      summary:
-          'Get fields replacements for printing a receive contract barcode label.',
+      summary: 'Get fields replacements for printing a receive contract barcode label.',
       operationId: '',
       consumes: [],
       produces: [],
@@ -4476,8 +4462,7 @@ abstract class Utilities extends ChopperService {
   ///@param barcode
   ///@param warehouseid
   @GET(
-    path:
-        '/labeldesign/labeldata/purchaseorder/{orderid}/barcode/{barcode}/warehouse/{warehouseid}',
+    path: '/labeldesign/labeldata/purchaseorder/{orderid}/barcode/{barcode}/warehouse/{warehouseid}',
   )
   Future<chopper.Response<WebApiModulesUtilitiesLabelDesignBarcodeLabel>>
   _labeldesignLabeldataPurchaseorderOrderidBarcodeBarcodeWarehouseWarehouseidGet({
@@ -4520,8 +4505,7 @@ abstract class Utilities extends ChopperService {
   ///@param sessionid
   ///@param barcode
   @GET(
-    path:
-        '/labeldesign/labeldata/inventorypurchase/{sessionid}/barcode/{barcode}',
+    path: '/labeldesign/labeldata/inventorypurchase/{sessionid}/barcode/{barcode}',
   )
   Future<chopper.Response<WebApiModulesUtilitiesLabelDesignBarcodeLabel>>
   _labeldesignLabeldataInventorypurchaseSessionidBarcodeBarcodeGet({
@@ -5571,6 +5555,27 @@ abstract class Utilities extends ChopperService {
   });
 
   ///
+  Future<chopper.Response<Object>> quikactivityLegendGet() {
+    return _quikactivityLegendGet();
+  }
+
+  ///
+  @GET(path: '/quikactivity/legend')
+  Future<chopper.Response<Object>> _quikactivityLegendGet({
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["QuikActivity"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   quikactivityBrowsePost({required FwStandardModelsBrowseRequest? body}) {
     generatedMapping.putIfAbsent(
@@ -5692,6 +5697,37 @@ abstract class Utilities extends ChopperService {
   @POST(path: '/quikactivity/validatewarehouse/browse', optionalBody: true)
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   _quikactivityValidatewarehouseBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["QuikActivity"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  quikactivityValidateofficelocationBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _quikactivityValidateofficelocationBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/quikactivity/validateofficelocation/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _quikactivityValidateofficelocationBrowsePost({
     @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -7746,6 +7782,315 @@ abstract class Utilities extends ChopperService {
   });
 
   ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  userprofileshortcutBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _userprofileshortcutBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/userprofileshortcut/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _userprofileshortcutBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<Object>> userprofileshortcutLegendGet() {
+    return _userprofileshortcutLegendGet();
+  }
+
+  ///
+  @GET(path: '/userprofileshortcut/legend')
+  Future<chopper.Response<Object>> _userprofileshortcutLegendGet({
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  userprofileshortcutExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      () =>
+          FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+              .fromJsonFactory,
+    );
+
+    return _userprofileshortcutExportexcelxlsxPost(body: body);
+  }
+
+  ///
+  @POST(path: '/userprofileshortcut/exportexcelxlsx', optionalBody: true)
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _userprofileshortcutExportexcelxlsxPost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+    >
+  >
+  userprofileshortcutGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic,
+      () =>
+          FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+              .fromJsonFactory,
+    );
+
+    return _userprofileshortcutGet(
+      pageno: pageno,
+      pagesize: pagesize,
+      sort: sort,
+      filter: filter,
+    );
+  }
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  @GET(path: '/userprofileshortcut')
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+    >
+  >
+  _userprofileshortcutGet({
+    @Query('pageno') int? pageno,
+    @Query('pagesize') int? pagesize,
+    @Query('sort') String? sort,
+    @Query('filter') List<FwStandardModelsFwQueryFilter>? filter,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  userprofileshortcutPost({
+    required WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut,
+      () => WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+          .fromJsonFactory,
+    );
+
+    return _userprofileshortcutPost(body: body);
+  }
+
+  ///
+  @POST(path: '/userprofileshortcut', optionalBody: true)
+  Future<
+    chopper.Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  _userprofileshortcutPost({
+    @Body()
+    required WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut?
+    body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  userprofileshortcutIdGet({required String? id}) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut,
+      () => WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+          .fromJsonFactory,
+    );
+
+    return _userprofileshortcutIdGet(id: id);
+  }
+
+  ///
+  ///@param id
+  @GET(path: '/userprofileshortcut/{id}')
+  Future<
+    chopper.Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  _userprofileshortcutIdGet({
+    @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  userprofileshortcutIdPut({
+    required String? id,
+    required WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut,
+      () => WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+          .fromJsonFactory,
+    );
+
+    return _userprofileshortcutIdPut(id: id, body: body);
+  }
+
+  ///
+  ///@param id
+  @PUT(path: '/userprofileshortcut/{id}', optionalBody: true)
+  Future<
+    chopper.Response<
+      WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+    >
+  >
+  _userprofileshortcutIdPut({
+    @Path('id') required String? id,
+    @Body()
+    required WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut?
+    body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<chopper.Response<bool>> userprofileshortcutIdDelete({
+    required String? id,
+  }) {
+    return _userprofileshortcutIdDelete(id: id);
+  }
+
+  ///
+  ///@param id
+  @DELETE(path: '/userprofileshortcut/{id}')
+  Future<chopper.Response<bool>> _userprofileshortcutIdDelete({
+    @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["UserProfileShortcut"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   Future<
     chopper.Response<
       WebApiModulesUtilitiesControlsUtilityFunctionsNewSessionIdResponse
@@ -7783,23 +8128,23 @@ abstract class Utilities extends ChopperService {
   });
 
   ///
-  ///@param jobId
+  ///@param jobid
   Future<chopper.Response<FwCoreServicesJobFwJobStatusResponse>>
-  utilityfunctionsJobstatusJobidGet({required String? jobId}) {
+  utilityfunctionsJobstatusJobidGet({required String? jobid}) {
     generatedMapping.putIfAbsent(
       FwCoreServicesJobFwJobStatusResponse,
       () => FwCoreServicesJobFwJobStatusResponse.fromJsonFactory,
     );
 
-    return _utilityfunctionsJobstatusJobidGet(jobId: jobId);
+    return _utilityfunctionsJobstatusJobidGet(jobid: jobid);
   }
 
   ///
-  ///@param jobId
+  ///@param jobid
   @GET(path: '/utilityfunctions/jobstatus/{jobid}')
   Future<chopper.Response<FwCoreServicesJobFwJobStatusResponse>>
   _utilityfunctionsJobstatusJobidGet({
-    @Path('jobId') required String? jobId,
+    @Path('jobid') required String? jobid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -10489,6 +10834,7 @@ class FwStandardModelsFwAppImageModel {
     this.fileDownloadName,
     this.orderBy,
     this.image,
+    this.s3Url,
   });
 
   factory FwStandardModelsFwAppImageModel.fromJson(Map<String, dynamic> json) =>
@@ -10520,6 +10866,8 @@ class FwStandardModelsFwAppImageModel {
   final int? orderBy;
   @JsonKey(name: 'Image', includeIfNull: false)
   final String? image;
+  @JsonKey(name: 'S3Url', includeIfNull: false)
+  final String? s3Url;
   static const fromJsonFactory = _$FwStandardModelsFwAppImageModelFromJson;
 
   @override
@@ -10576,6 +10924,10 @@ class FwStandardModelsFwAppImageModel {
         const DeepCollectionEquality().equals(other.image, image))) {
       return false;
     }
+    if (!(identical(other.s3Url, s3Url) ||
+        const DeepCollectionEquality().equals(other.s3Url, s3Url))) {
+      return false;
+    }
     return true;
   }
 
@@ -10595,6 +10947,7 @@ class FwStandardModelsFwAppImageModel {
       const DeepCollectionEquality().hash(fileDownloadName) ^
       const DeepCollectionEquality().hash(orderBy) ^
       const DeepCollectionEquality().hash(image) ^
+      const DeepCollectionEquality().hash(s3Url) ^
       runtimeType.hashCode;
 }
 
@@ -10612,6 +10965,7 @@ extension $FwStandardModelsFwAppImageModelExtension
     String? fileDownloadName,
     int? orderBy,
     String? image,
+    String? s3Url,
   }) {
     return FwStandardModelsFwAppImageModel(
       appImageId: appImageId ?? this.appImageId,
@@ -10625,6 +10979,7 @@ extension $FwStandardModelsFwAppImageModelExtension
       fileDownloadName: fileDownloadName ?? this.fileDownloadName,
       orderBy: orderBy ?? this.orderBy,
       image: image ?? this.image,
+      s3Url: s3Url ?? this.s3Url,
     );
   }
 
@@ -10640,6 +10995,7 @@ extension $FwStandardModelsFwAppImageModelExtension
     Wrapped<String?>? fileDownloadName,
     Wrapped<int?>? orderBy,
     Wrapped<String?>? image,
+    Wrapped<String?>? s3Url,
   }) {
     return FwStandardModelsFwAppImageModel(
       appImageId: (appImageId != null ? appImageId.value : this.appImageId),
@@ -10655,6 +11011,7 @@ extension $FwStandardModelsFwAppImageModelExtension
           : this.fileDownloadName),
       orderBy: (orderBy != null ? orderBy.value : this.orderBy),
       image: (image != null ? image.value : this.image),
+      s3Url: (s3Url != null ? s3Url.value : this.s3Url),
     );
   }
 }
@@ -12714,6 +13071,140 @@ extension $FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsQuikActi
     Wrapped<String?>? sort,
   }) {
     return FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsQuikActivitySettingsQuikActivitySettingsLogic(
+      items: (items != null ? items.value : this.items),
+      pageNo: (pageNo != null ? pageNo.value : this.pageNo),
+      pageSize: (pageSize != null ? pageSize.value : this.pageSize),
+      totalItems: (totalItems != null ? totalItems.value : this.totalItems),
+      sort: (sort != null ? sort.value : this.sort),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic {
+  const FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic({
+    this.items,
+    this.pageNo,
+    this.pageSize,
+    this.totalItems,
+    this.sort,
+  });
+
+  factory FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogicFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogicToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogicToJson(
+        this,
+      );
+
+  @JsonKey(
+    name: 'Items',
+    includeIfNull: false,
+    defaultValue:
+        <
+          WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+        >[],
+  )
+  final List<
+    WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+  >?
+  items;
+  @JsonKey(name: 'PageNo', includeIfNull: false)
+  final int? pageNo;
+  @JsonKey(name: 'PageSize', includeIfNull: false)
+  final int? pageSize;
+  @JsonKey(name: 'TotalItems', includeIfNull: false)
+  final int? totalItems;
+  @JsonKey(name: 'Sort', includeIfNull: false)
+  final String? sort;
+  static const fromJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogicFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic) {
+      return false;
+    }
+    if (!(identical(other.items, items) ||
+        const DeepCollectionEquality().equals(other.items, items))) {
+      return false;
+    }
+    if (!(identical(other.pageNo, pageNo) ||
+        const DeepCollectionEquality().equals(other.pageNo, pageNo))) {
+      return false;
+    }
+    if (!(identical(other.pageSize, pageSize) ||
+        const DeepCollectionEquality().equals(other.pageSize, pageSize))) {
+      return false;
+    }
+    if (!(identical(other.totalItems, totalItems) ||
+        const DeepCollectionEquality().equals(other.totalItems, totalItems))) {
+      return false;
+    }
+    if (!(identical(other.sort, sort) ||
+        const DeepCollectionEquality().equals(other.sort, sort))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(items) ^
+      const DeepCollectionEquality().hash(pageNo) ^
+      const DeepCollectionEquality().hash(pageSize) ^
+      const DeepCollectionEquality().hash(totalItems) ^
+      const DeepCollectionEquality().hash(sort) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogicExtension
+    on
+        FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic {
+  FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+  copyWith({
+    List<WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut>?
+    items,
+    int? pageNo,
+    int? pageSize,
+    int? totalItems,
+    String? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic(
+      items: items ?? this.items,
+      pageNo: pageNo ?? this.pageNo,
+      pageSize: pageSize ?? this.pageSize,
+      totalItems: totalItems ?? this.totalItems,
+      sort: sort ?? this.sort,
+    );
+  }
+
+  FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+  copyWithWrapped({
+    Wrapped<
+      List<
+        WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+      >?
+    >?
+    items,
+    Wrapped<int?>? pageNo,
+    Wrapped<int?>? pageSize,
+    Wrapped<int?>? totalItems,
+    Wrapped<String?>? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic(
       items: (items != null ? items.value : this.items),
       pageNo: (pageNo != null ? pageNo.value : this.pageNo),
       pageSize: (pageSize != null ? pageSize.value : this.pageSize),
@@ -33909,6 +34400,7 @@ class WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyn
     this.extension,
     this.recType,
     this.imageDataUrl,
+    this.keepInDatabase,
   });
 
   factory WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyncRequest.fromJson(
@@ -33941,6 +34433,8 @@ class WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyn
   final String? recType;
   @JsonKey(name: 'ImageDataUrl', includeIfNull: false)
   final String? imageDataUrl;
+  @JsonKey(name: 'KeepInDatabase', includeIfNull: false)
+  final bool? keepInDatabase;
   static const fromJsonFactory =
       _$WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyncRequestFromJson;
 
@@ -33992,6 +34486,13 @@ class WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyn
         ))) {
       return false;
     }
+    if (!(identical(other.keepInDatabase, keepInDatabase) ||
+        const DeepCollectionEquality().equals(
+          other.keepInDatabase,
+          keepInDatabase,
+        ))) {
+      return false;
+    }
     return true;
   }
 
@@ -34008,6 +34509,7 @@ class WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyn
       const DeepCollectionEquality().hash(extension) ^
       const DeepCollectionEquality().hash(recType) ^
       const DeepCollectionEquality().hash(imageDataUrl) ^
+      const DeepCollectionEquality().hash(keepInDatabase) ^
       runtimeType.hashCode;
 }
 
@@ -34024,6 +34526,7 @@ extension $WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAd
     String? extension,
     String? recType,
     String? imageDataUrl,
+    bool? keepInDatabase,
   }) {
     return WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyncRequest(
       uniqueid1: uniqueid1 ?? this.uniqueid1,
@@ -34034,6 +34537,7 @@ extension $WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAd
       extension: extension ?? this.extension,
       recType: recType ?? this.recType,
       imageDataUrl: imageDataUrl ?? this.imageDataUrl,
+      keepInDatabase: keepInDatabase ?? this.keepInDatabase,
     );
   }
 
@@ -34047,6 +34551,7 @@ extension $WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAd
     Wrapped<String?>? extension,
     Wrapped<String?>? recType,
     Wrapped<String?>? imageDataUrl,
+    Wrapped<bool?>? keepInDatabase,
   }) {
     return WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyncRequest(
       uniqueid1: (uniqueid1 != null ? uniqueid1.value : this.uniqueid1),
@@ -34061,6 +34566,9 @@ extension $WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAd
       imageDataUrl: (imageDataUrl != null
           ? imageDataUrl.value
           : this.imageDataUrl),
+      keepInDatabase: (keepInDatabase != null
+          ? keepInDatabase.value
+          : this.keepInDatabase),
     );
   }
 }
@@ -40916,6 +41424,7 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
     this.activityStatusTextColor,
     this.orderId,
     this.orderNumber,
+    this.activityDateColor,
     this.orderType,
     this.orderTypeController,
     this.orderDescription,
@@ -40948,6 +41457,8 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
     this.orderRentalSaleActivity,
     this.orderLossAndDamageActivity,
     this.orderRepairActivity,
+    this.hasDetailRows,
+    this.hasPickList,
     this.auditNote,
     this.recordTitle,
     this.urlIdentifier,
@@ -41001,6 +41512,8 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
   final String? orderId;
   @JsonKey(name: 'OrderNumber', includeIfNull: false)
   final String? orderNumber;
+  @JsonKey(name: 'ActivityDateColor', includeIfNull: false)
+  final String? activityDateColor;
   @JsonKey(name: 'OrderType', includeIfNull: false)
   final String? orderType;
   @JsonKey(name: 'OrderTypeController', includeIfNull: false)
@@ -41065,6 +41578,10 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
   final bool? orderLossAndDamageActivity;
   @JsonKey(name: 'OrderRepairActivity', includeIfNull: false)
   final bool? orderRepairActivity;
+  @JsonKey(name: 'HasDetailRows', includeIfNull: false)
+  final String? hasDetailRows;
+  @JsonKey(name: 'HasPickList', includeIfNull: false)
+  final bool? hasPickList;
   @JsonKey(name: 'AuditNote', includeIfNull: false)
   final String? auditNote;
   @JsonKey(name: 'RecordTitle', includeIfNull: false)
@@ -41202,6 +41719,13 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
         const DeepCollectionEquality().equals(
           other.orderNumber,
           orderNumber,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.activityDateColor, activityDateColor) ||
+        const DeepCollectionEquality().equals(
+          other.activityDateColor,
+          activityDateColor,
         ))) {
       return false;
     }
@@ -41408,6 +41932,20 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
         ))) {
       return false;
     }
+    if (!(identical(other.hasDetailRows, hasDetailRows) ||
+        const DeepCollectionEquality().equals(
+          other.hasDetailRows,
+          hasDetailRows,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.hasPickList, hasPickList) ||
+        const DeepCollectionEquality().equals(
+          other.hasPickList,
+          hasPickList,
+        ))) {
+      return false;
+    }
     if (!(identical(other.auditNote, auditNote) ||
         const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
       return false;
@@ -41526,6 +42064,7 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
       const DeepCollectionEquality().hash(activityStatusTextColor) ^
       const DeepCollectionEquality().hash(orderId) ^
       const DeepCollectionEquality().hash(orderNumber) ^
+      const DeepCollectionEquality().hash(activityDateColor) ^
       const DeepCollectionEquality().hash(orderType) ^
       const DeepCollectionEquality().hash(orderTypeController) ^
       const DeepCollectionEquality().hash(orderDescription) ^
@@ -41558,6 +42097,8 @@ class WebApiModulesUtilitiesQuikActivityQuikActivity {
       const DeepCollectionEquality().hash(orderRentalSaleActivity) ^
       const DeepCollectionEquality().hash(orderLossAndDamageActivity) ^
       const DeepCollectionEquality().hash(orderRepairActivity) ^
+      const DeepCollectionEquality().hash(hasDetailRows) ^
+      const DeepCollectionEquality().hash(hasPickList) ^
       const DeepCollectionEquality().hash(auditNote) ^
       const DeepCollectionEquality().hash(recordTitle) ^
       const DeepCollectionEquality().hash(urlIdentifier) ^
@@ -41593,6 +42134,7 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
     String? activityStatusTextColor,
     String? orderId,
     String? orderNumber,
+    String? activityDateColor,
     String? orderType,
     String? orderTypeController,
     String? orderDescription,
@@ -41625,6 +42167,8 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
     bool? orderRentalSaleActivity,
     bool? orderLossAndDamageActivity,
     bool? orderRepairActivity,
+    String? hasDetailRows,
+    bool? hasPickList,
     String? auditNote,
     String? recordTitle,
     dynamic urlIdentifier,
@@ -41659,6 +42203,7 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
           activityStatusTextColor ?? this.activityStatusTextColor,
       orderId: orderId ?? this.orderId,
       orderNumber: orderNumber ?? this.orderNumber,
+      activityDateColor: activityDateColor ?? this.activityDateColor,
       orderType: orderType ?? this.orderType,
       orderTypeController: orderTypeController ?? this.orderTypeController,
       orderDescription: orderDescription ?? this.orderDescription,
@@ -41697,6 +42242,8 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
       orderLossAndDamageActivity:
           orderLossAndDamageActivity ?? this.orderLossAndDamageActivity,
       orderRepairActivity: orderRepairActivity ?? this.orderRepairActivity,
+      hasDetailRows: hasDetailRows ?? this.hasDetailRows,
+      hasPickList: hasPickList ?? this.hasPickList,
       auditNote: auditNote ?? this.auditNote,
       recordTitle: recordTitle ?? this.recordTitle,
       urlIdentifier: urlIdentifier ?? this.urlIdentifier,
@@ -41731,6 +42278,7 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
     Wrapped<String?>? activityStatusTextColor,
     Wrapped<String?>? orderId,
     Wrapped<String?>? orderNumber,
+    Wrapped<String?>? activityDateColor,
     Wrapped<String?>? orderType,
     Wrapped<String?>? orderTypeController,
     Wrapped<String?>? orderDescription,
@@ -41763,6 +42311,8 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
     Wrapped<bool?>? orderRentalSaleActivity,
     Wrapped<bool?>? orderLossAndDamageActivity,
     Wrapped<bool?>? orderRepairActivity,
+    Wrapped<String?>? hasDetailRows,
+    Wrapped<bool?>? hasPickList,
     Wrapped<String?>? auditNote,
     Wrapped<String?>? recordTitle,
     Wrapped<dynamic>? urlIdentifier,
@@ -41815,6 +42365,9 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
           : this.activityStatusTextColor),
       orderId: (orderId != null ? orderId.value : this.orderId),
       orderNumber: (orderNumber != null ? orderNumber.value : this.orderNumber),
+      activityDateColor: (activityDateColor != null
+          ? activityDateColor.value
+          : this.activityDateColor),
       orderType: (orderType != null ? orderType.value : this.orderType),
       orderTypeController: (orderTypeController != null
           ? orderTypeController.value
@@ -41885,6 +42438,10 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityExtension
       orderRepairActivity: (orderRepairActivity != null
           ? orderRepairActivity.value
           : this.orderRepairActivity),
+      hasDetailRows: (hasDetailRows != null
+          ? hasDetailRows.value
+          : this.hasDetailRows),
+      hasPickList: (hasPickList != null ? hasPickList.value : this.hasPickList),
       auditNote: (auditNote != null ? auditNote.value : this.auditNote),
       recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
       urlIdentifier: (urlIdentifier != null
@@ -41938,6 +42495,14 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequ
     this.includeCompleted,
     this.includeUnreserved,
     this.summary,
+    this.includeReserved,
+    this.projectId,
+    this.quoteId,
+    this.orderId,
+    this.transferId,
+    this.purchaseOrderId,
+    this.repairId,
+    this.activityId,
   });
 
   factory WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequest.fromJson(
@@ -41978,6 +42543,22 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequ
   final bool? includeUnreserved;
   @JsonKey(name: 'Summary', includeIfNull: false)
   final bool? summary;
+  @JsonKey(name: 'IncludeReserved', includeIfNull: false)
+  final bool? includeReserved;
+  @JsonKey(name: 'ProjectId', includeIfNull: false)
+  final String? projectId;
+  @JsonKey(name: 'QuoteId', includeIfNull: false)
+  final String? quoteId;
+  @JsonKey(name: 'OrderId', includeIfNull: false)
+  final String? orderId;
+  @JsonKey(name: 'TransferId', includeIfNull: false)
+  final String? transferId;
+  @JsonKey(name: 'PurchaseOrderId', includeIfNull: false)
+  final String? purchaseOrderId;
+  @JsonKey(name: 'RepairId', includeIfNull: false)
+  final String? repairId;
+  @JsonKey(name: 'ActivityId', includeIfNull: false)
+  final String? activityId;
   static const fromJsonFactory =
       _$WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequestFromJson;
 
@@ -42060,6 +42641,44 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequ
         const DeepCollectionEquality().equals(other.summary, summary))) {
       return false;
     }
+    if (!(identical(other.includeReserved, includeReserved) ||
+        const DeepCollectionEquality().equals(
+          other.includeReserved,
+          includeReserved,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.projectId, projectId) ||
+        const DeepCollectionEquality().equals(other.projectId, projectId))) {
+      return false;
+    }
+    if (!(identical(other.quoteId, quoteId) ||
+        const DeepCollectionEquality().equals(other.quoteId, quoteId))) {
+      return false;
+    }
+    if (!(identical(other.orderId, orderId) ||
+        const DeepCollectionEquality().equals(other.orderId, orderId))) {
+      return false;
+    }
+    if (!(identical(other.transferId, transferId) ||
+        const DeepCollectionEquality().equals(other.transferId, transferId))) {
+      return false;
+    }
+    if (!(identical(other.purchaseOrderId, purchaseOrderId) ||
+        const DeepCollectionEquality().equals(
+          other.purchaseOrderId,
+          purchaseOrderId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.repairId, repairId) ||
+        const DeepCollectionEquality().equals(other.repairId, repairId))) {
+      return false;
+    }
+    if (!(identical(other.activityId, activityId) ||
+        const DeepCollectionEquality().equals(other.activityId, activityId))) {
+      return false;
+    }
     return true;
   }
 
@@ -42080,6 +42699,14 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequ
       const DeepCollectionEquality().hash(includeCompleted) ^
       const DeepCollectionEquality().hash(includeUnreserved) ^
       const DeepCollectionEquality().hash(summary) ^
+      const DeepCollectionEquality().hash(includeReserved) ^
+      const DeepCollectionEquality().hash(projectId) ^
+      const DeepCollectionEquality().hash(quoteId) ^
+      const DeepCollectionEquality().hash(orderId) ^
+      const DeepCollectionEquality().hash(transferId) ^
+      const DeepCollectionEquality().hash(purchaseOrderId) ^
+      const DeepCollectionEquality().hash(repairId) ^
+      const DeepCollectionEquality().hash(activityId) ^
       runtimeType.hashCode;
 }
 
@@ -42099,6 +42726,14 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivit
     bool? includeCompleted,
     bool? includeUnreserved,
     bool? summary,
+    bool? includeReserved,
+    String? projectId,
+    String? quoteId,
+    String? orderId,
+    String? transferId,
+    String? purchaseOrderId,
+    String? repairId,
+    String? activityId,
   }) {
     return WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequest(
       fromDate: fromDate ?? this.fromDate,
@@ -42113,6 +42748,14 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivit
       includeCompleted: includeCompleted ?? this.includeCompleted,
       includeUnreserved: includeUnreserved ?? this.includeUnreserved,
       summary: summary ?? this.summary,
+      includeReserved: includeReserved ?? this.includeReserved,
+      projectId: projectId ?? this.projectId,
+      quoteId: quoteId ?? this.quoteId,
+      orderId: orderId ?? this.orderId,
+      transferId: transferId ?? this.transferId,
+      purchaseOrderId: purchaseOrderId ?? this.purchaseOrderId,
+      repairId: repairId ?? this.repairId,
+      activityId: activityId ?? this.activityId,
     );
   }
 
@@ -42130,6 +42773,14 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivit
     Wrapped<bool?>? includeCompleted,
     Wrapped<bool?>? includeUnreserved,
     Wrapped<bool?>? summary,
+    Wrapped<bool?>? includeReserved,
+    Wrapped<String?>? projectId,
+    Wrapped<String?>? quoteId,
+    Wrapped<String?>? orderId,
+    Wrapped<String?>? transferId,
+    Wrapped<String?>? purchaseOrderId,
+    Wrapped<String?>? repairId,
+    Wrapped<String?>? activityId,
   }) {
     return WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequest(
       fromDate: (fromDate != null ? fromDate.value : this.fromDate),
@@ -42158,6 +42809,18 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivit
           ? includeUnreserved.value
           : this.includeUnreserved),
       summary: (summary != null ? summary.value : this.summary),
+      includeReserved: (includeReserved != null
+          ? includeReserved.value
+          : this.includeReserved),
+      projectId: (projectId != null ? projectId.value : this.projectId),
+      quoteId: (quoteId != null ? quoteId.value : this.quoteId),
+      orderId: (orderId != null ? orderId.value : this.orderId),
+      transferId: (transferId != null ? transferId.value : this.transferId),
+      purchaseOrderId: (purchaseOrderId != null
+          ? purchaseOrderId.value
+          : this.purchaseOrderId),
+      repairId: (repairId != null ? repairId.value : this.repairId),
+      activityId: (activityId != null ? activityId.value : this.activityId),
     );
   }
 }
@@ -42422,7 +43085,14 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequ
     this.assignedToUserId,
     this.includeCompleted,
     this.includeUnreserved,
+    this.includeReserved,
     this.includeTimes,
+    this.projectId,
+    this.quoteId,
+    this.orderId,
+    this.transferId,
+    this.purchaseOrderId,
+    this.repairId,
   });
 
   factory WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequest.fromJson(
@@ -42461,8 +43131,22 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequ
   final bool? includeCompleted;
   @JsonKey(name: 'IncludeUnreserved', includeIfNull: false)
   final bool? includeUnreserved;
+  @JsonKey(name: 'IncludeReserved', includeIfNull: false)
+  final bool? includeReserved;
   @JsonKey(name: 'IncludeTimes', includeIfNull: false)
   final bool? includeTimes;
+  @JsonKey(name: 'ProjectId', includeIfNull: false)
+  final String? projectId;
+  @JsonKey(name: 'QuoteId', includeIfNull: false)
+  final String? quoteId;
+  @JsonKey(name: 'OrderId', includeIfNull: false)
+  final String? orderId;
+  @JsonKey(name: 'TransferId', includeIfNull: false)
+  final String? transferId;
+  @JsonKey(name: 'PurchaseOrderId', includeIfNull: false)
+  final String? purchaseOrderId;
+  @JsonKey(name: 'RepairId', includeIfNull: false)
+  final String? repairId;
   static const fromJsonFactory =
       _$WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequestFromJson;
 
@@ -42541,11 +43225,45 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequ
         ))) {
       return false;
     }
+    if (!(identical(other.includeReserved, includeReserved) ||
+        const DeepCollectionEquality().equals(
+          other.includeReserved,
+          includeReserved,
+        ))) {
+      return false;
+    }
     if (!(identical(other.includeTimes, includeTimes) ||
         const DeepCollectionEquality().equals(
           other.includeTimes,
           includeTimes,
         ))) {
+      return false;
+    }
+    if (!(identical(other.projectId, projectId) ||
+        const DeepCollectionEquality().equals(other.projectId, projectId))) {
+      return false;
+    }
+    if (!(identical(other.quoteId, quoteId) ||
+        const DeepCollectionEquality().equals(other.quoteId, quoteId))) {
+      return false;
+    }
+    if (!(identical(other.orderId, orderId) ||
+        const DeepCollectionEquality().equals(other.orderId, orderId))) {
+      return false;
+    }
+    if (!(identical(other.transferId, transferId) ||
+        const DeepCollectionEquality().equals(other.transferId, transferId))) {
+      return false;
+    }
+    if (!(identical(other.purchaseOrderId, purchaseOrderId) ||
+        const DeepCollectionEquality().equals(
+          other.purchaseOrderId,
+          purchaseOrderId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.repairId, repairId) ||
+        const DeepCollectionEquality().equals(other.repairId, repairId))) {
       return false;
     }
     return true;
@@ -42567,7 +43285,14 @@ class WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequ
       const DeepCollectionEquality().hash(assignedToUserId) ^
       const DeepCollectionEquality().hash(includeCompleted) ^
       const DeepCollectionEquality().hash(includeUnreserved) ^
+      const DeepCollectionEquality().hash(includeReserved) ^
       const DeepCollectionEquality().hash(includeTimes) ^
+      const DeepCollectionEquality().hash(projectId) ^
+      const DeepCollectionEquality().hash(quoteId) ^
+      const DeepCollectionEquality().hash(orderId) ^
+      const DeepCollectionEquality().hash(transferId) ^
+      const DeepCollectionEquality().hash(purchaseOrderId) ^
+      const DeepCollectionEquality().hash(repairId) ^
       runtimeType.hashCode;
 }
 
@@ -42586,7 +43311,14 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalenda
     String? assignedToUserId,
     bool? includeCompleted,
     bool? includeUnreserved,
+    bool? includeReserved,
     bool? includeTimes,
+    String? projectId,
+    String? quoteId,
+    String? orderId,
+    String? transferId,
+    String? purchaseOrderId,
+    String? repairId,
   }) {
     return WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequest(
       fromDate: fromDate ?? this.fromDate,
@@ -42600,7 +43332,14 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalenda
       assignedToUserId: assignedToUserId ?? this.assignedToUserId,
       includeCompleted: includeCompleted ?? this.includeCompleted,
       includeUnreserved: includeUnreserved ?? this.includeUnreserved,
+      includeReserved: includeReserved ?? this.includeReserved,
       includeTimes: includeTimes ?? this.includeTimes,
+      projectId: projectId ?? this.projectId,
+      quoteId: quoteId ?? this.quoteId,
+      orderId: orderId ?? this.orderId,
+      transferId: transferId ?? this.transferId,
+      purchaseOrderId: purchaseOrderId ?? this.purchaseOrderId,
+      repairId: repairId ?? this.repairId,
     );
   }
 
@@ -42617,7 +43356,14 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalenda
     Wrapped<String?>? assignedToUserId,
     Wrapped<bool?>? includeCompleted,
     Wrapped<bool?>? includeUnreserved,
+    Wrapped<bool?>? includeReserved,
     Wrapped<bool?>? includeTimes,
+    Wrapped<String?>? projectId,
+    Wrapped<String?>? quoteId,
+    Wrapped<String?>? orderId,
+    Wrapped<String?>? transferId,
+    Wrapped<String?>? purchaseOrderId,
+    Wrapped<String?>? repairId,
   }) {
     return WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequest(
       fromDate: (fromDate != null ? fromDate.value : this.fromDate),
@@ -42645,9 +43391,20 @@ extension $WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalenda
       includeUnreserved: (includeUnreserved != null
           ? includeUnreserved.value
           : this.includeUnreserved),
+      includeReserved: (includeReserved != null
+          ? includeReserved.value
+          : this.includeReserved),
       includeTimes: (includeTimes != null
           ? includeTimes.value
           : this.includeTimes),
+      projectId: (projectId != null ? projectId.value : this.projectId),
+      quoteId: (quoteId != null ? quoteId.value : this.quoteId),
+      orderId: (orderId != null ? orderId.value : this.orderId),
+      transferId: (transferId != null ? transferId.value : this.transferId),
+      purchaseOrderId: (purchaseOrderId != null
+          ? purchaseOrderId.value
+          : this.purchaseOrderId),
+      repairId: (repairId != null ? repairId.value : this.repairId),
     );
   }
 }
@@ -50703,6 +51460,455 @@ extension $WebApiModulesUtilitiesControlsQuikActivitySettingsQuikActivitySetting
 }
 
 @JsonSerializable(explicitToJson: true)
+class WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut {
+  const WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut({
+    this.webUserShortcutId,
+    this.webUserId,
+    this.shortcutKey,
+    this.actionType,
+    this.action,
+    this.actionDescription,
+    this.dateStamp,
+    this.isSystemShortcut,
+    this.shortcutColor,
+    this.auditNote,
+    this.recordTitle,
+    this.urlIdentifier,
+    this.fields,
+    this.custom,
+    this.defaultFieldAttributes,
+    this.original,
+    this.translation,
+    this.hasImport,
+    this.hasDocuments,
+    this.createdByUserId,
+    this.createdByUserName,
+    this.createdDateTime,
+    this.modifiedByUserId,
+    this.modifiedByUserName,
+    this.modifiedDateTime,
+  });
+
+  factory WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutToJson(
+        this,
+      );
+
+  @JsonKey(name: 'WebUserShortcutId', includeIfNull: false)
+  final int? webUserShortcutId;
+  @JsonKey(name: 'WebUserId', includeIfNull: false)
+  final String? webUserId;
+  @JsonKey(name: 'ShortcutKey', includeIfNull: false)
+  final String? shortcutKey;
+  @JsonKey(name: 'ActionType', includeIfNull: false)
+  final String? actionType;
+  @JsonKey(name: 'Action', includeIfNull: false)
+  final String? action;
+  @JsonKey(name: 'ActionDescription', includeIfNull: false)
+  final String? actionDescription;
+  @JsonKey(name: 'DateStamp', includeIfNull: false)
+  final String? dateStamp;
+  @JsonKey(name: 'IsSystemShortcut', includeIfNull: false)
+  final bool? isSystemShortcut;
+  @JsonKey(name: 'ShortcutColor', includeIfNull: false)
+  final String? shortcutColor;
+  @JsonKey(name: 'AuditNote', includeIfNull: false)
+  final String? auditNote;
+  @JsonKey(name: 'RecordTitle', includeIfNull: false)
+  final String? recordTitle;
+  @JsonKey(name: 'UrlIdentifier', includeIfNull: false)
+  final dynamic urlIdentifier;
+  @JsonKey(
+    name: '_Fields',
+    includeIfNull: false,
+    defaultValue: <FwStandardBusinessLogicFwBusinessLogicFieldDefinition>[],
+  )
+  final List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields;
+  @JsonKey(
+    name: '_Custom',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwCustomValue>[],
+  )
+  final List<FwStandardDataFwCustomValue>? custom;
+  @JsonKey(
+    name: '_DefaultFieldAttributes',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwDefaultAttribute>[],
+  )
+  final List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes;
+  @JsonKey(name: '_Original', includeIfNull: false)
+  final FwStandardBusinessLogicFwBusinessLogic? original;
+  @JsonKey(
+    name: '_Translation',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwTranslatedValue>[],
+  )
+  final List<FwStandardDataFwTranslatedValue>? translation;
+  @JsonKey(name: '_HasImport', includeIfNull: false)
+  final bool? hasImport;
+  @JsonKey(name: '_HasDocuments', includeIfNull: false)
+  final bool? hasDocuments;
+  @JsonKey(name: 'CreatedByUserId', includeIfNull: false)
+  final String? createdByUserId;
+  @JsonKey(name: 'CreatedByUserName', includeIfNull: false)
+  final String? createdByUserName;
+  @JsonKey(name: 'CreatedDateTime', includeIfNull: false)
+  final String? createdDateTime;
+  @JsonKey(name: 'ModifiedByUserId', includeIfNull: false)
+  final String? modifiedByUserId;
+  @JsonKey(name: 'ModifiedByUserName', includeIfNull: false)
+  final String? modifiedByUserName;
+  @JsonKey(name: 'ModifiedDateTime', includeIfNull: false)
+  final String? modifiedDateTime;
+  static const fromJsonFactory =
+      _$WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut) {
+      return false;
+    }
+    if (!(identical(other.webUserShortcutId, webUserShortcutId) ||
+        const DeepCollectionEquality().equals(
+          other.webUserShortcutId,
+          webUserShortcutId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.webUserId, webUserId) ||
+        const DeepCollectionEquality().equals(other.webUserId, webUserId))) {
+      return false;
+    }
+    if (!(identical(other.shortcutKey, shortcutKey) ||
+        const DeepCollectionEquality().equals(
+          other.shortcutKey,
+          shortcutKey,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.actionType, actionType) ||
+        const DeepCollectionEquality().equals(other.actionType, actionType))) {
+      return false;
+    }
+    if (!(identical(other.action, action) ||
+        const DeepCollectionEquality().equals(other.action, action))) {
+      return false;
+    }
+    if (!(identical(other.actionDescription, actionDescription) ||
+        const DeepCollectionEquality().equals(
+          other.actionDescription,
+          actionDescription,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.dateStamp, dateStamp) ||
+        const DeepCollectionEquality().equals(other.dateStamp, dateStamp))) {
+      return false;
+    }
+    if (!(identical(other.isSystemShortcut, isSystemShortcut) ||
+        const DeepCollectionEquality().equals(
+          other.isSystemShortcut,
+          isSystemShortcut,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.shortcutColor, shortcutColor) ||
+        const DeepCollectionEquality().equals(
+          other.shortcutColor,
+          shortcutColor,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.auditNote, auditNote) ||
+        const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
+      return false;
+    }
+    if (!(identical(other.recordTitle, recordTitle) ||
+        const DeepCollectionEquality().equals(
+          other.recordTitle,
+          recordTitle,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.urlIdentifier, urlIdentifier) ||
+        const DeepCollectionEquality().equals(
+          other.urlIdentifier,
+          urlIdentifier,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fields, fields) ||
+        const DeepCollectionEquality().equals(other.fields, fields))) {
+      return false;
+    }
+    if (!(identical(other.custom, custom) ||
+        const DeepCollectionEquality().equals(other.custom, custom))) {
+      return false;
+    }
+    if (!(identical(other.defaultFieldAttributes, defaultFieldAttributes) ||
+        const DeepCollectionEquality().equals(
+          other.defaultFieldAttributes,
+          defaultFieldAttributes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.original, original) ||
+        const DeepCollectionEquality().equals(other.original, original))) {
+      return false;
+    }
+    if (!(identical(other.translation, translation) ||
+        const DeepCollectionEquality().equals(
+          other.translation,
+          translation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.hasImport, hasImport) ||
+        const DeepCollectionEquality().equals(other.hasImport, hasImport))) {
+      return false;
+    }
+    if (!(identical(other.hasDocuments, hasDocuments) ||
+        const DeepCollectionEquality().equals(
+          other.hasDocuments,
+          hasDocuments,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserId, createdByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserId,
+          createdByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserName, createdByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserName,
+          createdByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdDateTime, createdDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.createdDateTime,
+          createdDateTime,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserId, modifiedByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserId,
+          modifiedByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserName, modifiedByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserName,
+          modifiedByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedDateTime, modifiedDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedDateTime,
+          modifiedDateTime,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(webUserShortcutId) ^
+      const DeepCollectionEquality().hash(webUserId) ^
+      const DeepCollectionEquality().hash(shortcutKey) ^
+      const DeepCollectionEquality().hash(actionType) ^
+      const DeepCollectionEquality().hash(action) ^
+      const DeepCollectionEquality().hash(actionDescription) ^
+      const DeepCollectionEquality().hash(dateStamp) ^
+      const DeepCollectionEquality().hash(isSystemShortcut) ^
+      const DeepCollectionEquality().hash(shortcutColor) ^
+      const DeepCollectionEquality().hash(auditNote) ^
+      const DeepCollectionEquality().hash(recordTitle) ^
+      const DeepCollectionEquality().hash(urlIdentifier) ^
+      const DeepCollectionEquality().hash(fields) ^
+      const DeepCollectionEquality().hash(custom) ^
+      const DeepCollectionEquality().hash(defaultFieldAttributes) ^
+      const DeepCollectionEquality().hash(original) ^
+      const DeepCollectionEquality().hash(translation) ^
+      const DeepCollectionEquality().hash(hasImport) ^
+      const DeepCollectionEquality().hash(hasDocuments) ^
+      const DeepCollectionEquality().hash(createdByUserId) ^
+      const DeepCollectionEquality().hash(createdByUserName) ^
+      const DeepCollectionEquality().hash(createdDateTime) ^
+      const DeepCollectionEquality().hash(modifiedByUserId) ^
+      const DeepCollectionEquality().hash(modifiedByUserName) ^
+      const DeepCollectionEquality().hash(modifiedDateTime) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutExtension
+    on WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut {
+  WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+  copyWith({
+    int? webUserShortcutId,
+    String? webUserId,
+    String? shortcutKey,
+    String? actionType,
+    String? action,
+    String? actionDescription,
+    String? dateStamp,
+    bool? isSystemShortcut,
+    String? shortcutColor,
+    String? auditNote,
+    String? recordTitle,
+    dynamic urlIdentifier,
+    List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields,
+    List<FwStandardDataFwCustomValue>? custom,
+    List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes,
+    FwStandardBusinessLogicFwBusinessLogic? original,
+    List<FwStandardDataFwTranslatedValue>? translation,
+    bool? hasImport,
+    bool? hasDocuments,
+    String? createdByUserId,
+    String? createdByUserName,
+    String? createdDateTime,
+    String? modifiedByUserId,
+    String? modifiedByUserName,
+    String? modifiedDateTime,
+  }) {
+    return WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut(
+      webUserShortcutId: webUserShortcutId ?? this.webUserShortcutId,
+      webUserId: webUserId ?? this.webUserId,
+      shortcutKey: shortcutKey ?? this.shortcutKey,
+      actionType: actionType ?? this.actionType,
+      action: action ?? this.action,
+      actionDescription: actionDescription ?? this.actionDescription,
+      dateStamp: dateStamp ?? this.dateStamp,
+      isSystemShortcut: isSystemShortcut ?? this.isSystemShortcut,
+      shortcutColor: shortcutColor ?? this.shortcutColor,
+      auditNote: auditNote ?? this.auditNote,
+      recordTitle: recordTitle ?? this.recordTitle,
+      urlIdentifier: urlIdentifier ?? this.urlIdentifier,
+      fields: fields ?? this.fields,
+      custom: custom ?? this.custom,
+      defaultFieldAttributes:
+          defaultFieldAttributes ?? this.defaultFieldAttributes,
+      original: original ?? this.original,
+      translation: translation ?? this.translation,
+      hasImport: hasImport ?? this.hasImport,
+      hasDocuments: hasDocuments ?? this.hasDocuments,
+      createdByUserId: createdByUserId ?? this.createdByUserId,
+      createdByUserName: createdByUserName ?? this.createdByUserName,
+      createdDateTime: createdDateTime ?? this.createdDateTime,
+      modifiedByUserId: modifiedByUserId ?? this.modifiedByUserId,
+      modifiedByUserName: modifiedByUserName ?? this.modifiedByUserName,
+      modifiedDateTime: modifiedDateTime ?? this.modifiedDateTime,
+    );
+  }
+
+  WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+  copyWithWrapped({
+    Wrapped<int?>? webUserShortcutId,
+    Wrapped<String?>? webUserId,
+    Wrapped<String?>? shortcutKey,
+    Wrapped<String?>? actionType,
+    Wrapped<String?>? action,
+    Wrapped<String?>? actionDescription,
+    Wrapped<String?>? dateStamp,
+    Wrapped<bool?>? isSystemShortcut,
+    Wrapped<String?>? shortcutColor,
+    Wrapped<String?>? auditNote,
+    Wrapped<String?>? recordTitle,
+    Wrapped<dynamic>? urlIdentifier,
+    Wrapped<List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>?>?
+    fields,
+    Wrapped<List<FwStandardDataFwCustomValue>?>? custom,
+    Wrapped<List<FwStandardDataFwDefaultAttribute>?>? defaultFieldAttributes,
+    Wrapped<FwStandardBusinessLogicFwBusinessLogic?>? original,
+    Wrapped<List<FwStandardDataFwTranslatedValue>?>? translation,
+    Wrapped<bool?>? hasImport,
+    Wrapped<bool?>? hasDocuments,
+    Wrapped<String?>? createdByUserId,
+    Wrapped<String?>? createdByUserName,
+    Wrapped<String?>? createdDateTime,
+    Wrapped<String?>? modifiedByUserId,
+    Wrapped<String?>? modifiedByUserName,
+    Wrapped<String?>? modifiedDateTime,
+  }) {
+    return WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut(
+      webUserShortcutId: (webUserShortcutId != null
+          ? webUserShortcutId.value
+          : this.webUserShortcutId),
+      webUserId: (webUserId != null ? webUserId.value : this.webUserId),
+      shortcutKey: (shortcutKey != null ? shortcutKey.value : this.shortcutKey),
+      actionType: (actionType != null ? actionType.value : this.actionType),
+      action: (action != null ? action.value : this.action),
+      actionDescription: (actionDescription != null
+          ? actionDescription.value
+          : this.actionDescription),
+      dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
+      isSystemShortcut: (isSystemShortcut != null
+          ? isSystemShortcut.value
+          : this.isSystemShortcut),
+      shortcutColor: (shortcutColor != null
+          ? shortcutColor.value
+          : this.shortcutColor),
+      auditNote: (auditNote != null ? auditNote.value : this.auditNote),
+      recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
+      urlIdentifier: (urlIdentifier != null
+          ? urlIdentifier.value
+          : this.urlIdentifier),
+      fields: (fields != null ? fields.value : this.fields),
+      custom: (custom != null ? custom.value : this.custom),
+      defaultFieldAttributes: (defaultFieldAttributes != null
+          ? defaultFieldAttributes.value
+          : this.defaultFieldAttributes),
+      original: (original != null ? original.value : this.original),
+      translation: (translation != null ? translation.value : this.translation),
+      hasImport: (hasImport != null ? hasImport.value : this.hasImport),
+      hasDocuments: (hasDocuments != null
+          ? hasDocuments.value
+          : this.hasDocuments),
+      createdByUserId: (createdByUserId != null
+          ? createdByUserId.value
+          : this.createdByUserId),
+      createdByUserName: (createdByUserName != null
+          ? createdByUserName.value
+          : this.createdByUserName),
+      createdDateTime: (createdDateTime != null
+          ? createdDateTime.value
+          : this.createdDateTime),
+      modifiedByUserId: (modifiedByUserId != null
+          ? modifiedByUserId.value
+          : this.modifiedByUserId),
+      modifiedByUserName: (modifiedByUserName != null
+          ? modifiedByUserName.value
+          : this.modifiedByUserName),
+      modifiedDateTime: (modifiedDateTime != null
+          ? modifiedDateTime.value
+          : this.modifiedDateTime),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesUtilitiesControlsUtilityFunctionsNewSessionIdResponse {
   const WebApiModulesUtilitiesControlsUtilityFunctionsNewSessionIdResponse({
     this.sessionId,
@@ -51008,9 +52214,9 @@ class $JsonSerializableConverter extends chopper.JsonConverter {
 
     if (ResultType == DateTime) {
       return response.copyWith(
-        body:
-            DateTime.parse((response.body as String).replaceAll('"', ''))
-                as ResultType,
+        body: DateTime.parse(
+          (response.body as String).replaceAll('"', ''),
+        ) as ResultType,
       );
     }
 

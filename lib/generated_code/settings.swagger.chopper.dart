@@ -4286,6 +4286,224 @@ final class _$Settings extends Settings {
   }
 
   @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>> _cancelreasonBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/cancelreason/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _cancelreasonExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/cancelreason/exportexcelxlsx');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+    >
+  >
+  _cancelreasonGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/cancelreason');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'pageno': pageno,
+      'pagesize': pagesize,
+      'sort': sort,
+      'filter': filter,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic,
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+    >($request);
+  }
+
+  @override
+  Future<Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>>
+  _cancelreasonPost({
+    required WebApiModulesSettingsOrderSettingsCancelReasonCancelReason? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/cancelreason');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason,
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason
+    >($request);
+  }
+
+  @override
+  Future<Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>>
+  _cancelreasonIdGet({
+    required String? id,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/cancelreason/${id}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason,
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason
+    >($request);
+  }
+
+  @override
+  Future<Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>>
+  _cancelreasonIdPut({
+    required String? id,
+    required WebApiModulesSettingsOrderSettingsCancelReasonCancelReason? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/cancelreason/${id}');
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason,
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason
+    >($request);
+  }
+
+  @override
+  Future<Response<bool>> _cancelreasonIdDelete({
+    required String? id,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/cancelreason/${id}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<bool, bool>($request);
+  }
+
+  @override
   Future<Response<FwStandardSqlServerFwJsonDataTable>> _categoryBrowsePost({
     required FwStandardModelsBrowseRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -5367,7 +5585,7 @@ final class _$Settings extends Settings {
   @override
   Future<Response<WebApiModulesSettingsAddressSettingsCountryCountry>>
   _countryCountryidPut({
-    required String? countryId,
+    required String? countryid,
     required WebApiModulesSettingsAddressSettingsCountryCountry? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -5380,7 +5598,7 @@ final class _$Settings extends Settings {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/country/{countryid}');
+    final Uri $url = Uri.parse('/country/${countryid}');
     final $body = body;
     final Request $request = Request(
       'PUT',
@@ -11071,7 +11289,7 @@ final class _$Settings extends Settings {
     >
   >
   _departmentaccessDepartmentaccessinventorytypeExportexcelxlsxFiledownloadnamePost({
-    required String? fileDownloadName,
+    required String? filedownloadname,
     required FwStandardModelsBrowseRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -11085,7 +11303,7 @@ final class _$Settings extends Settings {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/departmentaccess/departmentaccessinventorytype/exportexcelxlsx/{filedownloadname}',
+      '/departmentaccess/departmentaccessinventorytype/exportexcelxlsx/${filedownloadname}',
     );
     final $body = body;
     final Request $request = Request(
@@ -11350,7 +11568,7 @@ final class _$Settings extends Settings {
     >
   >
   _departmentaccessDepartmentfilterExportexcelxlsxFiledownloadnamePost({
-    required String? fileDownloadName,
+    required String? filedownloadname,
     required FwStandardModelsBrowseRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -11364,7 +11582,7 @@ final class _$Settings extends Settings {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/departmentaccess/departmentfilter/exportexcelxlsx/{filedownloadname}',
+      '/departmentaccess/departmentfilter/exportexcelxlsx/${filedownloadname}',
     );
     final $body = body;
     final Request $request = Request(
@@ -13781,6 +13999,37 @@ final class _$Settings extends Settings {
   }
 
   @override
+  Future<Response<FwStandardUtilitiesFwEmailUtilitySendEmailResponse>>
+  _emailsettingsSendtestemailPost({
+    required WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EmailSettings"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/emailsettings/sendtestemail');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardUtilitiesFwEmailUtilitySendEmailResponse,
+      FwStandardUtilitiesFwEmailUtilitySendEmailResponse
+    >($request);
+  }
+
+  @override
   Future<Response<FwStandardSqlServerFwJsonDataTable>>
   _emailsettingsBrowsePost({
     required FwStandardModelsBrowseRequest? body,
@@ -14697,33 +14946,6 @@ final class _$Settings extends Settings {
         .send<WebApiLogicSortItemsResponse, WebApiLogicSortItemsResponse>(
           $request,
         );
-  }
-
-  @override
-  Future<Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/fwutility/serverutcdatetime');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      FwCoreControllersGetServerUtcDateTimeResponse
-    >($request);
   }
 
   @override
@@ -32659,6 +32881,351 @@ final class _$Settings extends Settings {
 
   @override
   Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _s3processingservicelogBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicelog/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _s3processingservicelogExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicelog/exportexcelxlsx');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+    >
+  >
+  _s3processingservicelogGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicelog');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'pageno': pageno,
+      'pagesize': pagesize,
+      'sort': sort,
+      'filter': filter,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic,
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog>
+  >
+  _s3processingservicelogIdGet({
+    required String? id,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicelog/${id}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog,
+      WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog
+    >($request);
+  }
+
+  @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _s3processingservicesettingsBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicesettings/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _s3processingservicesettingsExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicesettings/exportexcelxlsx');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+    >
+  >
+  _s3processingservicesettingsGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicesettings');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'pageno': pageno,
+      'pagesize': pagesize,
+      'sort': sort,
+      'filter': filter,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic,
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  _s3processingservicesettingsPost({
+    required WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicesettings');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings,
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  _s3processingservicesettingsIdGet({
+    required String? id,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicesettings/${id}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings,
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  _s3processingservicesettingsIdPut({
+    required String? id,
+    required WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/s3processingservicesettings/${id}');
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings,
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >($request);
+  }
+
+  @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
   _salescategoryBrowsePost({
     required FwStandardModelsBrowseRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -39278,7 +39845,7 @@ final class _$Settings extends Settings {
     >
   >
   _useraccessUseraccessUserlocationaccessExportexcelxlsxFiledownloadnamePost({
-    required String? fileDownloadName,
+    required String? filedownloadname,
     required FwStandardModelsBrowseRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -39292,7 +39859,7 @@ final class _$Settings extends Settings {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/useraccess/useraccess/userlocationaccess/exportexcelxlsx/{filedownloadname}',
+      '/useraccess/useraccess/userlocationaccess/exportexcelxlsx/${filedownloadname}',
     );
     final $body = body;
     final Request $request = Request(

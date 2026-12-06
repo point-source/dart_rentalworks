@@ -35,21 +35,6 @@ Map<String, dynamic> _$FwCoreControllersFwJwtControllerJwtResponseModelToJson(
   'resetpassword': ?instance.resetpassword,
 };
 
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
-
 FwStandardAppManagerFwAmSecurityTreeNode
 _$FwStandardAppManagerFwAmSecurityTreeNodeFromJson(Map<String, dynamic> json) =>
     FwStandardAppManagerFwAmSecurityTreeNode(
@@ -536,6 +521,12 @@ _$WebApiLogicAppFuncGetSettingsResponseFromJson(Map<String, dynamic> json) =>
       isTraining: json['isTraining'] as bool?,
       isQA: json['isQA'] as bool?,
       isDefault: json['isDefault'] as bool?,
+      hasProjects: json['hasProjects'] as bool?,
+      keyboardShortcuts: json['keyboardShortcuts'] == null
+          ? null
+          : WebApiLogicAppFuncKeyboardShortcutsResponse.fromJson(
+              json['keyboardShortcuts'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$WebApiLogicAppFuncGetSettingsResponseToJson(
@@ -556,6 +547,8 @@ Map<String, dynamic> _$WebApiLogicAppFuncGetSettingsResponseToJson(
   'isTraining': ?instance.isTraining,
   'isQA': ?instance.isQA,
   'isDefault': ?instance.isDefault,
+  'hasProjects': ?instance.hasProjects,
+  'keyboardShortcuts': ?instance.keyboardShortcuts?.toJson(),
 };
 
 WebApiLogicAppFuncInventorySettingsResponse
@@ -596,6 +589,7 @@ _$WebApiLogicAppFuncInventorySettingsResponseFromJson(
   fixedAssetTransferOwnership: json['FixedAssetTransferOwnership'] as bool?,
   enableInventoryCertification: json['EnableInventoryCertification'] as bool?,
   trackItemsInRooms: json['TrackItemsInRooms'] as bool?,
+  purchaseUtilityDefaultCost: json['PurchaseUtilityDefaultCost'] as String?,
 );
 
 Map<String, dynamic> _$WebApiLogicAppFuncInventorySettingsResponseToJson(
@@ -633,6 +627,47 @@ Map<String, dynamic> _$WebApiLogicAppFuncInventorySettingsResponseToJson(
   'FixedAssetTransferOwnership': ?instance.fixedAssetTransferOwnership,
   'EnableInventoryCertification': ?instance.enableInventoryCertification,
   'TrackItemsInRooms': ?instance.trackItemsInRooms,
+  'PurchaseUtilityDefaultCost': ?instance.purchaseUtilityDefaultCost,
+};
+
+WebApiLogicAppFuncKeyboardShortcutSettingsItem
+_$WebApiLogicAppFuncKeyboardShortcutSettingsItemFromJson(
+  Map<String, dynamic> json,
+) => WebApiLogicAppFuncKeyboardShortcutSettingsItem(
+  shortcutKey: json['ShortcutKey'] as String?,
+  actionType: json['ActionType'] as String?,
+  action: json['Action'] as String?,
+  actionDescription: json['ActionDescription'] as String?,
+);
+
+Map<String, dynamic> _$WebApiLogicAppFuncKeyboardShortcutSettingsItemToJson(
+  WebApiLogicAppFuncKeyboardShortcutSettingsItem instance,
+) => <String, dynamic>{
+  'ShortcutKey': ?instance.shortcutKey,
+  'ActionType': ?instance.actionType,
+  'Action': ?instance.action,
+  'ActionDescription': ?instance.actionDescription,
+};
+
+WebApiLogicAppFuncKeyboardShortcutsResponse
+_$WebApiLogicAppFuncKeyboardShortcutsResponseFromJson(
+  Map<String, dynamic> json,
+) => WebApiLogicAppFuncKeyboardShortcutsResponse(
+  shortcuts:
+      (json['shortcuts'] as List<dynamic>?)
+          ?.map(
+            (e) => WebApiLogicAppFuncKeyboardShortcutSettingsItem.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic> _$WebApiLogicAppFuncKeyboardShortcutsResponseToJson(
+  WebApiLogicAppFuncKeyboardShortcutsResponse instance,
+) => <String, dynamic>{
+  'shortcuts': ?instance.shortcuts?.map((e) => e.toJson()).toList(),
 };
 
 WebApiLogicAppFuncSecuritySettingsResponse
@@ -990,6 +1025,8 @@ _$WebApiLogicAppFuncSystemSettingsResponseFromJson(
   dataLanguage: json['DataLanguage'] as String?,
   allCaps: json['AllCaps'] as bool?,
   enableQuikLocate: json['EnableQuikLocate'] as bool?,
+  defaultQuikLocateRegionWarehouses:
+      json['DefaultQuikLocateRegionWarehouses'] as bool?,
   enableOrderItemViews: json['EnableOrderItemViews'] as bool?,
   departmentFilter: json['DepartmentFilter'] as bool?,
   defaultBillingSelectAllOrders: json['DefaultBillingSelectAllOrders'] as bool?,
@@ -1030,6 +1067,8 @@ Map<String, dynamic> _$WebApiLogicAppFuncSystemSettingsResponseToJson(
   'DataLanguage': ?instance.dataLanguage,
   'AllCaps': ?instance.allCaps,
   'EnableQuikLocate': ?instance.enableQuikLocate,
+  'DefaultQuikLocateRegionWarehouses':
+      ?instance.defaultQuikLocateRegionWarehouses,
   'EnableOrderItemViews': ?instance.enableOrderItemViews,
   'DepartmentFilter': ?instance.departmentFilter,
   'DefaultBillingSelectAllOrders': ?instance.defaultBillingSelectAllOrders,

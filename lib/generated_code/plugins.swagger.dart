@@ -57,6 +57,170 @@ abstract class Plugins extends ChopperService {
   }
 
   ///
+  Future<chopper.Response<int>> amazonwebservicespluginGets3serviceinfoGet() {
+    return _amazonwebservicespluginGets3serviceinfoGet();
+  }
+
+  ///
+  @GET(path: '/amazonwebservicesplugin/gets3serviceinfo')
+  Future<chopper.Response<int>> _amazonwebservicespluginGets3serviceinfoGet({
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse
+    >
+  >
+  amazonwebservicespluginGets3bucketmetricsGet() {
+    generatedMapping.putIfAbsent(
+      FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse,
+      () => FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse
+          .fromJsonFactory,
+    );
+
+    return _amazonwebservicespluginGets3bucketmetricsGet();
+  }
+
+  ///
+  @GET(path: '/amazonwebservicesplugin/gets3bucketmetrics')
+  Future<
+    chopper.Response<
+      FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse
+    >
+  >
+  _amazonwebservicespluginGets3bucketmetricsGet({
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<int>>
+  amazonwebservicespluginGetuploadedobjectcountGet() {
+    return _amazonwebservicespluginGetuploadedobjectcountGet();
+  }
+
+  ///
+  @GET(path: '/amazonwebservicesplugin/getuploadedobjectcount')
+  Future<chopper.Response<int>>
+  _amazonwebservicespluginGetuploadedobjectcountGet({
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      List<FwStandardModulesPluginsAmazonWebServicesS3RegionOption>
+    >
+  >
+  amazonwebservicespluginGets3regionsGet() {
+    generatedMapping.putIfAbsent(
+      FwStandardModulesPluginsAmazonWebServicesS3RegionOption,
+      () => FwStandardModulesPluginsAmazonWebServicesS3RegionOption
+          .fromJsonFactory,
+    );
+
+    return _amazonwebservicespluginGets3regionsGet();
+  }
+
+  ///
+  @GET(path: '/amazonwebservicesplugin/gets3regions')
+  Future<
+    chopper.Response<
+      List<FwStandardModulesPluginsAmazonWebServicesS3RegionOption>
+    >
+  >
+  _amazonwebservicespluginGets3regionsGet({
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse
+    >
+  >
+  amazonwebservicespluginCheckbucketownershipPost({
+    required FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse,
+      () => FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse
+          .fromJsonFactory,
+    );
+
+    return _amazonwebservicespluginCheckbucketownershipPost(body: body);
+  }
+
+  ///
+  @POST(
+    path: '/amazonwebservicesplugin/checkbucketownership',
+    optionalBody: true,
+  )
+  Future<
+    chopper.Response<
+      FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse
+    >
+  >
+  _amazonwebservicespluginCheckbucketownershipPost({
+    @Body()
+    required FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings?
+    body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   Future<chopper.Response<WebApiModulesPluginsAzureADGetAzureADGroupsResponse>>
   azureadpluginLoadadcontactgroupsPost({
     required WebApiModulesPluginsAzureADGetAzureADGroupsRequest? body,
@@ -546,34 +710,29 @@ abstract class Plugins extends ChopperService {
   });
 
   ///Get contact default credit card account.
-  ///@param locationid
-  ///@param dealid
   ///@param contactid
+  ///@param locationid
   Future<chopper.Response>
   creditcardpluginProfileContactContactidLocationLocationidDefaultaccountGet({
-    required String? locationid,
-    required String? dealid,
     required String? contactid,
+    required String? locationid,
   }) {
     return _creditcardpluginProfileContactContactidLocationLocationidDefaultaccountGet(
-      locationid: locationid,
-      dealid: dealid,
       contactid: contactid,
+      locationid: locationid,
     );
   }
 
   ///Get contact default credit card account.
-  ///@param locationid
-  ///@param dealid
   ///@param contactid
+  ///@param locationid
   @GET(
     path: '/creditcardplugin/profile/contact/{contactid}/location/{locationid}/defaultaccount',
   )
   Future<chopper.Response>
   _creditcardpluginProfileContactContactidLocationLocationidDefaultaccountGet({
-    @Path('locationid') required String? locationid,
-    @Path('dealid') required String? dealid,
     @Path('contactid') required String? contactid,
+    @Path('locationid') required String? locationid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -844,18 +1003,18 @@ abstract class Plugins extends ChopperService {
   });
 
   ///Returns a boolean if an order has credit card transaction log records.
-  ///@param OrderId
+  ///@param orderid
   Future<chopper.Response<bool>> creditcardpluginLogOrderOrderidHasrecordsGet({
-    required String? orderId,
+    required String? orderid,
   }) {
-    return _creditcardpluginLogOrderOrderidHasrecordsGet(orderId: orderId);
+    return _creditcardpluginLogOrderOrderidHasrecordsGet(orderid: orderid);
   }
 
   ///Returns a boolean if an order has credit card transaction log records.
-  ///@param OrderId
+  ///@param orderid
   @GET(path: '/creditcardplugin/log/order/{orderid}/hasrecords')
   Future<chopper.Response<bool>> _creditcardpluginLogOrderOrderidHasrecordsGet({
-    @Path('OrderId') required String? orderId,
+    @Path('orderid') required String? orderid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1004,10 +1163,8 @@ abstract class Plugins extends ChopperService {
   });
 
   ///Browse credit card pre-authorization records.
-  ///@param OrderId
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   creditcardpluginPreauthorizationBrowsePost({
-    required String? orderId,
     required FwStandardModelsBrowseRequest? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -1015,18 +1172,13 @@ abstract class Plugins extends ChopperService {
       () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
     );
 
-    return _creditcardpluginPreauthorizationBrowsePost(
-      orderId: orderId,
-      body: body,
-    );
+    return _creditcardpluginPreauthorizationBrowsePost(body: body);
   }
 
   ///Browse credit card pre-authorization records.
-  ///@param OrderId
   @POST(path: '/creditcardplugin/preauthorization/browse', optionalBody: true)
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   _creditcardpluginPreauthorizationBrowsePost({
-    @Path('OrderId') required String? orderId,
     @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -1107,24 +1259,24 @@ abstract class Plugins extends ChopperService {
   });
 
   ///Get total of all credit card pre-authorization records for an order where status is APPROVED.
-  ///@param OrderId
+  ///@param orderid
   Future<chopper.Response<num>>
   creditcardpluginPreauthorizationOrderOrderidTotalpreauthorizationamountGet({
-    required String? orderId,
+    required String? orderid,
   }) {
     return _creditcardpluginPreauthorizationOrderOrderidTotalpreauthorizationamountGet(
-      orderId: orderId,
+      orderid: orderid,
     );
   }
 
   ///Get total of all credit card pre-authorization records for an order where status is APPROVED.
-  ///@param OrderId
+  ///@param orderid
   @GET(
     path: '/creditcardplugin/preauthorization/order/{orderid}/totalpreauthorizationamount',
   )
   Future<chopper.Response<num>>
   _creditcardpluginPreauthorizationOrderOrderidTotalpreauthorizationamountGet({
-    @Path('OrderId') required String? orderId,
+    @Path('orderid') required String? orderid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1139,24 +1291,24 @@ abstract class Plugins extends ChopperService {
   });
 
   ///Returns a boolean if an order has any pre-authorization records (no status filter).
-  ///@param OrderId
+  ///@param orderid
   Future<chopper.Response<bool>>
   creditcardpluginPreauthorizationOrderOrderidHaspreauthorizationrecordsGet({
-    required String? orderId,
+    required String? orderid,
   }) {
     return _creditcardpluginPreauthorizationOrderOrderidHaspreauthorizationrecordsGet(
-      orderId: orderId,
+      orderid: orderid,
     );
   }
 
   ///Returns a boolean if an order has any pre-authorization records (no status filter).
-  ///@param OrderId
+  ///@param orderid
   @GET(
     path: '/creditcardplugin/preauthorization/order/{orderid}/haspreauthorizationrecords',
   )
   Future<chopper.Response<bool>>
   _creditcardpluginPreauthorizationOrderOrderidHaspreauthorizationrecordsGet({
-    @Path('OrderId') required String? orderId,
+    @Path('orderid') required String? orderid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2346,22 +2498,22 @@ abstract class Plugins extends ChopperService {
   });
 
   ///Returns a boolean used to toggle the View Deposits button on an Order.  The value is true when there is data to see.
-  ///@param OrderId Unique Identifier
+  ///@param orderid Unique Identifier
   Future<chopper.Response<bool>>
   creditcardpluginDepositOrderOrderidHasdepositrecordsGet({
-    required String? orderId,
+    required String? orderid,
   }) {
     return _creditcardpluginDepositOrderOrderidHasdepositrecordsGet(
-      orderId: orderId,
+      orderid: orderid,
     );
   }
 
   ///Returns a boolean used to toggle the View Deposits button on an Order.  The value is true when there is data to see.
-  ///@param OrderId Unique Identifier
+  ///@param orderid Unique Identifier
   @GET(path: '/creditcardplugin/deposit/order/{orderid}/hasdepositrecords')
   Future<chopper.Response<bool>>
   _creditcardpluginDepositOrderOrderidHasdepositrecordsGet({
-    @Path('OrderId') required String? orderId,
+    @Path('orderid') required String? orderid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2376,23 +2528,23 @@ abstract class Plugins extends ChopperService {
   });
 
   ///Load order info for processing credit card payments.
-  ///@param OrderId
+  ///@param orderid
   Future<chopper.Response<WebApiModulesPluginsCreditCardProcessCreditCardInfo>>
-  creditcardpluginProcesscreditcardinfoOrderidGet({required String? orderId}) {
+  creditcardpluginProcesscreditcardinfoOrderidGet({required String? orderid}) {
     generatedMapping.putIfAbsent(
       WebApiModulesPluginsCreditCardProcessCreditCardInfo,
       () => WebApiModulesPluginsCreditCardProcessCreditCardInfo.fromJsonFactory,
     );
 
-    return _creditcardpluginProcesscreditcardinfoOrderidGet(orderId: orderId);
+    return _creditcardpluginProcesscreditcardinfoOrderidGet(orderid: orderid);
   }
 
   ///Load order info for processing credit card payments.
-  ///@param OrderId
+  ///@param orderid
   @GET(path: '/creditcardplugin/processcreditcardinfo/{orderid}')
   Future<chopper.Response<WebApiModulesPluginsCreditCardProcessCreditCardInfo>>
   _creditcardpluginProcesscreditcardinfoOrderidGet({
-    @Path('OrderId') required String? orderId,
+    @Path('orderid') required String? orderid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -2612,16 +2764,12 @@ abstract class Plugins extends ChopperService {
 
   ///Get settings for interacting with the credit card api
   ///@param locationid
-  ///@param receiptid
   Future<
     chopper.Response<
       WebApiModulesPluginsCreditCardCreditCardPluginGetSettingsResponse
     >
   >
-  creditcardpluginSettingsLocationLocationidGet({
-    required String? locationid,
-    required String? receiptid,
-  }) {
+  creditcardpluginSettingsLocationLocationidGet({required String? locationid}) {
     generatedMapping.putIfAbsent(
       WebApiModulesPluginsCreditCardCreditCardPluginGetSettingsResponse,
       () => WebApiModulesPluginsCreditCardCreditCardPluginGetSettingsResponse
@@ -2630,13 +2778,11 @@ abstract class Plugins extends ChopperService {
 
     return _creditcardpluginSettingsLocationLocationidGet(
       locationid: locationid,
-      receiptid: receiptid,
     );
   }
 
   ///Get settings for interacting with the credit card api
   ///@param locationid
-  ///@param receiptid
   @GET(path: '/creditcardplugin/settings/location/{locationid}')
   Future<
     chopper.Response<
@@ -2645,7 +2791,6 @@ abstract class Plugins extends ChopperService {
   >
   _creditcardpluginSettingsLocationLocationidGet({
     @Path('locationid') required String? locationid,
-    @Path('receiptid') required String? receiptid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -3083,34 +3228,6 @@ abstract class Plugins extends ChopperService {
       produces: [],
       security: [],
       tags: ["FreightPopPlugin"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  fwutilityServerutcdatetimeGet() {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      () => FwCoreControllersGetServerUtcDateTimeResponse.fromJsonFactory,
-    );
-
-    return _fwutilityServerutcdatetimeGet();
-  }
-
-  ///
-  @GET(path: '/fwutility/serverutcdatetime')
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
       deprecated: false,
     ),
   });
@@ -3761,6 +3878,1847 @@ abstract class Plugins extends ChopperService {
 }
 
 @JsonSerializable(explicitToJson: true)
+class AmazonRuntimeResponseMetadata {
+  const AmazonRuntimeResponseMetadata({
+    this.requestId,
+    this.metadata,
+    this.checksumAlgorithm,
+    this.checksumValidationStatus,
+  });
+
+  factory AmazonRuntimeResponseMetadata.fromJson(Map<String, dynamic> json) =>
+      _$AmazonRuntimeResponseMetadataFromJson(json);
+
+  static const toJsonFactory = _$AmazonRuntimeResponseMetadataToJson;
+  Map<String, dynamic> toJson() => _$AmazonRuntimeResponseMetadataToJson(this);
+
+  @JsonKey(name: 'RequestId', includeIfNull: false)
+  final String? requestId;
+  @JsonKey(name: 'Metadata', includeIfNull: false)
+  final Map<String, dynamic>? metadata;
+  @JsonKey(
+    name: 'ChecksumAlgorithm',
+    includeIfNull: false,
+    toJson: amazonRuntimeCoreChecksumAlgorithmNullableToJson,
+    fromJson: amazonRuntimeCoreChecksumAlgorithmNullableFromJson,
+  )
+  final enums.AmazonRuntimeCoreChecksumAlgorithm? checksumAlgorithm;
+  @JsonKey(
+    name: 'ChecksumValidationStatus',
+    includeIfNull: false,
+    toJson: amazonRuntimeChecksumValidationStatusNullableToJson,
+    fromJson: amazonRuntimeChecksumValidationStatusNullableFromJson,
+  )
+  final enums.AmazonRuntimeChecksumValidationStatus? checksumValidationStatus;
+  static const fromJsonFactory = _$AmazonRuntimeResponseMetadataFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonRuntimeResponseMetadata) return false;
+    if (!(identical(other.requestId, requestId) ||
+        const DeepCollectionEquality().equals(other.requestId, requestId))) {
+      return false;
+    }
+    if (!(identical(other.metadata, metadata) ||
+        const DeepCollectionEquality().equals(other.metadata, metadata))) {
+      return false;
+    }
+    if (!(identical(other.checksumAlgorithm, checksumAlgorithm) ||
+        const DeepCollectionEquality().equals(
+          other.checksumAlgorithm,
+          checksumAlgorithm,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumValidationStatus, checksumValidationStatus) ||
+        const DeepCollectionEquality().equals(
+          other.checksumValidationStatus,
+          checksumValidationStatus,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(requestId) ^
+      const DeepCollectionEquality().hash(metadata) ^
+      const DeepCollectionEquality().hash(checksumAlgorithm) ^
+      const DeepCollectionEquality().hash(checksumValidationStatus) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonRuntimeResponseMetadataExtension
+    on AmazonRuntimeResponseMetadata {
+  AmazonRuntimeResponseMetadata copyWith({
+    String? requestId,
+    Map<String, dynamic>? metadata,
+    enums.AmazonRuntimeCoreChecksumAlgorithm? checksumAlgorithm,
+    enums.AmazonRuntimeChecksumValidationStatus? checksumValidationStatus,
+  }) {
+    return AmazonRuntimeResponseMetadata(
+      requestId: requestId ?? this.requestId,
+      metadata: metadata ?? this.metadata,
+      checksumAlgorithm: checksumAlgorithm ?? this.checksumAlgorithm,
+      checksumValidationStatus:
+          checksumValidationStatus ?? this.checksumValidationStatus,
+    );
+  }
+
+  AmazonRuntimeResponseMetadata copyWithWrapped({
+    Wrapped<String?>? requestId,
+    Wrapped<Map<String, dynamic>?>? metadata,
+    Wrapped<enums.AmazonRuntimeCoreChecksumAlgorithm?>? checksumAlgorithm,
+    Wrapped<enums.AmazonRuntimeChecksumValidationStatus?>?
+    checksumValidationStatus,
+  }) {
+    return AmazonRuntimeResponseMetadata(
+      requestId: (requestId != null ? requestId.value : this.requestId),
+      metadata: (metadata != null ? metadata.value : this.metadata),
+      checksumAlgorithm: (checksumAlgorithm != null
+          ? checksumAlgorithm.value
+          : this.checksumAlgorithm),
+      checksumValidationStatus: (checksumValidationStatus != null
+          ? checksumValidationStatus.value
+          : this.checksumValidationStatus),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ChecksumType {
+  const AmazonS3ChecksumType({this.value});
+
+  factory AmazonS3ChecksumType.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ChecksumTypeFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ChecksumTypeToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ChecksumTypeToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory = _$AmazonS3ChecksumTypeFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ChecksumType) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3ChecksumTypeExtension on AmazonS3ChecksumType {
+  AmazonS3ChecksumType copyWith({String? value}) {
+    return AmazonS3ChecksumType(value: value ?? this.value);
+  }
+
+  AmazonS3ChecksumType copyWithWrapped({Wrapped<String?>? value}) {
+    return AmazonS3ChecksumType(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ModelExpiration {
+  const AmazonS3ModelExpiration({this.expiryDate, this.ruleId});
+
+  factory AmazonS3ModelExpiration.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ModelExpirationFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ModelExpirationToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ModelExpirationToJson(this);
+
+  @JsonKey(name: 'ExpiryDate', includeIfNull: false)
+  final DateTime? expiryDate;
+  @JsonKey(name: 'RuleId', includeIfNull: false)
+  final String? ruleId;
+  static const fromJsonFactory = _$AmazonS3ModelExpirationFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ModelExpiration) return false;
+    if (!(identical(other.expiryDate, expiryDate) ||
+        const DeepCollectionEquality().equals(other.expiryDate, expiryDate))) {
+      return false;
+    }
+    if (!(identical(other.ruleId, ruleId) ||
+        const DeepCollectionEquality().equals(other.ruleId, ruleId))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(expiryDate) ^
+      const DeepCollectionEquality().hash(ruleId) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonS3ModelExpirationExtension on AmazonS3ModelExpiration {
+  AmazonS3ModelExpiration copyWith({DateTime? expiryDate, String? ruleId}) {
+    return AmazonS3ModelExpiration(
+      expiryDate: expiryDate ?? this.expiryDate,
+      ruleId: ruleId ?? this.ruleId,
+    );
+  }
+
+  AmazonS3ModelExpiration copyWithWrapped({
+    Wrapped<DateTime?>? expiryDate,
+    Wrapped<String?>? ruleId,
+  }) {
+    return AmazonS3ModelExpiration(
+      expiryDate: (expiryDate != null ? expiryDate.value : this.expiryDate),
+      ruleId: (ruleId != null ? ruleId.value : this.ruleId),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ModelGetObjectResponse {
+  const AmazonS3ModelGetObjectResponse({
+    this.expiresString,
+    this.bucketName,
+    this.key,
+    this.deleteMarker,
+    this.headers,
+    this.metadata,
+    this.acceptRanges,
+    this.contentRange,
+    this.contentLanguage,
+    this.expiration,
+    this.restoreExpiration,
+    this.restoreInProgress,
+    this.lastModified,
+    this.eTag,
+    this.missingMeta,
+    this.versionId,
+    this.objectLockLegalHoldStatus,
+    this.objectLockMode,
+    this.objectLockRetainUntilDate,
+    this.websiteRedirectLocation,
+    this.serverSideEncryptionMethod,
+    this.storageClass,
+    this.serverSideEncryptionKeyManagementServiceKeyId,
+    this.replicationStatus,
+    this.partsCount,
+    this.serverSideEncryptionCustomerMethod,
+    this.serverSideEncryptionCustomerProvidedKeyMD5,
+    this.requestCharged,
+    this.tagCount,
+    this.bucketKeyEnabled,
+    this.checksumCRC32,
+    this.checksumCRC32C,
+    this.checksumCRC64NVME,
+    this.checksumSHA1,
+    this.checksumSHA256,
+    this.checksumType,
+    this.responseStream,
+    this.responseMetadata,
+    this.contentLength,
+    this.httpStatusCode,
+  });
+
+  factory AmazonS3ModelGetObjectResponse.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ModelGetObjectResponseFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ModelGetObjectResponseToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ModelGetObjectResponseToJson(this);
+
+  @JsonKey(name: 'ExpiresString', includeIfNull: false)
+  final String? expiresString;
+  @JsonKey(name: 'BucketName', includeIfNull: false)
+  final String? bucketName;
+  @JsonKey(name: 'Key', includeIfNull: false)
+  final String? key;
+  @JsonKey(name: 'DeleteMarker', includeIfNull: false)
+  final String? deleteMarker;
+  @JsonKey(name: 'Headers', includeIfNull: false)
+  final AmazonS3ModelHeadersCollection? headers;
+  @JsonKey(name: 'Metadata', includeIfNull: false)
+  final AmazonS3ModelMetadataCollection? metadata;
+  @JsonKey(name: 'AcceptRanges', includeIfNull: false)
+  final String? acceptRanges;
+  @JsonKey(name: 'ContentRange', includeIfNull: false)
+  final String? contentRange;
+  @JsonKey(name: 'ContentLanguage', includeIfNull: false)
+  final String? contentLanguage;
+  @JsonKey(name: 'Expiration', includeIfNull: false)
+  final AmazonS3ModelExpiration? expiration;
+  @JsonKey(name: 'RestoreExpiration', includeIfNull: false)
+  final DateTime? restoreExpiration;
+  @JsonKey(name: 'RestoreInProgress', includeIfNull: false)
+  final bool? restoreInProgress;
+  @JsonKey(name: 'LastModified', includeIfNull: false)
+  final DateTime? lastModified;
+  @JsonKey(name: 'ETag', includeIfNull: false)
+  final String? eTag;
+  @JsonKey(name: 'MissingMeta', includeIfNull: false)
+  final int? missingMeta;
+  @JsonKey(name: 'VersionId', includeIfNull: false)
+  final String? versionId;
+  @JsonKey(name: 'ObjectLockLegalHoldStatus', includeIfNull: false)
+  final AmazonS3ObjectLockLegalHoldStatus? objectLockLegalHoldStatus;
+  @JsonKey(name: 'ObjectLockMode', includeIfNull: false)
+  final AmazonS3ObjectLockMode? objectLockMode;
+  @JsonKey(name: 'ObjectLockRetainUntilDate', includeIfNull: false)
+  final DateTime? objectLockRetainUntilDate;
+  @JsonKey(name: 'WebsiteRedirectLocation', includeIfNull: false)
+  final String? websiteRedirectLocation;
+  @JsonKey(name: 'ServerSideEncryptionMethod', includeIfNull: false)
+  final AmazonS3ServerSideEncryptionMethod? serverSideEncryptionMethod;
+  @JsonKey(name: 'StorageClass', includeIfNull: false)
+  final AmazonS3S3StorageClass? storageClass;
+  @JsonKey(
+    name: 'ServerSideEncryptionKeyManagementServiceKeyId',
+    includeIfNull: false,
+  )
+  final String? serverSideEncryptionKeyManagementServiceKeyId;
+  @JsonKey(name: 'ReplicationStatus', includeIfNull: false)
+  final AmazonS3ReplicationStatus? replicationStatus;
+  @JsonKey(name: 'PartsCount', includeIfNull: false)
+  final int? partsCount;
+  @JsonKey(name: 'ServerSideEncryptionCustomerMethod', includeIfNull: false)
+  final AmazonS3ServerSideEncryptionCustomerMethod?
+  serverSideEncryptionCustomerMethod;
+  @JsonKey(
+    name: 'ServerSideEncryptionCustomerProvidedKeyMD5',
+    includeIfNull: false,
+  )
+  final String? serverSideEncryptionCustomerProvidedKeyMD5;
+  @JsonKey(name: 'RequestCharged', includeIfNull: false)
+  final AmazonS3RequestCharged? requestCharged;
+  @JsonKey(name: 'TagCount', includeIfNull: false)
+  final int? tagCount;
+  @JsonKey(name: 'BucketKeyEnabled', includeIfNull: false)
+  final bool? bucketKeyEnabled;
+  @JsonKey(name: 'ChecksumCRC32', includeIfNull: false)
+  final String? checksumCRC32;
+  @JsonKey(name: 'ChecksumCRC32C', includeIfNull: false)
+  final String? checksumCRC32C;
+  @JsonKey(name: 'ChecksumCRC64NVME', includeIfNull: false)
+  final String? checksumCRC64NVME;
+  @JsonKey(name: 'ChecksumSHA1', includeIfNull: false)
+  final String? checksumSHA1;
+  @JsonKey(name: 'ChecksumSHA256', includeIfNull: false)
+  final String? checksumSHA256;
+  @JsonKey(name: 'ChecksumType', includeIfNull: false)
+  final AmazonS3ChecksumType? checksumType;
+  @JsonKey(name: 'ResponseStream', includeIfNull: false)
+  final SystemIOStream? responseStream;
+  @JsonKey(name: 'ResponseMetadata', includeIfNull: false)
+  final AmazonRuntimeResponseMetadata? responseMetadata;
+  @JsonKey(name: 'ContentLength', includeIfNull: false)
+  final int? contentLength;
+  @JsonKey(
+    name: 'HttpStatusCode',
+    includeIfNull: false,
+    toJson: systemNetHttpStatusCodeNullableToJson,
+    fromJson: systemNetHttpStatusCodeNullableFromJson,
+  )
+  final enums.SystemNetHttpStatusCode? httpStatusCode;
+  static const fromJsonFactory = _$AmazonS3ModelGetObjectResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ModelGetObjectResponse) return false;
+    if (!(identical(other.expiresString, expiresString) ||
+        const DeepCollectionEquality().equals(
+          other.expiresString,
+          expiresString,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.bucketName, bucketName) ||
+        const DeepCollectionEquality().equals(other.bucketName, bucketName))) {
+      return false;
+    }
+    if (!(identical(other.key, key) ||
+        const DeepCollectionEquality().equals(other.key, key))) {
+      return false;
+    }
+    if (!(identical(other.deleteMarker, deleteMarker) ||
+        const DeepCollectionEquality().equals(
+          other.deleteMarker,
+          deleteMarker,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.headers, headers) ||
+        const DeepCollectionEquality().equals(other.headers, headers))) {
+      return false;
+    }
+    if (!(identical(other.metadata, metadata) ||
+        const DeepCollectionEquality().equals(other.metadata, metadata))) {
+      return false;
+    }
+    if (!(identical(other.acceptRanges, acceptRanges) ||
+        const DeepCollectionEquality().equals(
+          other.acceptRanges,
+          acceptRanges,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contentRange, contentRange) ||
+        const DeepCollectionEquality().equals(
+          other.contentRange,
+          contentRange,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contentLanguage, contentLanguage) ||
+        const DeepCollectionEquality().equals(
+          other.contentLanguage,
+          contentLanguage,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.expiration, expiration) ||
+        const DeepCollectionEquality().equals(other.expiration, expiration))) {
+      return false;
+    }
+    if (!(identical(other.restoreExpiration, restoreExpiration) ||
+        const DeepCollectionEquality().equals(
+          other.restoreExpiration,
+          restoreExpiration,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.restoreInProgress, restoreInProgress) ||
+        const DeepCollectionEquality().equals(
+          other.restoreInProgress,
+          restoreInProgress,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.lastModified, lastModified) ||
+        const DeepCollectionEquality().equals(
+          other.lastModified,
+          lastModified,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.eTag, eTag) ||
+        const DeepCollectionEquality().equals(other.eTag, eTag))) {
+      return false;
+    }
+    if (!(identical(other.missingMeta, missingMeta) ||
+        const DeepCollectionEquality().equals(
+          other.missingMeta,
+          missingMeta,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.versionId, versionId) ||
+        const DeepCollectionEquality().equals(other.versionId, versionId))) {
+      return false;
+    }
+    if (!(identical(
+          other.objectLockLegalHoldStatus,
+          objectLockLegalHoldStatus,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.objectLockLegalHoldStatus,
+          objectLockLegalHoldStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.objectLockMode, objectLockMode) ||
+        const DeepCollectionEquality().equals(
+          other.objectLockMode,
+          objectLockMode,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.objectLockRetainUntilDate,
+          objectLockRetainUntilDate,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.objectLockRetainUntilDate,
+          objectLockRetainUntilDate,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.websiteRedirectLocation, websiteRedirectLocation) ||
+        const DeepCollectionEquality().equals(
+          other.websiteRedirectLocation,
+          websiteRedirectLocation,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.serverSideEncryptionMethod,
+          serverSideEncryptionMethod,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.serverSideEncryptionMethod,
+          serverSideEncryptionMethod,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.storageClass, storageClass) ||
+        const DeepCollectionEquality().equals(
+          other.storageClass,
+          storageClass,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.serverSideEncryptionKeyManagementServiceKeyId,
+          serverSideEncryptionKeyManagementServiceKeyId,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.serverSideEncryptionKeyManagementServiceKeyId,
+          serverSideEncryptionKeyManagementServiceKeyId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.replicationStatus, replicationStatus) ||
+        const DeepCollectionEquality().equals(
+          other.replicationStatus,
+          replicationStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.partsCount, partsCount) ||
+        const DeepCollectionEquality().equals(other.partsCount, partsCount))) {
+      return false;
+    }
+    if (!(identical(
+          other.serverSideEncryptionCustomerMethod,
+          serverSideEncryptionCustomerMethod,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.serverSideEncryptionCustomerMethod,
+          serverSideEncryptionCustomerMethod,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.serverSideEncryptionCustomerProvidedKeyMD5,
+          serverSideEncryptionCustomerProvidedKeyMD5,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.serverSideEncryptionCustomerProvidedKeyMD5,
+          serverSideEncryptionCustomerProvidedKeyMD5,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.requestCharged, requestCharged) ||
+        const DeepCollectionEquality().equals(
+          other.requestCharged,
+          requestCharged,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.tagCount, tagCount) ||
+        const DeepCollectionEquality().equals(other.tagCount, tagCount))) {
+      return false;
+    }
+    if (!(identical(other.bucketKeyEnabled, bucketKeyEnabled) ||
+        const DeepCollectionEquality().equals(
+          other.bucketKeyEnabled,
+          bucketKeyEnabled,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumCRC32, checksumCRC32) ||
+        const DeepCollectionEquality().equals(
+          other.checksumCRC32,
+          checksumCRC32,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumCRC32C, checksumCRC32C) ||
+        const DeepCollectionEquality().equals(
+          other.checksumCRC32C,
+          checksumCRC32C,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumCRC64NVME, checksumCRC64NVME) ||
+        const DeepCollectionEquality().equals(
+          other.checksumCRC64NVME,
+          checksumCRC64NVME,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumSHA1, checksumSHA1) ||
+        const DeepCollectionEquality().equals(
+          other.checksumSHA1,
+          checksumSHA1,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumSHA256, checksumSHA256) ||
+        const DeepCollectionEquality().equals(
+          other.checksumSHA256,
+          checksumSHA256,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumType, checksumType) ||
+        const DeepCollectionEquality().equals(
+          other.checksumType,
+          checksumType,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.responseStream, responseStream) ||
+        const DeepCollectionEquality().equals(
+          other.responseStream,
+          responseStream,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.responseMetadata, responseMetadata) ||
+        const DeepCollectionEquality().equals(
+          other.responseMetadata,
+          responseMetadata,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contentLength, contentLength) ||
+        const DeepCollectionEquality().equals(
+          other.contentLength,
+          contentLength,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.httpStatusCode, httpStatusCode) ||
+        const DeepCollectionEquality().equals(
+          other.httpStatusCode,
+          httpStatusCode,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(expiresString) ^
+      const DeepCollectionEquality().hash(bucketName) ^
+      const DeepCollectionEquality().hash(key) ^
+      const DeepCollectionEquality().hash(deleteMarker) ^
+      const DeepCollectionEquality().hash(headers) ^
+      const DeepCollectionEquality().hash(metadata) ^
+      const DeepCollectionEquality().hash(acceptRanges) ^
+      const DeepCollectionEquality().hash(contentRange) ^
+      const DeepCollectionEquality().hash(contentLanguage) ^
+      const DeepCollectionEquality().hash(expiration) ^
+      const DeepCollectionEquality().hash(restoreExpiration) ^
+      const DeepCollectionEquality().hash(restoreInProgress) ^
+      const DeepCollectionEquality().hash(lastModified) ^
+      const DeepCollectionEquality().hash(eTag) ^
+      const DeepCollectionEquality().hash(missingMeta) ^
+      const DeepCollectionEquality().hash(versionId) ^
+      const DeepCollectionEquality().hash(objectLockLegalHoldStatus) ^
+      const DeepCollectionEquality().hash(objectLockMode) ^
+      const DeepCollectionEquality().hash(objectLockRetainUntilDate) ^
+      const DeepCollectionEquality().hash(websiteRedirectLocation) ^
+      const DeepCollectionEquality().hash(serverSideEncryptionMethod) ^
+      const DeepCollectionEquality().hash(storageClass) ^
+      const DeepCollectionEquality().hash(
+        serverSideEncryptionKeyManagementServiceKeyId,
+      ) ^
+      const DeepCollectionEquality().hash(replicationStatus) ^
+      const DeepCollectionEquality().hash(partsCount) ^
+      const DeepCollectionEquality().hash(serverSideEncryptionCustomerMethod) ^
+      const DeepCollectionEquality().hash(
+        serverSideEncryptionCustomerProvidedKeyMD5,
+      ) ^
+      const DeepCollectionEquality().hash(requestCharged) ^
+      const DeepCollectionEquality().hash(tagCount) ^
+      const DeepCollectionEquality().hash(bucketKeyEnabled) ^
+      const DeepCollectionEquality().hash(checksumCRC32) ^
+      const DeepCollectionEquality().hash(checksumCRC32C) ^
+      const DeepCollectionEquality().hash(checksumCRC64NVME) ^
+      const DeepCollectionEquality().hash(checksumSHA1) ^
+      const DeepCollectionEquality().hash(checksumSHA256) ^
+      const DeepCollectionEquality().hash(checksumType) ^
+      const DeepCollectionEquality().hash(responseStream) ^
+      const DeepCollectionEquality().hash(responseMetadata) ^
+      const DeepCollectionEquality().hash(contentLength) ^
+      const DeepCollectionEquality().hash(httpStatusCode) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonS3ModelGetObjectResponseExtension
+    on AmazonS3ModelGetObjectResponse {
+  AmazonS3ModelGetObjectResponse copyWith({
+    String? expiresString,
+    String? bucketName,
+    String? key,
+    String? deleteMarker,
+    AmazonS3ModelHeadersCollection? headers,
+    AmazonS3ModelMetadataCollection? metadata,
+    String? acceptRanges,
+    String? contentRange,
+    String? contentLanguage,
+    AmazonS3ModelExpiration? expiration,
+    DateTime? restoreExpiration,
+    bool? restoreInProgress,
+    DateTime? lastModified,
+    String? eTag,
+    int? missingMeta,
+    String? versionId,
+    AmazonS3ObjectLockLegalHoldStatus? objectLockLegalHoldStatus,
+    AmazonS3ObjectLockMode? objectLockMode,
+    DateTime? objectLockRetainUntilDate,
+    String? websiteRedirectLocation,
+    AmazonS3ServerSideEncryptionMethod? serverSideEncryptionMethod,
+    AmazonS3S3StorageClass? storageClass,
+    String? serverSideEncryptionKeyManagementServiceKeyId,
+    AmazonS3ReplicationStatus? replicationStatus,
+    int? partsCount,
+    AmazonS3ServerSideEncryptionCustomerMethod?
+    serverSideEncryptionCustomerMethod,
+    String? serverSideEncryptionCustomerProvidedKeyMD5,
+    AmazonS3RequestCharged? requestCharged,
+    int? tagCount,
+    bool? bucketKeyEnabled,
+    String? checksumCRC32,
+    String? checksumCRC32C,
+    String? checksumCRC64NVME,
+    String? checksumSHA1,
+    String? checksumSHA256,
+    AmazonS3ChecksumType? checksumType,
+    SystemIOStream? responseStream,
+    AmazonRuntimeResponseMetadata? responseMetadata,
+    int? contentLength,
+    enums.SystemNetHttpStatusCode? httpStatusCode,
+  }) {
+    return AmazonS3ModelGetObjectResponse(
+      expiresString: expiresString ?? this.expiresString,
+      bucketName: bucketName ?? this.bucketName,
+      key: key ?? this.key,
+      deleteMarker: deleteMarker ?? this.deleteMarker,
+      headers: headers ?? this.headers,
+      metadata: metadata ?? this.metadata,
+      acceptRanges: acceptRanges ?? this.acceptRanges,
+      contentRange: contentRange ?? this.contentRange,
+      contentLanguage: contentLanguage ?? this.contentLanguage,
+      expiration: expiration ?? this.expiration,
+      restoreExpiration: restoreExpiration ?? this.restoreExpiration,
+      restoreInProgress: restoreInProgress ?? this.restoreInProgress,
+      lastModified: lastModified ?? this.lastModified,
+      eTag: eTag ?? this.eTag,
+      missingMeta: missingMeta ?? this.missingMeta,
+      versionId: versionId ?? this.versionId,
+      objectLockLegalHoldStatus:
+          objectLockLegalHoldStatus ?? this.objectLockLegalHoldStatus,
+      objectLockMode: objectLockMode ?? this.objectLockMode,
+      objectLockRetainUntilDate:
+          objectLockRetainUntilDate ?? this.objectLockRetainUntilDate,
+      websiteRedirectLocation:
+          websiteRedirectLocation ?? this.websiteRedirectLocation,
+      serverSideEncryptionMethod:
+          serverSideEncryptionMethod ?? this.serverSideEncryptionMethod,
+      storageClass: storageClass ?? this.storageClass,
+      serverSideEncryptionKeyManagementServiceKeyId:
+          serverSideEncryptionKeyManagementServiceKeyId ??
+          this.serverSideEncryptionKeyManagementServiceKeyId,
+      replicationStatus: replicationStatus ?? this.replicationStatus,
+      partsCount: partsCount ?? this.partsCount,
+      serverSideEncryptionCustomerMethod:
+          serverSideEncryptionCustomerMethod ??
+          this.serverSideEncryptionCustomerMethod,
+      serverSideEncryptionCustomerProvidedKeyMD5:
+          serverSideEncryptionCustomerProvidedKeyMD5 ??
+          this.serverSideEncryptionCustomerProvidedKeyMD5,
+      requestCharged: requestCharged ?? this.requestCharged,
+      tagCount: tagCount ?? this.tagCount,
+      bucketKeyEnabled: bucketKeyEnabled ?? this.bucketKeyEnabled,
+      checksumCRC32: checksumCRC32 ?? this.checksumCRC32,
+      checksumCRC32C: checksumCRC32C ?? this.checksumCRC32C,
+      checksumCRC64NVME: checksumCRC64NVME ?? this.checksumCRC64NVME,
+      checksumSHA1: checksumSHA1 ?? this.checksumSHA1,
+      checksumSHA256: checksumSHA256 ?? this.checksumSHA256,
+      checksumType: checksumType ?? this.checksumType,
+      responseStream: responseStream ?? this.responseStream,
+      responseMetadata: responseMetadata ?? this.responseMetadata,
+      contentLength: contentLength ?? this.contentLength,
+      httpStatusCode: httpStatusCode ?? this.httpStatusCode,
+    );
+  }
+
+  AmazonS3ModelGetObjectResponse copyWithWrapped({
+    Wrapped<String?>? expiresString,
+    Wrapped<String?>? bucketName,
+    Wrapped<String?>? key,
+    Wrapped<String?>? deleteMarker,
+    Wrapped<AmazonS3ModelHeadersCollection?>? headers,
+    Wrapped<AmazonS3ModelMetadataCollection?>? metadata,
+    Wrapped<String?>? acceptRanges,
+    Wrapped<String?>? contentRange,
+    Wrapped<String?>? contentLanguage,
+    Wrapped<AmazonS3ModelExpiration?>? expiration,
+    Wrapped<DateTime?>? restoreExpiration,
+    Wrapped<bool?>? restoreInProgress,
+    Wrapped<DateTime?>? lastModified,
+    Wrapped<String?>? eTag,
+    Wrapped<int?>? missingMeta,
+    Wrapped<String?>? versionId,
+    Wrapped<AmazonS3ObjectLockLegalHoldStatus?>? objectLockLegalHoldStatus,
+    Wrapped<AmazonS3ObjectLockMode?>? objectLockMode,
+    Wrapped<DateTime?>? objectLockRetainUntilDate,
+    Wrapped<String?>? websiteRedirectLocation,
+    Wrapped<AmazonS3ServerSideEncryptionMethod?>? serverSideEncryptionMethod,
+    Wrapped<AmazonS3S3StorageClass?>? storageClass,
+    Wrapped<String?>? serverSideEncryptionKeyManagementServiceKeyId,
+    Wrapped<AmazonS3ReplicationStatus?>? replicationStatus,
+    Wrapped<int?>? partsCount,
+    Wrapped<AmazonS3ServerSideEncryptionCustomerMethod?>?
+    serverSideEncryptionCustomerMethod,
+    Wrapped<String?>? serverSideEncryptionCustomerProvidedKeyMD5,
+    Wrapped<AmazonS3RequestCharged?>? requestCharged,
+    Wrapped<int?>? tagCount,
+    Wrapped<bool?>? bucketKeyEnabled,
+    Wrapped<String?>? checksumCRC32,
+    Wrapped<String?>? checksumCRC32C,
+    Wrapped<String?>? checksumCRC64NVME,
+    Wrapped<String?>? checksumSHA1,
+    Wrapped<String?>? checksumSHA256,
+    Wrapped<AmazonS3ChecksumType?>? checksumType,
+    Wrapped<SystemIOStream?>? responseStream,
+    Wrapped<AmazonRuntimeResponseMetadata?>? responseMetadata,
+    Wrapped<int?>? contentLength,
+    Wrapped<enums.SystemNetHttpStatusCode?>? httpStatusCode,
+  }) {
+    return AmazonS3ModelGetObjectResponse(
+      expiresString: (expiresString != null
+          ? expiresString.value
+          : this.expiresString),
+      bucketName: (bucketName != null ? bucketName.value : this.bucketName),
+      key: (key != null ? key.value : this.key),
+      deleteMarker: (deleteMarker != null
+          ? deleteMarker.value
+          : this.deleteMarker),
+      headers: (headers != null ? headers.value : this.headers),
+      metadata: (metadata != null ? metadata.value : this.metadata),
+      acceptRanges: (acceptRanges != null
+          ? acceptRanges.value
+          : this.acceptRanges),
+      contentRange: (contentRange != null
+          ? contentRange.value
+          : this.contentRange),
+      contentLanguage: (contentLanguage != null
+          ? contentLanguage.value
+          : this.contentLanguage),
+      expiration: (expiration != null ? expiration.value : this.expiration),
+      restoreExpiration: (restoreExpiration != null
+          ? restoreExpiration.value
+          : this.restoreExpiration),
+      restoreInProgress: (restoreInProgress != null
+          ? restoreInProgress.value
+          : this.restoreInProgress),
+      lastModified: (lastModified != null
+          ? lastModified.value
+          : this.lastModified),
+      eTag: (eTag != null ? eTag.value : this.eTag),
+      missingMeta: (missingMeta != null ? missingMeta.value : this.missingMeta),
+      versionId: (versionId != null ? versionId.value : this.versionId),
+      objectLockLegalHoldStatus: (objectLockLegalHoldStatus != null
+          ? objectLockLegalHoldStatus.value
+          : this.objectLockLegalHoldStatus),
+      objectLockMode: (objectLockMode != null
+          ? objectLockMode.value
+          : this.objectLockMode),
+      objectLockRetainUntilDate: (objectLockRetainUntilDate != null
+          ? objectLockRetainUntilDate.value
+          : this.objectLockRetainUntilDate),
+      websiteRedirectLocation: (websiteRedirectLocation != null
+          ? websiteRedirectLocation.value
+          : this.websiteRedirectLocation),
+      serverSideEncryptionMethod: (serverSideEncryptionMethod != null
+          ? serverSideEncryptionMethod.value
+          : this.serverSideEncryptionMethod),
+      storageClass: (storageClass != null
+          ? storageClass.value
+          : this.storageClass),
+      serverSideEncryptionKeyManagementServiceKeyId:
+          (serverSideEncryptionKeyManagementServiceKeyId != null
+          ? serverSideEncryptionKeyManagementServiceKeyId.value
+          : this.serverSideEncryptionKeyManagementServiceKeyId),
+      replicationStatus: (replicationStatus != null
+          ? replicationStatus.value
+          : this.replicationStatus),
+      partsCount: (partsCount != null ? partsCount.value : this.partsCount),
+      serverSideEncryptionCustomerMethod:
+          (serverSideEncryptionCustomerMethod != null
+          ? serverSideEncryptionCustomerMethod.value
+          : this.serverSideEncryptionCustomerMethod),
+      serverSideEncryptionCustomerProvidedKeyMD5:
+          (serverSideEncryptionCustomerProvidedKeyMD5 != null
+          ? serverSideEncryptionCustomerProvidedKeyMD5.value
+          : this.serverSideEncryptionCustomerProvidedKeyMD5),
+      requestCharged: (requestCharged != null
+          ? requestCharged.value
+          : this.requestCharged),
+      tagCount: (tagCount != null ? tagCount.value : this.tagCount),
+      bucketKeyEnabled: (bucketKeyEnabled != null
+          ? bucketKeyEnabled.value
+          : this.bucketKeyEnabled),
+      checksumCRC32: (checksumCRC32 != null
+          ? checksumCRC32.value
+          : this.checksumCRC32),
+      checksumCRC32C: (checksumCRC32C != null
+          ? checksumCRC32C.value
+          : this.checksumCRC32C),
+      checksumCRC64NVME: (checksumCRC64NVME != null
+          ? checksumCRC64NVME.value
+          : this.checksumCRC64NVME),
+      checksumSHA1: (checksumSHA1 != null
+          ? checksumSHA1.value
+          : this.checksumSHA1),
+      checksumSHA256: (checksumSHA256 != null
+          ? checksumSHA256.value
+          : this.checksumSHA256),
+      checksumType: (checksumType != null
+          ? checksumType.value
+          : this.checksumType),
+      responseStream: (responseStream != null
+          ? responseStream.value
+          : this.responseStream),
+      responseMetadata: (responseMetadata != null
+          ? responseMetadata.value
+          : this.responseMetadata),
+      contentLength: (contentLength != null
+          ? contentLength.value
+          : this.contentLength),
+      httpStatusCode: (httpStatusCode != null
+          ? httpStatusCode.value
+          : this.httpStatusCode),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ModelHeadersCollection {
+  const AmazonS3ModelHeadersCollection({
+    this.count,
+    this.keys,
+    this.cacheControl,
+    this.contentDisposition,
+    this.contentEncoding,
+    this.contentLength,
+    this.contentMD5,
+    this.contentType,
+    this.expires,
+  });
+
+  factory AmazonS3ModelHeadersCollection.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ModelHeadersCollectionFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ModelHeadersCollectionToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ModelHeadersCollectionToJson(this);
+
+  @JsonKey(name: 'Count', includeIfNull: false)
+  final int? count;
+  @JsonKey(name: 'Keys', includeIfNull: false, defaultValue: <String>[])
+  final List<String>? keys;
+  @JsonKey(name: 'CacheControl', includeIfNull: false)
+  final String? cacheControl;
+  @JsonKey(name: 'ContentDisposition', includeIfNull: false)
+  final String? contentDisposition;
+  @JsonKey(name: 'ContentEncoding', includeIfNull: false)
+  final String? contentEncoding;
+  @JsonKey(name: 'ContentLength', includeIfNull: false)
+  final int? contentLength;
+  @JsonKey(name: 'ContentMD5', includeIfNull: false)
+  final String? contentMD5;
+  @JsonKey(name: 'ContentType', includeIfNull: false)
+  final String? contentType;
+  @JsonKey(name: 'Expires', includeIfNull: false)
+  final DateTime? expires;
+  static const fromJsonFactory = _$AmazonS3ModelHeadersCollectionFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ModelHeadersCollection) return false;
+    if (!(identical(other.count, count) ||
+        const DeepCollectionEquality().equals(other.count, count))) {
+      return false;
+    }
+    if (!(identical(other.keys, keys) ||
+        const DeepCollectionEquality().equals(other.keys, keys))) {
+      return false;
+    }
+    if (!(identical(other.cacheControl, cacheControl) ||
+        const DeepCollectionEquality().equals(
+          other.cacheControl,
+          cacheControl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contentDisposition, contentDisposition) ||
+        const DeepCollectionEquality().equals(
+          other.contentDisposition,
+          contentDisposition,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contentEncoding, contentEncoding) ||
+        const DeepCollectionEquality().equals(
+          other.contentEncoding,
+          contentEncoding,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contentLength, contentLength) ||
+        const DeepCollectionEquality().equals(
+          other.contentLength,
+          contentLength,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.contentMD5, contentMD5) ||
+        const DeepCollectionEquality().equals(other.contentMD5, contentMD5))) {
+      return false;
+    }
+    if (!(identical(other.contentType, contentType) ||
+        const DeepCollectionEquality().equals(
+          other.contentType,
+          contentType,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.expires, expires) ||
+        const DeepCollectionEquality().equals(other.expires, expires))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(count) ^
+      const DeepCollectionEquality().hash(keys) ^
+      const DeepCollectionEquality().hash(cacheControl) ^
+      const DeepCollectionEquality().hash(contentDisposition) ^
+      const DeepCollectionEquality().hash(contentEncoding) ^
+      const DeepCollectionEquality().hash(contentLength) ^
+      const DeepCollectionEquality().hash(contentMD5) ^
+      const DeepCollectionEquality().hash(contentType) ^
+      const DeepCollectionEquality().hash(expires) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonS3ModelHeadersCollectionExtension
+    on AmazonS3ModelHeadersCollection {
+  AmazonS3ModelHeadersCollection copyWith({
+    int? count,
+    List<String>? keys,
+    String? cacheControl,
+    String? contentDisposition,
+    String? contentEncoding,
+    int? contentLength,
+    String? contentMD5,
+    String? contentType,
+    DateTime? expires,
+  }) {
+    return AmazonS3ModelHeadersCollection(
+      count: count ?? this.count,
+      keys: keys ?? this.keys,
+      cacheControl: cacheControl ?? this.cacheControl,
+      contentDisposition: contentDisposition ?? this.contentDisposition,
+      contentEncoding: contentEncoding ?? this.contentEncoding,
+      contentLength: contentLength ?? this.contentLength,
+      contentMD5: contentMD5 ?? this.contentMD5,
+      contentType: contentType ?? this.contentType,
+      expires: expires ?? this.expires,
+    );
+  }
+
+  AmazonS3ModelHeadersCollection copyWithWrapped({
+    Wrapped<int?>? count,
+    Wrapped<List<String>?>? keys,
+    Wrapped<String?>? cacheControl,
+    Wrapped<String?>? contentDisposition,
+    Wrapped<String?>? contentEncoding,
+    Wrapped<int?>? contentLength,
+    Wrapped<String?>? contentMD5,
+    Wrapped<String?>? contentType,
+    Wrapped<DateTime?>? expires,
+  }) {
+    return AmazonS3ModelHeadersCollection(
+      count: (count != null ? count.value : this.count),
+      keys: (keys != null ? keys.value : this.keys),
+      cacheControl: (cacheControl != null
+          ? cacheControl.value
+          : this.cacheControl),
+      contentDisposition: (contentDisposition != null
+          ? contentDisposition.value
+          : this.contentDisposition),
+      contentEncoding: (contentEncoding != null
+          ? contentEncoding.value
+          : this.contentEncoding),
+      contentLength: (contentLength != null
+          ? contentLength.value
+          : this.contentLength),
+      contentMD5: (contentMD5 != null ? contentMD5.value : this.contentMD5),
+      contentType: (contentType != null ? contentType.value : this.contentType),
+      expires: (expires != null ? expires.value : this.expires),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ModelMetadataCollection {
+  const AmazonS3ModelMetadataCollection({this.count, this.keys});
+
+  factory AmazonS3ModelMetadataCollection.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ModelMetadataCollectionFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ModelMetadataCollectionToJson;
+  Map<String, dynamic> toJson() =>
+      _$AmazonS3ModelMetadataCollectionToJson(this);
+
+  @JsonKey(name: 'Count', includeIfNull: false)
+  final int? count;
+  @JsonKey(name: 'Keys', includeIfNull: false, defaultValue: <String>[])
+  final List<String>? keys;
+  static const fromJsonFactory = _$AmazonS3ModelMetadataCollectionFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ModelMetadataCollection) return false;
+    if (!(identical(other.count, count) ||
+        const DeepCollectionEquality().equals(other.count, count))) {
+      return false;
+    }
+    if (!(identical(other.keys, keys) ||
+        const DeepCollectionEquality().equals(other.keys, keys))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(count) ^
+      const DeepCollectionEquality().hash(keys) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonS3ModelMetadataCollectionExtension
+    on AmazonS3ModelMetadataCollection {
+  AmazonS3ModelMetadataCollection copyWith({int? count, List<String>? keys}) {
+    return AmazonS3ModelMetadataCollection(
+      count: count ?? this.count,
+      keys: keys ?? this.keys,
+    );
+  }
+
+  AmazonS3ModelMetadataCollection copyWithWrapped({
+    Wrapped<int?>? count,
+    Wrapped<List<String>?>? keys,
+  }) {
+    return AmazonS3ModelMetadataCollection(
+      count: (count != null ? count.value : this.count),
+      keys: (keys != null ? keys.value : this.keys),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ModelOwner {
+  const AmazonS3ModelOwner({this.displayName, this.id});
+
+  factory AmazonS3ModelOwner.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ModelOwnerFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ModelOwnerToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ModelOwnerToJson(this);
+
+  @JsonKey(name: 'DisplayName', includeIfNull: false)
+  final String? displayName;
+  @JsonKey(name: 'Id', includeIfNull: false)
+  final String? id;
+  static const fromJsonFactory = _$AmazonS3ModelOwnerFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ModelOwner) return false;
+    if (!(identical(other.displayName, displayName) ||
+        const DeepCollectionEquality().equals(
+          other.displayName,
+          displayName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.id, id) ||
+        const DeepCollectionEquality().equals(other.id, id))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(displayName) ^
+      const DeepCollectionEquality().hash(id) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonS3ModelOwnerExtension on AmazonS3ModelOwner {
+  AmazonS3ModelOwner copyWith({String? displayName, String? id}) {
+    return AmazonS3ModelOwner(
+      displayName: displayName ?? this.displayName,
+      id: id ?? this.id,
+    );
+  }
+
+  AmazonS3ModelOwner copyWithWrapped({
+    Wrapped<String?>? displayName,
+    Wrapped<String?>? id,
+  }) {
+    return AmazonS3ModelOwner(
+      displayName: (displayName != null ? displayName.value : this.displayName),
+      id: (id != null ? id.value : this.id),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ModelRestoreStatus {
+  const AmazonS3ModelRestoreStatus({
+    this.isRestoreInProgress,
+    this.restoreExpiryDate,
+  });
+
+  factory AmazonS3ModelRestoreStatus.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ModelRestoreStatusFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ModelRestoreStatusToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ModelRestoreStatusToJson(this);
+
+  @JsonKey(name: 'IsRestoreInProgress', includeIfNull: false)
+  final bool? isRestoreInProgress;
+  @JsonKey(name: 'RestoreExpiryDate', includeIfNull: false)
+  final DateTime? restoreExpiryDate;
+  static const fromJsonFactory = _$AmazonS3ModelRestoreStatusFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ModelRestoreStatus) return false;
+    if (!(identical(other.isRestoreInProgress, isRestoreInProgress) ||
+        const DeepCollectionEquality().equals(
+          other.isRestoreInProgress,
+          isRestoreInProgress,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.restoreExpiryDate, restoreExpiryDate) ||
+        const DeepCollectionEquality().equals(
+          other.restoreExpiryDate,
+          restoreExpiryDate,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(isRestoreInProgress) ^
+      const DeepCollectionEquality().hash(restoreExpiryDate) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonS3ModelRestoreStatusExtension on AmazonS3ModelRestoreStatus {
+  AmazonS3ModelRestoreStatus copyWith({
+    bool? isRestoreInProgress,
+    DateTime? restoreExpiryDate,
+  }) {
+    return AmazonS3ModelRestoreStatus(
+      isRestoreInProgress: isRestoreInProgress ?? this.isRestoreInProgress,
+      restoreExpiryDate: restoreExpiryDate ?? this.restoreExpiryDate,
+    );
+  }
+
+  AmazonS3ModelRestoreStatus copyWithWrapped({
+    Wrapped<bool?>? isRestoreInProgress,
+    Wrapped<DateTime?>? restoreExpiryDate,
+  }) {
+    return AmazonS3ModelRestoreStatus(
+      isRestoreInProgress: (isRestoreInProgress != null
+          ? isRestoreInProgress.value
+          : this.isRestoreInProgress),
+      restoreExpiryDate: (restoreExpiryDate != null
+          ? restoreExpiryDate.value
+          : this.restoreExpiryDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ModelS3Object {
+  const AmazonS3ModelS3Object({
+    this.bucketName,
+    this.checksumAlgorithm,
+    this.checksumType,
+    this.eTag,
+    this.key,
+    this.lastModified,
+    this.owner,
+    this.restoreStatus,
+    this.size,
+    this.storageClass,
+  });
+
+  factory AmazonS3ModelS3Object.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ModelS3ObjectFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ModelS3ObjectToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ModelS3ObjectToJson(this);
+
+  @JsonKey(name: 'BucketName', includeIfNull: false)
+  final String? bucketName;
+  @JsonKey(
+    name: 'ChecksumAlgorithm',
+    includeIfNull: false,
+    defaultValue: <String>[],
+  )
+  final List<String>? checksumAlgorithm;
+  @JsonKey(name: 'ChecksumType', includeIfNull: false)
+  final AmazonS3ChecksumType? checksumType;
+  @JsonKey(name: 'ETag', includeIfNull: false)
+  final String? eTag;
+  @JsonKey(name: 'Key', includeIfNull: false)
+  final String? key;
+  @JsonKey(name: 'LastModified', includeIfNull: false)
+  final DateTime? lastModified;
+  @JsonKey(name: 'Owner', includeIfNull: false)
+  final AmazonS3ModelOwner? owner;
+  @JsonKey(name: 'RestoreStatus', includeIfNull: false)
+  final AmazonS3ModelRestoreStatus? restoreStatus;
+  @JsonKey(name: 'Size', includeIfNull: false)
+  final int? size;
+  @JsonKey(name: 'StorageClass', includeIfNull: false)
+  final AmazonS3S3StorageClass? storageClass;
+  static const fromJsonFactory = _$AmazonS3ModelS3ObjectFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ModelS3Object) return false;
+    if (!(identical(other.bucketName, bucketName) ||
+        const DeepCollectionEquality().equals(other.bucketName, bucketName))) {
+      return false;
+    }
+    if (!(identical(other.checksumAlgorithm, checksumAlgorithm) ||
+        const DeepCollectionEquality().equals(
+          other.checksumAlgorithm,
+          checksumAlgorithm,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.checksumType, checksumType) ||
+        const DeepCollectionEquality().equals(
+          other.checksumType,
+          checksumType,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.eTag, eTag) ||
+        const DeepCollectionEquality().equals(other.eTag, eTag))) {
+      return false;
+    }
+    if (!(identical(other.key, key) ||
+        const DeepCollectionEquality().equals(other.key, key))) {
+      return false;
+    }
+    if (!(identical(other.lastModified, lastModified) ||
+        const DeepCollectionEquality().equals(
+          other.lastModified,
+          lastModified,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.owner, owner) ||
+        const DeepCollectionEquality().equals(other.owner, owner))) {
+      return false;
+    }
+    if (!(identical(other.restoreStatus, restoreStatus) ||
+        const DeepCollectionEquality().equals(
+          other.restoreStatus,
+          restoreStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.size, size) ||
+        const DeepCollectionEquality().equals(other.size, size))) {
+      return false;
+    }
+    if (!(identical(other.storageClass, storageClass) ||
+        const DeepCollectionEquality().equals(
+          other.storageClass,
+          storageClass,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(bucketName) ^
+      const DeepCollectionEquality().hash(checksumAlgorithm) ^
+      const DeepCollectionEquality().hash(checksumType) ^
+      const DeepCollectionEquality().hash(eTag) ^
+      const DeepCollectionEquality().hash(key) ^
+      const DeepCollectionEquality().hash(lastModified) ^
+      const DeepCollectionEquality().hash(owner) ^
+      const DeepCollectionEquality().hash(restoreStatus) ^
+      const DeepCollectionEquality().hash(size) ^
+      const DeepCollectionEquality().hash(storageClass) ^
+      runtimeType.hashCode;
+}
+
+extension $AmazonS3ModelS3ObjectExtension on AmazonS3ModelS3Object {
+  AmazonS3ModelS3Object copyWith({
+    String? bucketName,
+    List<String>? checksumAlgorithm,
+    AmazonS3ChecksumType? checksumType,
+    String? eTag,
+    String? key,
+    DateTime? lastModified,
+    AmazonS3ModelOwner? owner,
+    AmazonS3ModelRestoreStatus? restoreStatus,
+    int? size,
+    AmazonS3S3StorageClass? storageClass,
+  }) {
+    return AmazonS3ModelS3Object(
+      bucketName: bucketName ?? this.bucketName,
+      checksumAlgorithm: checksumAlgorithm ?? this.checksumAlgorithm,
+      checksumType: checksumType ?? this.checksumType,
+      eTag: eTag ?? this.eTag,
+      key: key ?? this.key,
+      lastModified: lastModified ?? this.lastModified,
+      owner: owner ?? this.owner,
+      restoreStatus: restoreStatus ?? this.restoreStatus,
+      size: size ?? this.size,
+      storageClass: storageClass ?? this.storageClass,
+    );
+  }
+
+  AmazonS3ModelS3Object copyWithWrapped({
+    Wrapped<String?>? bucketName,
+    Wrapped<List<String>?>? checksumAlgorithm,
+    Wrapped<AmazonS3ChecksumType?>? checksumType,
+    Wrapped<String?>? eTag,
+    Wrapped<String?>? key,
+    Wrapped<DateTime?>? lastModified,
+    Wrapped<AmazonS3ModelOwner?>? owner,
+    Wrapped<AmazonS3ModelRestoreStatus?>? restoreStatus,
+    Wrapped<int?>? size,
+    Wrapped<AmazonS3S3StorageClass?>? storageClass,
+  }) {
+    return AmazonS3ModelS3Object(
+      bucketName: (bucketName != null ? bucketName.value : this.bucketName),
+      checksumAlgorithm: (checksumAlgorithm != null
+          ? checksumAlgorithm.value
+          : this.checksumAlgorithm),
+      checksumType: (checksumType != null
+          ? checksumType.value
+          : this.checksumType),
+      eTag: (eTag != null ? eTag.value : this.eTag),
+      key: (key != null ? key.value : this.key),
+      lastModified: (lastModified != null
+          ? lastModified.value
+          : this.lastModified),
+      owner: (owner != null ? owner.value : this.owner),
+      restoreStatus: (restoreStatus != null
+          ? restoreStatus.value
+          : this.restoreStatus),
+      size: (size != null ? size.value : this.size),
+      storageClass: (storageClass != null
+          ? storageClass.value
+          : this.storageClass),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ObjectLockLegalHoldStatus {
+  const AmazonS3ObjectLockLegalHoldStatus({this.value});
+
+  factory AmazonS3ObjectLockLegalHoldStatus.fromJson(
+    Map<String, dynamic> json,
+  ) => _$AmazonS3ObjectLockLegalHoldStatusFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ObjectLockLegalHoldStatusToJson;
+  Map<String, dynamic> toJson() =>
+      _$AmazonS3ObjectLockLegalHoldStatusToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory = _$AmazonS3ObjectLockLegalHoldStatusFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ObjectLockLegalHoldStatus) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3ObjectLockLegalHoldStatusExtension
+    on AmazonS3ObjectLockLegalHoldStatus {
+  AmazonS3ObjectLockLegalHoldStatus copyWith({String? value}) {
+    return AmazonS3ObjectLockLegalHoldStatus(value: value ?? this.value);
+  }
+
+  AmazonS3ObjectLockLegalHoldStatus copyWithWrapped({Wrapped<String?>? value}) {
+    return AmazonS3ObjectLockLegalHoldStatus(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ObjectLockMode {
+  const AmazonS3ObjectLockMode({this.value});
+
+  factory AmazonS3ObjectLockMode.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ObjectLockModeFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ObjectLockModeToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ObjectLockModeToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory = _$AmazonS3ObjectLockModeFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ObjectLockMode) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3ObjectLockModeExtension on AmazonS3ObjectLockMode {
+  AmazonS3ObjectLockMode copyWith({String? value}) {
+    return AmazonS3ObjectLockMode(value: value ?? this.value);
+  }
+
+  AmazonS3ObjectLockMode copyWithWrapped({Wrapped<String?>? value}) {
+    return AmazonS3ObjectLockMode(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ReplicationStatus {
+  const AmazonS3ReplicationStatus({this.value});
+
+  factory AmazonS3ReplicationStatus.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3ReplicationStatusFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ReplicationStatusToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3ReplicationStatusToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory = _$AmazonS3ReplicationStatusFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ReplicationStatus) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3ReplicationStatusExtension on AmazonS3ReplicationStatus {
+  AmazonS3ReplicationStatus copyWith({String? value}) {
+    return AmazonS3ReplicationStatus(value: value ?? this.value);
+  }
+
+  AmazonS3ReplicationStatus copyWithWrapped({Wrapped<String?>? value}) {
+    return AmazonS3ReplicationStatus(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3RequestCharged {
+  const AmazonS3RequestCharged({this.value});
+
+  factory AmazonS3RequestCharged.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3RequestChargedFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3RequestChargedToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3RequestChargedToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory = _$AmazonS3RequestChargedFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3RequestCharged) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3RequestChargedExtension on AmazonS3RequestCharged {
+  AmazonS3RequestCharged copyWith({String? value}) {
+    return AmazonS3RequestCharged(value: value ?? this.value);
+  }
+
+  AmazonS3RequestCharged copyWithWrapped({Wrapped<String?>? value}) {
+    return AmazonS3RequestCharged(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3S3StorageClass {
+  const AmazonS3S3StorageClass({this.value});
+
+  factory AmazonS3S3StorageClass.fromJson(Map<String, dynamic> json) =>
+      _$AmazonS3S3StorageClassFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3S3StorageClassToJson;
+  Map<String, dynamic> toJson() => _$AmazonS3S3StorageClassToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory = _$AmazonS3S3StorageClassFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3S3StorageClass) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3S3StorageClassExtension on AmazonS3S3StorageClass {
+  AmazonS3S3StorageClass copyWith({String? value}) {
+    return AmazonS3S3StorageClass(value: value ?? this.value);
+  }
+
+  AmazonS3S3StorageClass copyWithWrapped({Wrapped<String?>? value}) {
+    return AmazonS3S3StorageClass(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ServerSideEncryptionCustomerMethod {
+  const AmazonS3ServerSideEncryptionCustomerMethod({this.value});
+
+  factory AmazonS3ServerSideEncryptionCustomerMethod.fromJson(
+    Map<String, dynamic> json,
+  ) => _$AmazonS3ServerSideEncryptionCustomerMethodFromJson(json);
+
+  static const toJsonFactory =
+      _$AmazonS3ServerSideEncryptionCustomerMethodToJson;
+  Map<String, dynamic> toJson() =>
+      _$AmazonS3ServerSideEncryptionCustomerMethodToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory =
+      _$AmazonS3ServerSideEncryptionCustomerMethodFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ServerSideEncryptionCustomerMethod) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3ServerSideEncryptionCustomerMethodExtension
+    on AmazonS3ServerSideEncryptionCustomerMethod {
+  AmazonS3ServerSideEncryptionCustomerMethod copyWith({String? value}) {
+    return AmazonS3ServerSideEncryptionCustomerMethod(
+      value: value ?? this.value,
+    );
+  }
+
+  AmazonS3ServerSideEncryptionCustomerMethod copyWithWrapped({
+    Wrapped<String?>? value,
+  }) {
+    return AmazonS3ServerSideEncryptionCustomerMethod(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class AmazonS3ServerSideEncryptionMethod {
+  const AmazonS3ServerSideEncryptionMethod({this.value});
+
+  factory AmazonS3ServerSideEncryptionMethod.fromJson(
+    Map<String, dynamic> json,
+  ) => _$AmazonS3ServerSideEncryptionMethodFromJson(json);
+
+  static const toJsonFactory = _$AmazonS3ServerSideEncryptionMethodToJson;
+  Map<String, dynamic> toJson() =>
+      _$AmazonS3ServerSideEncryptionMethodToJson(this);
+
+  @JsonKey(name: 'Value', includeIfNull: false)
+  final String? value;
+  static const fromJsonFactory = _$AmazonS3ServerSideEncryptionMethodFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AmazonS3ServerSideEncryptionMethod) return false;
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^ runtimeType.hashCode;
+}
+
+extension $AmazonS3ServerSideEncryptionMethodExtension
+    on AmazonS3ServerSideEncryptionMethod {
+  AmazonS3ServerSideEncryptionMethod copyWith({String? value}) {
+    return AmazonS3ServerSideEncryptionMethod(value: value ?? this.value);
+  }
+
+  AmazonS3ServerSideEncryptionMethod copyWithWrapped({
+    Wrapped<String?>? value,
+  }) {
+    return AmazonS3ServerSideEncryptionMethod(
+      value: (value != null ? value.value : this.value),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class FwCoreApiSwashbuckleBadRequestResponse {
   const FwCoreApiSwashbuckleBadRequestResponse();
 
@@ -3845,68 +5803,6 @@ extension $FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResu
   copyWithWrapped({Wrapped<String?>? downloadUrl}) {
     return FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult(
       downloadUrl: (downloadUrl != null ? downloadUrl.value : this.downloadUrl),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class FwCoreControllersGetServerUtcDateTimeResponse {
-  const FwCoreControllersGetServerUtcDateTimeResponse({this.serverUtcDateTime});
-
-  factory FwCoreControllersGetServerUtcDateTimeResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$FwCoreControllersGetServerUtcDateTimeResponseFromJson(json);
-
-  static const toJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson;
-  Map<String, dynamic> toJson() =>
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson(this);
-
-  @JsonKey(name: 'ServerUtcDateTime', includeIfNull: false)
-  final DateTime? serverUtcDateTime;
-  static const fromJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
-    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.serverUtcDateTime,
-          serverUtcDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(serverUtcDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $FwCoreControllersGetServerUtcDateTimeResponseExtension
-    on FwCoreControllersGetServerUtcDateTimeResponse {
-  FwCoreControllersGetServerUtcDateTimeResponse copyWith({
-    DateTime? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: serverUtcDateTime ?? this.serverUtcDateTime,
-    );
-  }
-
-  FwCoreControllersGetServerUtcDateTimeResponse copyWithWrapped({
-    Wrapped<DateTime?>? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: (serverUtcDateTime != null
-          ? serverUtcDateTime.value
-          : this.serverUtcDateTime),
     );
   }
 }
@@ -6137,6 +8033,560 @@ extension $FwStandardModelsFwQueryResponseWebApiModulesPluginsCreditCardProcessC
 }
 
 @JsonSerializable(explicitToJson: true)
+class FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings {
+  const FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings({
+    this.s3BucketName,
+    this.s3AccessKey,
+    this.s3SecretKey,
+    this.s3Region,
+  });
+
+  factory FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettingsFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettingsToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettingsToJson(
+        this,
+      );
+
+  @JsonKey(name: 'S3BucketName', includeIfNull: false)
+  final String? s3BucketName;
+  @JsonKey(name: 'S3AccessKey', includeIfNull: false)
+  final String? s3AccessKey;
+  @JsonKey(name: 'S3SecretKey', includeIfNull: false)
+  final String? s3SecretKey;
+  @JsonKey(name: 'S3Region', includeIfNull: false)
+  final String? s3Region;
+  static const fromJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettingsFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings) {
+      return false;
+    }
+    if (!(identical(other.s3BucketName, s3BucketName) ||
+        const DeepCollectionEquality().equals(
+          other.s3BucketName,
+          s3BucketName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.s3AccessKey, s3AccessKey) ||
+        const DeepCollectionEquality().equals(
+          other.s3AccessKey,
+          s3AccessKey,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.s3SecretKey, s3SecretKey) ||
+        const DeepCollectionEquality().equals(
+          other.s3SecretKey,
+          s3SecretKey,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.s3Region, s3Region) ||
+        const DeepCollectionEquality().equals(other.s3Region, s3Region))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(s3BucketName) ^
+      const DeepCollectionEquality().hash(s3AccessKey) ^
+      const DeepCollectionEquality().hash(s3SecretKey) ^
+      const DeepCollectionEquality().hash(s3Region) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettingsExtension
+    on FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings {
+  FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings
+  copyWith({
+    String? s3BucketName,
+    String? s3AccessKey,
+    String? s3SecretKey,
+    String? s3Region,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings(
+      s3BucketName: s3BucketName ?? this.s3BucketName,
+      s3AccessKey: s3AccessKey ?? this.s3AccessKey,
+      s3SecretKey: s3SecretKey ?? this.s3SecretKey,
+      s3Region: s3Region ?? this.s3Region,
+    );
+  }
+
+  FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings
+  copyWithWrapped({
+    Wrapped<String?>? s3BucketName,
+    Wrapped<String?>? s3AccessKey,
+    Wrapped<String?>? s3SecretKey,
+    Wrapped<String?>? s3Region,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings(
+      s3BucketName: (s3BucketName != null
+          ? s3BucketName.value
+          : this.s3BucketName),
+      s3AccessKey: (s3AccessKey != null ? s3AccessKey.value : this.s3AccessKey),
+      s3SecretKey: (s3SecretKey != null ? s3SecretKey.value : this.s3SecretKey),
+      s3Region: (s3Region != null ? s3Region.value : this.s3Region),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse {
+  const FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse({
+    this.getObjectResponse,
+    this.listObjects,
+    this.status,
+    this.success,
+    this.msg,
+    this.s3ObjectUrl,
+    this.s3ObjectFileStream,
+    this.s3ObjectKey,
+    this.s3BucketSize,
+    this.s3ObjectAmount,
+  });
+
+  factory FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponseFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponseToJson(
+        this,
+      );
+
+  @JsonKey(name: 'getObjectResponse', includeIfNull: false)
+  final AmazonS3ModelGetObjectResponse? getObjectResponse;
+  @JsonKey(
+    name: 'listObjects',
+    includeIfNull: false,
+    defaultValue: <AmazonS3ModelS3Object>[],
+  )
+  final List<AmazonS3ModelS3Object>? listObjects;
+  @JsonKey(name: 'status', includeIfNull: false)
+  final int? status;
+  @JsonKey(name: 'success', includeIfNull: false)
+  final bool? success;
+  @JsonKey(name: 'msg', includeIfNull: false)
+  final String? msg;
+  @JsonKey(name: 'S3ObjectUrl', includeIfNull: false)
+  final String? s3ObjectUrl;
+  @JsonKey(name: 'S3ObjectFileStream', includeIfNull: false)
+  final SystemIOStream? s3ObjectFileStream;
+  @JsonKey(name: 'S3ObjectKey', includeIfNull: false)
+  final String? s3ObjectKey;
+  @JsonKey(name: 'S3BucketSize', includeIfNull: false)
+  final double? s3BucketSize;
+  @JsonKey(name: 'S3ObjectAmount', includeIfNull: false)
+  final int? s3ObjectAmount;
+  static const fromJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse) {
+      return false;
+    }
+    if (!(identical(other.getObjectResponse, getObjectResponse) ||
+        const DeepCollectionEquality().equals(
+          other.getObjectResponse,
+          getObjectResponse,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.listObjects, listObjects) ||
+        const DeepCollectionEquality().equals(
+          other.listObjects,
+          listObjects,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.status, status) ||
+        const DeepCollectionEquality().equals(other.status, status))) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.msg, msg) ||
+        const DeepCollectionEquality().equals(other.msg, msg))) {
+      return false;
+    }
+    if (!(identical(other.s3ObjectUrl, s3ObjectUrl) ||
+        const DeepCollectionEquality().equals(
+          other.s3ObjectUrl,
+          s3ObjectUrl,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.s3ObjectFileStream, s3ObjectFileStream) ||
+        const DeepCollectionEquality().equals(
+          other.s3ObjectFileStream,
+          s3ObjectFileStream,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.s3ObjectKey, s3ObjectKey) ||
+        const DeepCollectionEquality().equals(
+          other.s3ObjectKey,
+          s3ObjectKey,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.s3BucketSize, s3BucketSize) ||
+        const DeepCollectionEquality().equals(
+          other.s3BucketSize,
+          s3BucketSize,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.s3ObjectAmount, s3ObjectAmount) ||
+        const DeepCollectionEquality().equals(
+          other.s3ObjectAmount,
+          s3ObjectAmount,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(getObjectResponse) ^
+      const DeepCollectionEquality().hash(listObjects) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(success) ^
+      const DeepCollectionEquality().hash(msg) ^
+      const DeepCollectionEquality().hash(s3ObjectUrl) ^
+      const DeepCollectionEquality().hash(s3ObjectFileStream) ^
+      const DeepCollectionEquality().hash(s3ObjectKey) ^
+      const DeepCollectionEquality().hash(s3BucketSize) ^
+      const DeepCollectionEquality().hash(s3ObjectAmount) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponseExtension
+    on FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse {
+  FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse copyWith({
+    AmazonS3ModelGetObjectResponse? getObjectResponse,
+    List<AmazonS3ModelS3Object>? listObjects,
+    int? status,
+    bool? success,
+    String? msg,
+    String? s3ObjectUrl,
+    SystemIOStream? s3ObjectFileStream,
+    String? s3ObjectKey,
+    double? s3BucketSize,
+    int? s3ObjectAmount,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse(
+      getObjectResponse: getObjectResponse ?? this.getObjectResponse,
+      listObjects: listObjects ?? this.listObjects,
+      status: status ?? this.status,
+      success: success ?? this.success,
+      msg: msg ?? this.msg,
+      s3ObjectUrl: s3ObjectUrl ?? this.s3ObjectUrl,
+      s3ObjectFileStream: s3ObjectFileStream ?? this.s3ObjectFileStream,
+      s3ObjectKey: s3ObjectKey ?? this.s3ObjectKey,
+      s3BucketSize: s3BucketSize ?? this.s3BucketSize,
+      s3ObjectAmount: s3ObjectAmount ?? this.s3ObjectAmount,
+    );
+  }
+
+  FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse
+  copyWithWrapped({
+    Wrapped<AmazonS3ModelGetObjectResponse?>? getObjectResponse,
+    Wrapped<List<AmazonS3ModelS3Object>?>? listObjects,
+    Wrapped<int?>? status,
+    Wrapped<bool?>? success,
+    Wrapped<String?>? msg,
+    Wrapped<String?>? s3ObjectUrl,
+    Wrapped<SystemIOStream?>? s3ObjectFileStream,
+    Wrapped<String?>? s3ObjectKey,
+    Wrapped<double?>? s3BucketSize,
+    Wrapped<int?>? s3ObjectAmount,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse(
+      getObjectResponse: (getObjectResponse != null
+          ? getObjectResponse.value
+          : this.getObjectResponse),
+      listObjects: (listObjects != null ? listObjects.value : this.listObjects),
+      status: (status != null ? status.value : this.status),
+      success: (success != null ? success.value : this.success),
+      msg: (msg != null ? msg.value : this.msg),
+      s3ObjectUrl: (s3ObjectUrl != null ? s3ObjectUrl.value : this.s3ObjectUrl),
+      s3ObjectFileStream: (s3ObjectFileStream != null
+          ? s3ObjectFileStream.value
+          : this.s3ObjectFileStream),
+      s3ObjectKey: (s3ObjectKey != null ? s3ObjectKey.value : this.s3ObjectKey),
+      s3BucketSize: (s3BucketSize != null
+          ? s3BucketSize.value
+          : this.s3BucketSize),
+      s3ObjectAmount: (s3ObjectAmount != null
+          ? s3ObjectAmount.value
+          : this.s3ObjectAmount),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse {
+  const FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse({
+    this.status,
+    this.success,
+    this.msg,
+    this.ownershipStatus,
+    this.ourLinkFileName,
+    this.conflictingLinkFileName,
+  });
+
+  factory FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponseFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponseToJson(
+        this,
+      );
+
+  @JsonKey(name: 'status', includeIfNull: false)
+  final int? status;
+  @JsonKey(name: 'success', includeIfNull: false)
+  final bool? success;
+  @JsonKey(name: 'msg', includeIfNull: false)
+  final String? msg;
+  @JsonKey(
+    name: 'ownershipStatus',
+    includeIfNull: false,
+    toJson:
+        fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusNullableToJson,
+    fromJson:
+        fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusNullableFromJson,
+  )
+  final enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus?
+  ownershipStatus;
+  @JsonKey(name: 'ourLinkFileName', includeIfNull: false)
+  final String? ourLinkFileName;
+  @JsonKey(name: 'conflictingLinkFileName', includeIfNull: false)
+  final String? conflictingLinkFileName;
+  static const fromJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse) {
+      return false;
+    }
+    if (!(identical(other.status, status) ||
+        const DeepCollectionEquality().equals(other.status, status))) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.msg, msg) ||
+        const DeepCollectionEquality().equals(other.msg, msg))) {
+      return false;
+    }
+    if (!(identical(other.ownershipStatus, ownershipStatus) ||
+        const DeepCollectionEquality().equals(
+          other.ownershipStatus,
+          ownershipStatus,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.ourLinkFileName, ourLinkFileName) ||
+        const DeepCollectionEquality().equals(
+          other.ourLinkFileName,
+          ourLinkFileName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.conflictingLinkFileName, conflictingLinkFileName) ||
+        const DeepCollectionEquality().equals(
+          other.conflictingLinkFileName,
+          conflictingLinkFileName,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(success) ^
+      const DeepCollectionEquality().hash(msg) ^
+      const DeepCollectionEquality().hash(ownershipStatus) ^
+      const DeepCollectionEquality().hash(ourLinkFileName) ^
+      const DeepCollectionEquality().hash(conflictingLinkFileName) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponseExtension
+    on FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse {
+  FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse copyWith({
+    int? status,
+    bool? success,
+    String? msg,
+    enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus?
+    ownershipStatus,
+    String? ourLinkFileName,
+    String? conflictingLinkFileName,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse(
+      status: status ?? this.status,
+      success: success ?? this.success,
+      msg: msg ?? this.msg,
+      ownershipStatus: ownershipStatus ?? this.ownershipStatus,
+      ourLinkFileName: ourLinkFileName ?? this.ourLinkFileName,
+      conflictingLinkFileName:
+          conflictingLinkFileName ?? this.conflictingLinkFileName,
+    );
+  }
+
+  FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse
+  copyWithWrapped({
+    Wrapped<int?>? status,
+    Wrapped<bool?>? success,
+    Wrapped<String?>? msg,
+    Wrapped<
+      enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus?
+    >?
+    ownershipStatus,
+    Wrapped<String?>? ourLinkFileName,
+    Wrapped<String?>? conflictingLinkFileName,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse(
+      status: (status != null ? status.value : this.status),
+      success: (success != null ? success.value : this.success),
+      msg: (msg != null ? msg.value : this.msg),
+      ownershipStatus: (ownershipStatus != null
+          ? ownershipStatus.value
+          : this.ownershipStatus),
+      ourLinkFileName: (ourLinkFileName != null
+          ? ourLinkFileName.value
+          : this.ourLinkFileName),
+      conflictingLinkFileName: (conflictingLinkFileName != null
+          ? conflictingLinkFileName.value
+          : this.conflictingLinkFileName),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class FwStandardModulesPluginsAmazonWebServicesS3RegionOption {
+  const FwStandardModulesPluginsAmazonWebServicesS3RegionOption({
+    this.value,
+    this.text,
+  });
+
+  factory FwStandardModulesPluginsAmazonWebServicesS3RegionOption.fromJson(
+    Map<String, dynamic> json,
+  ) => _$FwStandardModulesPluginsAmazonWebServicesS3RegionOptionFromJson(json);
+
+  static const toJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesS3RegionOptionToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModulesPluginsAmazonWebServicesS3RegionOptionToJson(this);
+
+  @JsonKey(name: 'value', includeIfNull: false)
+  final String? value;
+  @JsonKey(name: 'text', includeIfNull: false)
+  final String? text;
+  static const fromJsonFactory =
+      _$FwStandardModulesPluginsAmazonWebServicesS3RegionOptionFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! FwStandardModulesPluginsAmazonWebServicesS3RegionOption) {
+      return false;
+    }
+    if (!(identical(other.value, value) ||
+        const DeepCollectionEquality().equals(other.value, value))) {
+      return false;
+    }
+    if (!(identical(other.text, text) ||
+        const DeepCollectionEquality().equals(other.text, text))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(value) ^
+      const DeepCollectionEquality().hash(text) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModulesPluginsAmazonWebServicesS3RegionOptionExtension
+    on FwStandardModulesPluginsAmazonWebServicesS3RegionOption {
+  FwStandardModulesPluginsAmazonWebServicesS3RegionOption copyWith({
+    String? value,
+    String? text,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesS3RegionOption(
+      value: value ?? this.value,
+      text: text ?? this.text,
+    );
+  }
+
+  FwStandardModulesPluginsAmazonWebServicesS3RegionOption copyWithWrapped({
+    Wrapped<String?>? value,
+    Wrapped<String?>? text,
+  }) {
+    return FwStandardModulesPluginsAmazonWebServicesS3RegionOption(
+      value: (value != null ? value.value : this.value),
+      text: (text != null ? text.value : this.text),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class FwStandardSqlServerFwJsonDataTable {
   const FwStandardSqlServerFwJsonDataTable({
     this.columnIndex,
@@ -6542,6 +8992,152 @@ extension $FwStandardSqlServerTSpStatusResponseExtension
 }
 
 @JsonSerializable(explicitToJson: true)
+class SystemIOStream {
+  const SystemIOStream({
+    this.canRead,
+    this.canWrite,
+    this.canSeek,
+    this.canTimeout,
+    this.length,
+    this.position,
+    this.readTimeout,
+    this.writeTimeout,
+  });
+
+  factory SystemIOStream.fromJson(Map<String, dynamic> json) =>
+      _$SystemIOStreamFromJson(json);
+
+  static const toJsonFactory = _$SystemIOStreamToJson;
+  Map<String, dynamic> toJson() => _$SystemIOStreamToJson(this);
+
+  @JsonKey(name: 'CanRead', includeIfNull: false)
+  final bool? canRead;
+  @JsonKey(name: 'CanWrite', includeIfNull: false)
+  final bool? canWrite;
+  @JsonKey(name: 'CanSeek', includeIfNull: false)
+  final bool? canSeek;
+  @JsonKey(name: 'CanTimeout', includeIfNull: false)
+  final bool? canTimeout;
+  @JsonKey(name: 'Length', includeIfNull: false)
+  final int? length;
+  @JsonKey(name: 'Position', includeIfNull: false)
+  final int? position;
+  @JsonKey(name: 'ReadTimeout', includeIfNull: false)
+  final int? readTimeout;
+  @JsonKey(name: 'WriteTimeout', includeIfNull: false)
+  final int? writeTimeout;
+  static const fromJsonFactory = _$SystemIOStreamFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SystemIOStream) return false;
+    if (!(identical(other.canRead, canRead) ||
+        const DeepCollectionEquality().equals(other.canRead, canRead))) {
+      return false;
+    }
+    if (!(identical(other.canWrite, canWrite) ||
+        const DeepCollectionEquality().equals(other.canWrite, canWrite))) {
+      return false;
+    }
+    if (!(identical(other.canSeek, canSeek) ||
+        const DeepCollectionEquality().equals(other.canSeek, canSeek))) {
+      return false;
+    }
+    if (!(identical(other.canTimeout, canTimeout) ||
+        const DeepCollectionEquality().equals(other.canTimeout, canTimeout))) {
+      return false;
+    }
+    if (!(identical(other.length, length) ||
+        const DeepCollectionEquality().equals(other.length, length))) {
+      return false;
+    }
+    if (!(identical(other.position, position) ||
+        const DeepCollectionEquality().equals(other.position, position))) {
+      return false;
+    }
+    if (!(identical(other.readTimeout, readTimeout) ||
+        const DeepCollectionEquality().equals(
+          other.readTimeout,
+          readTimeout,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.writeTimeout, writeTimeout) ||
+        const DeepCollectionEquality().equals(
+          other.writeTimeout,
+          writeTimeout,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(canRead) ^
+      const DeepCollectionEquality().hash(canWrite) ^
+      const DeepCollectionEquality().hash(canSeek) ^
+      const DeepCollectionEquality().hash(canTimeout) ^
+      const DeepCollectionEquality().hash(length) ^
+      const DeepCollectionEquality().hash(position) ^
+      const DeepCollectionEquality().hash(readTimeout) ^
+      const DeepCollectionEquality().hash(writeTimeout) ^
+      runtimeType.hashCode;
+}
+
+extension $SystemIOStreamExtension on SystemIOStream {
+  SystemIOStream copyWith({
+    bool? canRead,
+    bool? canWrite,
+    bool? canSeek,
+    bool? canTimeout,
+    int? length,
+    int? position,
+    int? readTimeout,
+    int? writeTimeout,
+  }) {
+    return SystemIOStream(
+      canRead: canRead ?? this.canRead,
+      canWrite: canWrite ?? this.canWrite,
+      canSeek: canSeek ?? this.canSeek,
+      canTimeout: canTimeout ?? this.canTimeout,
+      length: length ?? this.length,
+      position: position ?? this.position,
+      readTimeout: readTimeout ?? this.readTimeout,
+      writeTimeout: writeTimeout ?? this.writeTimeout,
+    );
+  }
+
+  SystemIOStream copyWithWrapped({
+    Wrapped<bool?>? canRead,
+    Wrapped<bool?>? canWrite,
+    Wrapped<bool?>? canSeek,
+    Wrapped<bool?>? canTimeout,
+    Wrapped<int?>? length,
+    Wrapped<int?>? position,
+    Wrapped<int?>? readTimeout,
+    Wrapped<int?>? writeTimeout,
+  }) {
+    return SystemIOStream(
+      canRead: (canRead != null ? canRead.value : this.canRead),
+      canWrite: (canWrite != null ? canWrite.value : this.canWrite),
+      canSeek: (canSeek != null ? canSeek.value : this.canSeek),
+      canTimeout: (canTimeout != null ? canTimeout.value : this.canTimeout),
+      length: (length != null ? length.value : this.length),
+      position: (position != null ? position.value : this.position),
+      readTimeout: (readTimeout != null ? readTimeout.value : this.readTimeout),
+      writeTimeout: (writeTimeout != null
+          ? writeTimeout.value
+          : this.writeTimeout),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesAgentOrderOrder {
   const WebApiModulesAgentOrderOrder({
     this.orderId,
@@ -6687,6 +9283,9 @@ class WebApiModulesAgentOrderOrder {
     this.totalTax,
     this.noCharge,
     this.noChargeReason,
+    this.cancelReasonId,
+    this.cancelReason,
+    this.cancelReasonNote,
     this.printIssuedToAddressFrom,
     this.issuedToName,
     this.issuedToAttention,
@@ -7368,6 +9967,12 @@ class WebApiModulesAgentOrderOrder {
   final bool? noCharge;
   @JsonKey(name: 'NoChargeReason', includeIfNull: false)
   final String? noChargeReason;
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReason', includeIfNull: false)
+  final String? cancelReason;
+  @JsonKey(name: 'CancelReasonNote', includeIfNull: false)
+  final String? cancelReasonNote;
   @JsonKey(name: 'PrintIssuedToAddressFrom', includeIfNull: false)
   final String? printIssuedToAddressFrom;
   @JsonKey(name: 'IssuedToName', includeIfNull: false)
@@ -9040,6 +11645,27 @@ class WebApiModulesAgentOrderOrder {
         const DeepCollectionEquality().equals(
           other.noChargeReason,
           noChargeReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReason, cancelReason) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReason,
+          cancelReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonNote, cancelReasonNote) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonNote,
+          cancelReasonNote,
         ))) {
       return false;
     }
@@ -12016,6 +14642,9 @@ class WebApiModulesAgentOrderOrder {
       const DeepCollectionEquality().hash(totalTax) ^
       const DeepCollectionEquality().hash(noCharge) ^
       const DeepCollectionEquality().hash(noChargeReason) ^
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReason) ^
+      const DeepCollectionEquality().hash(cancelReasonNote) ^
       const DeepCollectionEquality().hash(printIssuedToAddressFrom) ^
       const DeepCollectionEquality().hash(issuedToName) ^
       const DeepCollectionEquality().hash(issuedToAttention) ^
@@ -12563,6 +15192,9 @@ extension $WebApiModulesAgentOrderOrderExtension
     double? totalTax,
     bool? noCharge,
     String? noChargeReason,
+    String? cancelReasonId,
+    String? cancelReason,
+    String? cancelReasonNote,
     String? printIssuedToAddressFrom,
     String? issuedToName,
     String? issuedToAttention,
@@ -13110,6 +15742,9 @@ extension $WebApiModulesAgentOrderOrderExtension
       totalTax: totalTax ?? this.totalTax,
       noCharge: noCharge ?? this.noCharge,
       noChargeReason: noChargeReason ?? this.noChargeReason,
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReason: cancelReason ?? this.cancelReason,
+      cancelReasonNote: cancelReasonNote ?? this.cancelReasonNote,
       printIssuedToAddressFrom:
           printIssuedToAddressFrom ?? this.printIssuedToAddressFrom,
       issuedToName: issuedToName ?? this.issuedToName,
@@ -13826,6 +16461,9 @@ extension $WebApiModulesAgentOrderOrderExtension
     Wrapped<double?>? totalTax,
     Wrapped<bool?>? noCharge,
     Wrapped<String?>? noChargeReason,
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReason,
+    Wrapped<String?>? cancelReasonNote,
     Wrapped<String?>? printIssuedToAddressFrom,
     Wrapped<String?>? issuedToName,
     Wrapped<String?>? issuedToAttention,
@@ -14520,6 +17158,15 @@ extension $WebApiModulesAgentOrderOrderExtension
       noChargeReason: (noChargeReason != null
           ? noChargeReason.value
           : this.noChargeReason),
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReason: (cancelReason != null
+          ? cancelReason.value
+          : this.cancelReason),
+      cancelReasonNote: (cancelReasonNote != null
+          ? cancelReasonNote.value
+          : this.cancelReasonNote),
       printIssuedToAddressFrom: (printIssuedToAddressFrom != null
           ? printIssuedToAddressFrom.value
           : this.printIssuedToAddressFrom),
@@ -21559,6 +24206,9 @@ class WebApiModulesAgentQuoteQuote {
     this.totalTax,
     this.noCharge,
     this.noChargeReason,
+    this.cancelReasonId,
+    this.cancelReason,
+    this.cancelReasonNote,
     this.printIssuedToAddressFrom,
     this.issuedToName,
     this.issuedToAttention,
@@ -22232,6 +24882,12 @@ class WebApiModulesAgentQuoteQuote {
   final bool? noCharge;
   @JsonKey(name: 'NoChargeReason', includeIfNull: false)
   final String? noChargeReason;
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReason', includeIfNull: false)
+  final String? cancelReason;
+  @JsonKey(name: 'CancelReasonNote', includeIfNull: false)
+  final String? cancelReasonNote;
   @JsonKey(name: 'PrintIssuedToAddressFrom', includeIfNull: false)
   final String? printIssuedToAddressFrom;
   @JsonKey(name: 'IssuedToName', includeIfNull: false)
@@ -23873,6 +26529,27 @@ class WebApiModulesAgentQuoteQuote {
         const DeepCollectionEquality().equals(
           other.noChargeReason,
           noChargeReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReason, cancelReason) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReason,
+          cancelReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonNote, cancelReasonNote) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonNote,
+          cancelReasonNote,
         ))) {
       return false;
     }
@@ -26845,6 +29522,9 @@ class WebApiModulesAgentQuoteQuote {
       const DeepCollectionEquality().hash(totalTax) ^
       const DeepCollectionEquality().hash(noCharge) ^
       const DeepCollectionEquality().hash(noChargeReason) ^
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReason) ^
+      const DeepCollectionEquality().hash(cancelReasonNote) ^
       const DeepCollectionEquality().hash(printIssuedToAddressFrom) ^
       const DeepCollectionEquality().hash(issuedToName) ^
       const DeepCollectionEquality().hash(issuedToAttention) ^
@@ -27388,6 +30068,9 @@ extension $WebApiModulesAgentQuoteQuoteExtension
     double? totalTax,
     bool? noCharge,
     String? noChargeReason,
+    String? cancelReasonId,
+    String? cancelReason,
+    String? cancelReasonNote,
     String? printIssuedToAddressFrom,
     String? issuedToName,
     String? issuedToAttention,
@@ -27928,6 +30611,9 @@ extension $WebApiModulesAgentQuoteQuoteExtension
       totalTax: totalTax ?? this.totalTax,
       noCharge: noCharge ?? this.noCharge,
       noChargeReason: noChargeReason ?? this.noChargeReason,
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReason: cancelReason ?? this.cancelReason,
+      cancelReasonNote: cancelReasonNote ?? this.cancelReasonNote,
       printIssuedToAddressFrom:
           printIssuedToAddressFrom ?? this.printIssuedToAddressFrom,
       issuedToName: issuedToName ?? this.issuedToName,
@@ -28640,6 +31326,9 @@ extension $WebApiModulesAgentQuoteQuoteExtension
     Wrapped<double?>? totalTax,
     Wrapped<bool?>? noCharge,
     Wrapped<String?>? noChargeReason,
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReason,
+    Wrapped<String?>? cancelReasonNote,
     Wrapped<String?>? printIssuedToAddressFrom,
     Wrapped<String?>? issuedToName,
     Wrapped<String?>? issuedToAttention,
@@ -29323,6 +32012,15 @@ extension $WebApiModulesAgentQuoteQuoteExtension
       noChargeReason: (noChargeReason != null
           ? noChargeReason.value
           : this.noChargeReason),
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReason: (cancelReason != null
+          ? cancelReason.value
+          : this.cancelReason),
+      cancelReasonNote: (cancelReasonNote != null
+          ? cancelReasonNote.value
+          : this.cancelReasonNote),
       printIssuedToAddressFrom: (printIssuedToAddressFrom != null
           ? printIssuedToAddressFrom.value
           : this.printIssuedToAddressFrom),
@@ -44679,6 +47377,305 @@ extension $WebApiModulesPluginsTeamupTeamupSettingsExtension
   }
 }
 
+String? amazonRuntimeChecksumValidationStatusNullableToJson(
+  enums.AmazonRuntimeChecksumValidationStatus?
+  amazonRuntimeChecksumValidationStatus,
+) {
+  return amazonRuntimeChecksumValidationStatus?.value;
+}
+
+String? amazonRuntimeChecksumValidationStatusToJson(
+  enums.AmazonRuntimeChecksumValidationStatus
+  amazonRuntimeChecksumValidationStatus,
+) {
+  return amazonRuntimeChecksumValidationStatus.value;
+}
+
+enums.AmazonRuntimeChecksumValidationStatus
+amazonRuntimeChecksumValidationStatusFromJson(
+  Object? amazonRuntimeChecksumValidationStatus, [
+  enums.AmazonRuntimeChecksumValidationStatus? defaultValue,
+]) {
+  return enums.AmazonRuntimeChecksumValidationStatus.values.firstWhereOrNull(
+        (e) => e.value == amazonRuntimeChecksumValidationStatus,
+      ) ??
+      defaultValue ??
+      enums.AmazonRuntimeChecksumValidationStatus.swaggerGeneratedUnknown;
+}
+
+enums.AmazonRuntimeChecksumValidationStatus?
+amazonRuntimeChecksumValidationStatusNullableFromJson(
+  Object? amazonRuntimeChecksumValidationStatus, [
+  enums.AmazonRuntimeChecksumValidationStatus? defaultValue,
+]) {
+  if (amazonRuntimeChecksumValidationStatus == null) {
+    return null;
+  }
+  return enums.AmazonRuntimeChecksumValidationStatus.values.firstWhereOrNull(
+        (e) => e.value == amazonRuntimeChecksumValidationStatus,
+      ) ??
+      defaultValue;
+}
+
+String amazonRuntimeChecksumValidationStatusExplodedListToJson(
+  List<enums.AmazonRuntimeChecksumValidationStatus>?
+  amazonRuntimeChecksumValidationStatus,
+) {
+  return amazonRuntimeChecksumValidationStatus
+          ?.map((e) => e.value!)
+          .join(',') ??
+      '';
+}
+
+List<String> amazonRuntimeChecksumValidationStatusListToJson(
+  List<enums.AmazonRuntimeChecksumValidationStatus>?
+  amazonRuntimeChecksumValidationStatus,
+) {
+  if (amazonRuntimeChecksumValidationStatus == null) {
+    return [];
+  }
+
+  return amazonRuntimeChecksumValidationStatus.map((e) => e.value!).toList();
+}
+
+List<enums.AmazonRuntimeChecksumValidationStatus>
+amazonRuntimeChecksumValidationStatusListFromJson(
+  List? amazonRuntimeChecksumValidationStatus, [
+  List<enums.AmazonRuntimeChecksumValidationStatus>? defaultValue,
+]) {
+  if (amazonRuntimeChecksumValidationStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return amazonRuntimeChecksumValidationStatus
+      .map((e) => amazonRuntimeChecksumValidationStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.AmazonRuntimeChecksumValidationStatus>?
+amazonRuntimeChecksumValidationStatusNullableListFromJson(
+  List? amazonRuntimeChecksumValidationStatus, [
+  List<enums.AmazonRuntimeChecksumValidationStatus>? defaultValue,
+]) {
+  if (amazonRuntimeChecksumValidationStatus == null) {
+    return defaultValue;
+  }
+
+  return amazonRuntimeChecksumValidationStatus
+      .map((e) => amazonRuntimeChecksumValidationStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? amazonRuntimeCoreChecksumAlgorithmNullableToJson(
+  enums.AmazonRuntimeCoreChecksumAlgorithm? amazonRuntimeCoreChecksumAlgorithm,
+) {
+  return amazonRuntimeCoreChecksumAlgorithm?.value;
+}
+
+String? amazonRuntimeCoreChecksumAlgorithmToJson(
+  enums.AmazonRuntimeCoreChecksumAlgorithm amazonRuntimeCoreChecksumAlgorithm,
+) {
+  return amazonRuntimeCoreChecksumAlgorithm.value;
+}
+
+enums.AmazonRuntimeCoreChecksumAlgorithm
+amazonRuntimeCoreChecksumAlgorithmFromJson(
+  Object? amazonRuntimeCoreChecksumAlgorithm, [
+  enums.AmazonRuntimeCoreChecksumAlgorithm? defaultValue,
+]) {
+  return enums.AmazonRuntimeCoreChecksumAlgorithm.values.firstWhereOrNull(
+        (e) => e.value == amazonRuntimeCoreChecksumAlgorithm,
+      ) ??
+      defaultValue ??
+      enums.AmazonRuntimeCoreChecksumAlgorithm.swaggerGeneratedUnknown;
+}
+
+enums.AmazonRuntimeCoreChecksumAlgorithm?
+amazonRuntimeCoreChecksumAlgorithmNullableFromJson(
+  Object? amazonRuntimeCoreChecksumAlgorithm, [
+  enums.AmazonRuntimeCoreChecksumAlgorithm? defaultValue,
+]) {
+  if (amazonRuntimeCoreChecksumAlgorithm == null) {
+    return null;
+  }
+  return enums.AmazonRuntimeCoreChecksumAlgorithm.values.firstWhereOrNull(
+        (e) => e.value == amazonRuntimeCoreChecksumAlgorithm,
+      ) ??
+      defaultValue;
+}
+
+String amazonRuntimeCoreChecksumAlgorithmExplodedListToJson(
+  List<enums.AmazonRuntimeCoreChecksumAlgorithm>?
+  amazonRuntimeCoreChecksumAlgorithm,
+) {
+  return amazonRuntimeCoreChecksumAlgorithm?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> amazonRuntimeCoreChecksumAlgorithmListToJson(
+  List<enums.AmazonRuntimeCoreChecksumAlgorithm>?
+  amazonRuntimeCoreChecksumAlgorithm,
+) {
+  if (amazonRuntimeCoreChecksumAlgorithm == null) {
+    return [];
+  }
+
+  return amazonRuntimeCoreChecksumAlgorithm.map((e) => e.value!).toList();
+}
+
+List<enums.AmazonRuntimeCoreChecksumAlgorithm>
+amazonRuntimeCoreChecksumAlgorithmListFromJson(
+  List? amazonRuntimeCoreChecksumAlgorithm, [
+  List<enums.AmazonRuntimeCoreChecksumAlgorithm>? defaultValue,
+]) {
+  if (amazonRuntimeCoreChecksumAlgorithm == null) {
+    return defaultValue ?? [];
+  }
+
+  return amazonRuntimeCoreChecksumAlgorithm
+      .map((e) => amazonRuntimeCoreChecksumAlgorithmFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.AmazonRuntimeCoreChecksumAlgorithm>?
+amazonRuntimeCoreChecksumAlgorithmNullableListFromJson(
+  List? amazonRuntimeCoreChecksumAlgorithm, [
+  List<enums.AmazonRuntimeCoreChecksumAlgorithm>? defaultValue,
+]) {
+  if (amazonRuntimeCoreChecksumAlgorithm == null) {
+    return defaultValue;
+  }
+
+  return amazonRuntimeCoreChecksumAlgorithm
+      .map((e) => amazonRuntimeCoreChecksumAlgorithmFromJson(e.toString()))
+      .toList();
+}
+
+String?
+fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusNullableToJson(
+  enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus?
+  fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus,
+) {
+  return fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+      ?.value;
+}
+
+String? fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusToJson(
+  enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+  fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus,
+) {
+  return fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus.value;
+}
+
+enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusFromJson(
+  Object? fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus, [
+  enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus?
+  defaultValue,
+]) {
+  return enums
+          .FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+          .values
+          .firstWhereOrNull(
+            (e) =>
+                e.value ==
+                fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus,
+          ) ??
+      defaultValue ??
+      enums
+          .FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+          .swaggerGeneratedUnknown;
+}
+
+enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus?
+fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusNullableFromJson(
+  Object? fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus, [
+  enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus?
+  defaultValue,
+]) {
+  if (fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus ==
+      null) {
+    return null;
+  }
+  return enums
+          .FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+          .values
+          .firstWhereOrNull(
+            (e) =>
+                e.value ==
+                fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus,
+          ) ??
+      defaultValue;
+}
+
+String
+fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusExplodedListToJson(
+  List<enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus>?
+  fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus,
+) {
+  return fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+          ?.map((e) => e.value!)
+          .join(',') ??
+      '';
+}
+
+List<String>
+fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusListToJson(
+  List<enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus>?
+  fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus,
+) {
+  if (fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus ==
+      null) {
+    return [];
+  }
+
+  return fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+      .map((e) => e.value!)
+      .toList();
+}
+
+List<enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus>
+fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusListFromJson(
+  List? fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus, [
+  List<enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus>?
+  defaultValue,
+]) {
+  if (fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus ==
+      null) {
+    return defaultValue ?? [];
+  }
+
+  return fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+      .map(
+        (e) =>
+            fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusFromJson(
+              e.toString(),
+            ),
+      )
+      .toList();
+}
+
+List<enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus>?
+fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusNullableListFromJson(
+  List? fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus, [
+  List<enums.FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus>?
+  defaultValue,
+]) {
+  if (fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus ==
+      null) {
+    return defaultValue;
+  }
+
+  return fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatus
+      .map(
+        (e) =>
+            fwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipStatusFromJson(
+              e.toString(),
+            ),
+      )
+      .toList();
+}
+
 String? fwStandardSqlServerAttributesFwExcelOptionsNullableToJson(
   enums.FwStandardSqlServerAttributesFwExcelOptions?
   fwStandardSqlServerAttributesFwExcelOptions,
@@ -44856,6 +47853,85 @@ fwStandardSqlServerFwDataTypesNullableListFromJson(
 
   return fwStandardSqlServerFwDataTypes
       .map((e) => fwStandardSqlServerFwDataTypesFromJson(e.toString()))
+      .toList();
+}
+
+String? systemNetHttpStatusCodeNullableToJson(
+  enums.SystemNetHttpStatusCode? systemNetHttpStatusCode,
+) {
+  return systemNetHttpStatusCode?.value;
+}
+
+String? systemNetHttpStatusCodeToJson(
+  enums.SystemNetHttpStatusCode systemNetHttpStatusCode,
+) {
+  return systemNetHttpStatusCode.value;
+}
+
+enums.SystemNetHttpStatusCode systemNetHttpStatusCodeFromJson(
+  Object? systemNetHttpStatusCode, [
+  enums.SystemNetHttpStatusCode? defaultValue,
+]) {
+  return enums.SystemNetHttpStatusCode.values.firstWhereOrNull(
+        (e) => e.value == systemNetHttpStatusCode,
+      ) ??
+      defaultValue ??
+      enums.SystemNetHttpStatusCode.swaggerGeneratedUnknown;
+}
+
+enums.SystemNetHttpStatusCode? systemNetHttpStatusCodeNullableFromJson(
+  Object? systemNetHttpStatusCode, [
+  enums.SystemNetHttpStatusCode? defaultValue,
+]) {
+  if (systemNetHttpStatusCode == null) {
+    return null;
+  }
+  return enums.SystemNetHttpStatusCode.values.firstWhereOrNull(
+        (e) => e.value == systemNetHttpStatusCode,
+      ) ??
+      defaultValue;
+}
+
+String systemNetHttpStatusCodeExplodedListToJson(
+  List<enums.SystemNetHttpStatusCode>? systemNetHttpStatusCode,
+) {
+  return systemNetHttpStatusCode?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> systemNetHttpStatusCodeListToJson(
+  List<enums.SystemNetHttpStatusCode>? systemNetHttpStatusCode,
+) {
+  if (systemNetHttpStatusCode == null) {
+    return [];
+  }
+
+  return systemNetHttpStatusCode.map((e) => e.value!).toList();
+}
+
+List<enums.SystemNetHttpStatusCode> systemNetHttpStatusCodeListFromJson(
+  List? systemNetHttpStatusCode, [
+  List<enums.SystemNetHttpStatusCode>? defaultValue,
+]) {
+  if (systemNetHttpStatusCode == null) {
+    return defaultValue ?? [];
+  }
+
+  return systemNetHttpStatusCode
+      .map((e) => systemNetHttpStatusCodeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.SystemNetHttpStatusCode>?
+systemNetHttpStatusCodeNullableListFromJson(
+  List? systemNetHttpStatusCode, [
+  List<enums.SystemNetHttpStatusCode>? defaultValue,
+]) {
+  if (systemNetHttpStatusCode == null) {
+    return defaultValue;
+  }
+
+  return systemNetHttpStatusCode
+      .map((e) => systemNetHttpStatusCodeFromJson(e.toString()))
       .toList();
 }
 

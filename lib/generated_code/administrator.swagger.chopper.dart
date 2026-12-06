@@ -3691,6 +3691,37 @@ final class _$Administrator extends Administrator {
   }
 
   @override
+  Future<Response<WebApiModulesAdministratorDataHealthDataHealthFixResponse>>
+  _datahealthIdFixPost({
+    required String? id,
+    required WebApiModulesAdministratorDataHealthDataHealthFixRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["DataHealth"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/datahealth/${id}/fix');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesAdministratorDataHealthDataHealthFixResponse,
+      WebApiModulesAdministratorDataHealthDataHealthFixResponse
+    >($request);
+  }
+
+  @override
   Future<Response<FwStandardSqlServerFwJsonDataTable>>
   _duplicateruleBrowsePost({
     required FwStandardModelsBrowseRequest? body,
@@ -4533,33 +4564,6 @@ final class _$Administrator extends Administrator {
     return client.send<
       FwStandardModulesAdministratorEmailTemplateEmailTemplateFieldsResponse,
       FwStandardModulesAdministratorEmailTemplateEmailTemplateFieldsResponse
-    >($request);
-  }
-
-  @override
-  Future<Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/fwutility/serverutcdatetime');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      FwCoreControllersGetServerUtcDateTimeResponse
     >($request);
   }
 

@@ -19,6 +19,145 @@ final class _$Plugins extends Plugins {
   final Type definitionType = Plugins;
 
   @override
+  Future<Response<int>> _amazonwebservicespluginGets3serviceinfoGet({
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/amazonwebservicesplugin/gets3serviceinfo');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<int, int>($request);
+  }
+
+  @override
+  Future<
+    Response<FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse>
+  >
+  _amazonwebservicespluginGets3bucketmetricsGet({
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/amazonwebservicesplugin/gets3bucketmetrics');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse,
+      FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesResponse
+    >($request);
+  }
+
+  @override
+  Future<Response<int>> _amazonwebservicespluginGetuploadedobjectcountGet({
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse(
+      '/amazonwebservicesplugin/getuploadedobjectcount',
+    );
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<int, int>($request);
+  }
+
+  @override
+  Future<
+    Response<List<FwStandardModulesPluginsAmazonWebServicesS3RegionOption>>
+  >
+  _amazonwebservicespluginGets3regionsGet({
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/amazonwebservicesplugin/gets3regions');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      List<FwStandardModulesPluginsAmazonWebServicesS3RegionOption>,
+      FwStandardModulesPluginsAmazonWebServicesS3RegionOption
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse>
+  >
+  _amazonwebservicespluginCheckbucketownershipPost({
+    required FwStandardModulesPluginsAmazonWebServicesAmazonWebServicesLoginSettings?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["AmazonWebServicesPlugin"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/amazonwebservicesplugin/checkbucketownership');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse,
+      FwStandardModulesPluginsAmazonWebServicesS3BucketOwnershipResponse
+    >($request);
+  }
+
+  @override
   Future<Response<WebApiModulesPluginsAzureADGetAzureADGroupsResponse>>
   _azureadpluginLoadadcontactgroupsPost({
     required WebApiModulesPluginsAzureADGetAzureADGroupsRequest? body,
@@ -405,9 +544,8 @@ final class _$Plugins extends Plugins {
   @override
   Future<Response<dynamic>>
   _creditcardpluginProfileContactContactidLocationLocationidDefaultaccountGet({
-    required String? locationid,
-    required String? dealid,
     required String? contactid,
+    required String? locationid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: 'Get contact default credit card account.',
@@ -630,7 +768,7 @@ final class _$Plugins extends Plugins {
 
   @override
   Future<Response<bool>> _creditcardpluginLogOrderOrderidHasrecordsGet({
-    required String? orderId,
+    required String? orderid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary:
@@ -644,7 +782,7 @@ final class _$Plugins extends Plugins {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/creditcardplugin/log/order/{orderid}/hasrecords',
+      '/creditcardplugin/log/order/${orderid}/hasrecords',
     );
     final Request $request = Request(
       'GET',
@@ -760,7 +898,6 @@ final class _$Plugins extends Plugins {
   @override
   Future<Response<FwStandardSqlServerFwJsonDataTable>>
   _creditcardpluginPreauthorizationBrowsePost({
-    required String? orderId,
     required FwStandardModelsBrowseRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -852,7 +989,7 @@ final class _$Plugins extends Plugins {
   @override
   Future<Response<num>>
   _creditcardpluginPreauthorizationOrderOrderidTotalpreauthorizationamountGet({
-    required String? orderId,
+    required String? orderid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary:
@@ -866,7 +1003,7 @@ final class _$Plugins extends Plugins {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/creditcardplugin/preauthorization/order/{orderid}/totalpreauthorizationamount',
+      '/creditcardplugin/preauthorization/order/${orderid}/totalpreauthorizationamount',
     );
     final Request $request = Request(
       'GET',
@@ -880,7 +1017,7 @@ final class _$Plugins extends Plugins {
   @override
   Future<Response<bool>>
   _creditcardpluginPreauthorizationOrderOrderidHaspreauthorizationrecordsGet({
-    required String? orderId,
+    required String? orderid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary:
@@ -894,7 +1031,7 @@ final class _$Plugins extends Plugins {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/creditcardplugin/preauthorization/order/{orderid}/haspreauthorizationrecords',
+      '/creditcardplugin/preauthorization/order/${orderid}/haspreauthorizationrecords',
     );
     final Request $request = Request(
       'GET',
@@ -1719,7 +1856,7 @@ final class _$Plugins extends Plugins {
   @override
   Future<Response<bool>>
   _creditcardpluginDepositOrderOrderidHasdepositrecordsGet({
-    required String? orderId,
+    required String? orderid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary:
@@ -1733,7 +1870,7 @@ final class _$Plugins extends Plugins {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/creditcardplugin/deposit/order/{orderid}/hasdepositrecords',
+      '/creditcardplugin/deposit/order/${orderid}/hasdepositrecords',
     );
     final Request $request = Request(
       'GET',
@@ -1747,7 +1884,7 @@ final class _$Plugins extends Plugins {
   @override
   Future<Response<WebApiModulesPluginsCreditCardProcessCreditCardInfo>>
   _creditcardpluginProcesscreditcardinfoOrderidGet({
-    required String? orderId,
+    required String? orderid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: 'Load order info for processing credit card payments.',
@@ -1760,7 +1897,7 @@ final class _$Plugins extends Plugins {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/creditcardplugin/processcreditcardinfo/{orderid}',
+      '/creditcardplugin/processcreditcardinfo/${orderid}',
     );
     final Request $request = Request(
       'GET',
@@ -1923,7 +2060,6 @@ final class _$Plugins extends Plugins {
   >
   _creditcardpluginSettingsLocationLocationidGet({
     required String? locationid,
-    required String? receiptid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: 'Get settings for interacting with the credit card api',
@@ -2242,33 +2378,6 @@ final class _$Plugins extends Plugins {
     return client.send<
       List<WebApiModulesPluginsFreightPopFreightPopPluginLocation>,
       WebApiModulesPluginsFreightPopFreightPopPluginLocation
-    >($request);
-  }
-
-  @override
-  Future<Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/fwutility/serverutcdatetime');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      FwCoreControllersGetServerUtcDateTimeResponse
     >($request);
   }
 

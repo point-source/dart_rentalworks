@@ -5277,6 +5277,274 @@ abstract class Settings extends ChopperService {
 
   ///
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  cancelreasonBrowsePost({required FwStandardModelsBrowseRequest? body}) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _cancelreasonBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/cancelreason/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _cancelreasonBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  cancelreasonExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      () =>
+          FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+              .fromJsonFactory,
+    );
+
+    return _cancelreasonExportexcelxlsxPost(body: body);
+  }
+
+  ///
+  @POST(path: '/cancelreason/exportexcelxlsx', optionalBody: true)
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _cancelreasonExportexcelxlsxPost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+    >
+  >
+  cancelreasonGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic,
+      () =>
+          FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+              .fromJsonFactory,
+    );
+
+    return _cancelreasonGet(
+      pageno: pageno,
+      pagesize: pagesize,
+      sort: sort,
+      filter: filter,
+    );
+  }
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  @GET(path: '/cancelreason')
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+    >
+  >
+  _cancelreasonGet({
+    @Query('pageno') int? pageno,
+    @Query('pagesize') int? pagesize,
+    @Query('sort') String? sort,
+    @Query('filter') List<FwStandardModelsFwQueryFilter>? filter,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>
+  >
+  cancelreasonPost({
+    required WebApiModulesSettingsOrderSettingsCancelReasonCancelReason? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason,
+      () => WebApiModulesSettingsOrderSettingsCancelReasonCancelReason
+          .fromJsonFactory,
+    );
+
+    return _cancelreasonPost(body: body);
+  }
+
+  ///
+  @POST(path: '/cancelreason', optionalBody: true)
+  Future<
+    chopper.Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>
+  >
+  _cancelreasonPost({
+    @Body()
+    required WebApiModulesSettingsOrderSettingsCancelReasonCancelReason? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>
+  >
+  cancelreasonIdGet({required String? id}) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason,
+      () => WebApiModulesSettingsOrderSettingsCancelReasonCancelReason
+          .fromJsonFactory,
+    );
+
+    return _cancelreasonIdGet(id: id);
+  }
+
+  ///
+  ///@param id
+  @GET(path: '/cancelreason/{id}')
+  Future<
+    chopper.Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>
+  >
+  _cancelreasonIdGet({
+    @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>
+  >
+  cancelreasonIdPut({
+    required String? id,
+    required WebApiModulesSettingsOrderSettingsCancelReasonCancelReason? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesSettingsOrderSettingsCancelReasonCancelReason,
+      () => WebApiModulesSettingsOrderSettingsCancelReasonCancelReason
+          .fromJsonFactory,
+    );
+
+    return _cancelreasonIdPut(id: id, body: body);
+  }
+
+  ///
+  ///@param id
+  @PUT(path: '/cancelreason/{id}', optionalBody: true)
+  Future<
+    chopper.Response<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>
+  >
+  _cancelreasonIdPut({
+    @Path('id') required String? id,
+    @Body()
+    required WebApiModulesSettingsOrderSettingsCancelReasonCancelReason? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<chopper.Response<bool>> cancelreasonIdDelete({required String? id}) {
+    return _cancelreasonIdDelete(id: id);
+  }
+
+  ///
+  ///@param id
+  @DELETE(path: '/cancelreason/{id}')
+  Future<chopper.Response<bool>> _cancelreasonIdDelete({
+    @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CancelReason"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   categoryBrowsePost({required FwStandardModelsBrowseRequest? body}) {
     generatedMapping.putIfAbsent(
       FwStandardSqlServerFwJsonDataTable,
@@ -6622,10 +6890,10 @@ abstract class Settings extends ChopperService {
   });
 
   ///
-  ///@param CountryId
+  ///@param countryid
   Future<chopper.Response<WebApiModulesSettingsAddressSettingsCountryCountry>>
   countryCountryidPut({
-    required String? countryId,
+    required String? countryid,
     required WebApiModulesSettingsAddressSettingsCountryCountry? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -6633,15 +6901,15 @@ abstract class Settings extends ChopperService {
       () => WebApiModulesSettingsAddressSettingsCountryCountry.fromJsonFactory,
     );
 
-    return _countryCountryidPut(countryId: countryId, body: body);
+    return _countryCountryidPut(countryid: countryid, body: body);
   }
 
   ///
-  ///@param CountryId
+  ///@param countryid
   @PUT(path: '/country/{countryid}', optionalBody: true)
   Future<chopper.Response<WebApiModulesSettingsAddressSettingsCountryCountry>>
   _countryCountryidPut({
-    @Path('CountryId') required String? countryId,
+    @Path('countryid') required String? countryid,
     @Body() required WebApiModulesSettingsAddressSettingsCountryCountry? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -13577,14 +13845,14 @@ abstract class Settings extends ChopperService {
   });
 
   ///
-  ///@param fileDownloadName
+  ///@param filedownloadname
   Future<
     chopper.Response<
       FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
     >
   >
   departmentaccessDepartmentaccessinventorytypeExportexcelxlsxFiledownloadnamePost({
-    required String? fileDownloadName,
+    required String? filedownloadname,
     required FwStandardModelsBrowseRequest? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -13595,13 +13863,13 @@ abstract class Settings extends ChopperService {
     );
 
     return _departmentaccessDepartmentaccessinventorytypeExportexcelxlsxFiledownloadnamePost(
-      fileDownloadName: fileDownloadName,
+      filedownloadname: filedownloadname,
       body: body,
     );
   }
 
   ///
-  ///@param fileDownloadName
+  ///@param filedownloadname
   @POST(
     path: '/departmentaccess/departmentaccessinventorytype/exportexcelxlsx/{filedownloadname}',
     optionalBody: true,
@@ -13612,7 +13880,7 @@ abstract class Settings extends ChopperService {
     >
   >
   _departmentaccessDepartmentaccessinventorytypeExportexcelxlsxFiledownloadnamePost({
-    @Path('fileDownloadName') required String? fileDownloadName,
+    @Path('filedownloadname') required String? filedownloadname,
     @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -13923,14 +14191,14 @@ abstract class Settings extends ChopperService {
   });
 
   ///
-  ///@param fileDownloadName
+  ///@param filedownloadname
   Future<
     chopper.Response<
       FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
     >
   >
   departmentaccessDepartmentfilterExportexcelxlsxFiledownloadnamePost({
-    required String? fileDownloadName,
+    required String? filedownloadname,
     required FwStandardModelsBrowseRequest? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -13941,13 +14209,13 @@ abstract class Settings extends ChopperService {
     );
 
     return _departmentaccessDepartmentfilterExportexcelxlsxFiledownloadnamePost(
-      fileDownloadName: fileDownloadName,
+      filedownloadname: filedownloadname,
       body: body,
     );
   }
 
   ///
-  ///@param fileDownloadName
+  ///@param filedownloadname
   @POST(
     path:
         '/departmentaccess/departmentfilter/exportexcelxlsx/{filedownloadname}',
@@ -13959,7 +14227,7 @@ abstract class Settings extends ChopperService {
     >
   >
   _departmentaccessDepartmentfilterExportexcelxlsxFiledownloadnamePost({
-    @Path('fileDownloadName') required String? fileDownloadName,
+    @Path('filedownloadname') required String? filedownloadname,
     @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -16856,6 +17124,40 @@ abstract class Settings extends ChopperService {
   });
 
   ///
+  Future<chopper.Response<FwStandardUtilitiesFwEmailUtilitySendEmailResponse>>
+  emailsettingsSendtestemailPost({
+    required WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardUtilitiesFwEmailUtilitySendEmailResponse,
+      () => FwStandardUtilitiesFwEmailUtilitySendEmailResponse.fromJsonFactory,
+    );
+
+    return _emailsettingsSendtestemailPost(body: body);
+  }
+
+  ///
+  @POST(path: '/emailsettings/sendtestemail', optionalBody: true)
+  Future<chopper.Response<FwStandardUtilitiesFwEmailUtilitySendEmailResponse>>
+  _emailsettingsSendtestemailPost({
+    @Body()
+    required WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest?
+    body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["EmailSettings"],
+      deprecated: false,
+    ),
+  });
+
+  ///
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   emailsettingsBrowsePost({required FwStandardModelsBrowseRequest? body}) {
     generatedMapping.putIfAbsent(
@@ -17933,34 +18235,6 @@ abstract class Settings extends ChopperService {
       produces: [],
       security: [],
       tags: ["Floor"],
-      deprecated: false,
-    ),
-  });
-
-  ///
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  fwutilityServerutcdatetimeGet() {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      () => FwCoreControllersGetServerUtcDateTimeResponse.fromJsonFactory,
-    );
-
-    return _fwutilityServerutcdatetimeGet();
-  }
-
-  ///
-  @GET(path: '/fwutility/serverutcdatetime')
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
       deprecated: false,
     ),
   });
@@ -39731,6 +40005,446 @@ abstract class Settings extends ChopperService {
 
   ///
   Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  s3processingservicelogBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _s3processingservicelogBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/s3processingservicelog/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _s3processingservicelogBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  s3processingservicelogExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      () =>
+          FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+              .fromJsonFactory,
+    );
+
+    return _s3processingservicelogExportexcelxlsxPost(body: body);
+  }
+
+  ///
+  @POST(path: '/s3processingservicelog/exportexcelxlsx', optionalBody: true)
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _s3processingservicelogExportexcelxlsxPost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+    >
+  >
+  s3processingservicelogGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic,
+      () =>
+          FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+              .fromJsonFactory,
+    );
+
+    return _s3processingservicelogGet(
+      pageno: pageno,
+      pagesize: pagesize,
+      sort: sort,
+      filter: filter,
+    );
+  }
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  @GET(path: '/s3processingservicelog')
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+    >
+  >
+  _s3processingservicelogGet({
+    @Query('pageno') int? pageno,
+    @Query('pagesize') int? pagesize,
+    @Query('sort') String? sort,
+    @Query('filter') List<FwStandardModelsFwQueryFilter>? filter,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog
+    >
+  >
+  s3processingservicelogIdGet({required String? id}) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog,
+      () => WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog
+          .fromJsonFactory,
+    );
+
+    return _s3processingservicelogIdGet(id: id);
+  }
+
+  ///
+  ///@param id
+  @GET(path: '/s3processingservicelog/{id}')
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog
+    >
+  >
+  _s3processingservicelogIdGet({
+    @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceLog"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  s3processingservicesettingsBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardSqlServerFwJsonDataTable,
+      () => FwStandardSqlServerFwJsonDataTable.fromJsonFactory,
+    );
+
+    return _s3processingservicesettingsBrowsePost(body: body);
+  }
+
+  ///
+  @POST(path: '/s3processingservicesettings/browse', optionalBody: true)
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
+  _s3processingservicesettingsBrowsePost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  s3processingservicesettingsExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      () =>
+          FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+              .fromJsonFactory,
+    );
+
+    return _s3processingservicesettingsExportexcelxlsxPost(body: body);
+  }
+
+  ///
+  @POST(
+    path: '/s3processingservicesettings/exportexcelxlsx',
+    optionalBody: true,
+  )
+  Future<
+    chopper.Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _s3processingservicesettingsExportexcelxlsxPost({
+    @Body() required FwStandardModelsBrowseRequest? body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+    >
+  >
+  s3processingservicesettingsGet({
+    int? pageno,
+    int? pagesize,
+    String? sort,
+    List<FwStandardModelsFwQueryFilter>? filter,
+  }) {
+    generatedMapping.putIfAbsent(
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic,
+      () =>
+          FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+              .fromJsonFactory,
+    );
+
+    return _s3processingservicesettingsGet(
+      pageno: pageno,
+      pagesize: pagesize,
+      sort: sort,
+      filter: filter,
+    );
+  }
+
+  ///
+  ///@param pageno
+  ///@param pagesize
+  ///@param sort
+  ///@param filter
+  @GET(path: '/s3processingservicesettings')
+  Future<
+    chopper.Response<
+      FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+    >
+  >
+  _s3processingservicesettingsGet({
+    @Query('pageno') int? pageno,
+    @Query('pagesize') int? pagesize,
+    @Query('sort') String? sort,
+    @Query('filter') List<FwStandardModelsFwQueryFilter>? filter,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  s3processingservicesettingsPost({
+    required WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings,
+      () =>
+          WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+              .fromJsonFactory,
+    );
+
+    return _s3processingservicesettingsPost(body: body);
+  }
+
+  ///
+  @POST(path: '/s3processingservicesettings', optionalBody: true)
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  _s3processingservicesettingsPost({
+    @Body()
+    required WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings?
+    body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  s3processingservicesettingsIdGet({required String? id}) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings,
+      () =>
+          WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+              .fromJsonFactory,
+    );
+
+    return _s3processingservicesettingsIdGet(id: id);
+  }
+
+  ///
+  ///@param id
+  @GET(path: '/s3processingservicesettings/{id}')
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  _s3processingservicesettingsIdGet({
+    @Path('id') required String? id,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  ///@param id
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  s3processingservicesettingsIdPut({
+    required String? id,
+    required WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings?
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings,
+      () =>
+          WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+              .fromJsonFactory,
+    );
+
+    return _s3processingservicesettingsIdPut(id: id, body: body);
+  }
+
+  ///
+  ///@param id
+  @PUT(path: '/s3processingservicesettings/{id}', optionalBody: true)
+  Future<
+    chopper.Response<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >
+  >
+  _s3processingservicesettingsIdPut({
+    @Path('id') required String? id,
+    @Body()
+    required WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings?
+    body,
+    @chopper.Tag()
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["S3ProcessingServiceSettings"],
+      deprecated: false,
+    ),
+  });
+
+  ///
+  Future<chopper.Response<FwStandardSqlServerFwJsonDataTable>>
   salescategoryBrowsePost({required FwStandardModelsBrowseRequest? body}) {
     generatedMapping.putIfAbsent(
       FwStandardSqlServerFwJsonDataTable,
@@ -47665,14 +48379,14 @@ abstract class Settings extends ChopperService {
   });
 
   ///
-  ///@param fileDownloadName
+  ///@param filedownloadname
   Future<
     chopper.Response<
       FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
     >
   >
   useraccessUseraccessUserlocationaccessExportexcelxlsxFiledownloadnamePost({
-    required String? fileDownloadName,
+    required String? filedownloadname,
     required FwStandardModelsBrowseRequest? body,
   }) {
     generatedMapping.putIfAbsent(
@@ -47683,13 +48397,13 @@ abstract class Settings extends ChopperService {
     );
 
     return _useraccessUseraccessUserlocationaccessExportexcelxlsxFiledownloadnamePost(
-      fileDownloadName: fileDownloadName,
+      filedownloadname: filedownloadname,
       body: body,
     );
   }
 
   ///
-  ///@param fileDownloadName
+  ///@param filedownloadname
   @POST(
     path: '/useraccess/useraccess/userlocationaccess/exportexcelxlsx/{filedownloadname}',
     optionalBody: true,
@@ -47700,7 +48414,7 @@ abstract class Settings extends ChopperService {
     >
   >
   _useraccessUseraccessUserlocationaccessExportexcelxlsxFiledownloadnamePost({
-    @Path('fileDownloadName') required String? fileDownloadName,
+    @Path('filedownloadname') required String? filedownloadname,
     @Body() required FwStandardModelsBrowseRequest? body,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
@@ -56209,68 +56923,6 @@ extension $FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResu
   copyWithWrapped({Wrapped<String?>? downloadUrl}) {
     return FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult(
       downloadUrl: (downloadUrl != null ? downloadUrl.value : this.downloadUrl),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class FwCoreControllersGetServerUtcDateTimeResponse {
-  const FwCoreControllersGetServerUtcDateTimeResponse({this.serverUtcDateTime});
-
-  factory FwCoreControllersGetServerUtcDateTimeResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$FwCoreControllersGetServerUtcDateTimeResponseFromJson(json);
-
-  static const toJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson;
-  Map<String, dynamic> toJson() =>
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson(this);
-
-  @JsonKey(name: 'ServerUtcDateTime', includeIfNull: false)
-  final DateTime? serverUtcDateTime;
-  static const fromJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
-    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.serverUtcDateTime,
-          serverUtcDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(serverUtcDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $FwCoreControllersGetServerUtcDateTimeResponseExtension
-    on FwCoreControllersGetServerUtcDateTimeResponse {
-  FwCoreControllersGetServerUtcDateTimeResponse copyWith({
-    DateTime? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: serverUtcDateTime ?? this.serverUtcDateTime,
-    );
-  }
-
-  FwCoreControllersGetServerUtcDateTimeResponse copyWithWrapped({
-    Wrapped<DateTime?>? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: (serverUtcDateTime != null
-          ? serverUtcDateTime.value
-          : this.serverUtcDateTime),
     );
   }
 }
@@ -70470,6 +71122,130 @@ extension $FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsActi
 }
 
 @JsonSerializable(explicitToJson: true)
+class FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic {
+  const FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic({
+    this.items,
+    this.pageNo,
+    this.pageSize,
+    this.totalItems,
+    this.sort,
+  });
+
+  factory FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogicFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogicToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogicToJson(
+        this,
+      );
+
+  @JsonKey(
+    name: 'Items',
+    includeIfNull: false,
+    defaultValue:
+        <WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>[],
+  )
+  final List<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>? items;
+  @JsonKey(name: 'PageNo', includeIfNull: false)
+  final int? pageNo;
+  @JsonKey(name: 'PageSize', includeIfNull: false)
+  final int? pageSize;
+  @JsonKey(name: 'TotalItems', includeIfNull: false)
+  final int? totalItems;
+  @JsonKey(name: 'Sort', includeIfNull: false)
+  final String? sort;
+  static const fromJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogicFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic) {
+      return false;
+    }
+    if (!(identical(other.items, items) ||
+        const DeepCollectionEquality().equals(other.items, items))) {
+      return false;
+    }
+    if (!(identical(other.pageNo, pageNo) ||
+        const DeepCollectionEquality().equals(other.pageNo, pageNo))) {
+      return false;
+    }
+    if (!(identical(other.pageSize, pageSize) ||
+        const DeepCollectionEquality().equals(other.pageSize, pageSize))) {
+      return false;
+    }
+    if (!(identical(other.totalItems, totalItems) ||
+        const DeepCollectionEquality().equals(other.totalItems, totalItems))) {
+      return false;
+    }
+    if (!(identical(other.sort, sort) ||
+        const DeepCollectionEquality().equals(other.sort, sort))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(items) ^
+      const DeepCollectionEquality().hash(pageNo) ^
+      const DeepCollectionEquality().hash(pageSize) ^
+      const DeepCollectionEquality().hash(totalItems) ^
+      const DeepCollectionEquality().hash(sort) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogicExtension
+    on
+        FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic {
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+  copyWith({
+    List<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>? items,
+    int? pageNo,
+    int? pageSize,
+    int? totalItems,
+    String? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic(
+      items: items ?? this.items,
+      pageNo: pageNo ?? this.pageNo,
+      pageSize: pageSize ?? this.pageSize,
+      totalItems: totalItems ?? this.totalItems,
+      sort: sort ?? this.sort,
+    );
+  }
+
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic
+  copyWithWrapped({
+    Wrapped<List<WebApiModulesSettingsOrderSettingsCancelReasonCancelReason>?>?
+    items,
+    Wrapped<int?>? pageNo,
+    Wrapped<int?>? pageSize,
+    Wrapped<int?>? totalItems,
+    Wrapped<String?>? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsCancelReasonCancelReasonLogic(
+      items: (items != null ? items.value : this.items),
+      pageNo: (pageNo != null ? pageNo.value : this.pageNo),
+      pageSize: (pageSize != null ? pageSize.value : this.pageSize),
+      totalItems: (totalItems != null ? totalItems.value : this.totalItems),
+      sort: (sort != null ? sort.value : this.sort),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsDiscountReasonDiscountReasonLogic {
   const FwStandardModelsFwQueryResponseWebApiModulesSettingsOrderSettingsDiscountReasonDiscountReasonLogic({
     this.items,
@@ -75414,6 +76190,134 @@ extension $FwStandardModelsFwQueryResponseWebApiModulesSettingsRepairSettingsRep
 }
 
 @JsonSerializable(explicitToJson: true)
+class FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic {
+  const FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic({
+    this.items,
+    this.pageNo,
+    this.pageSize,
+    this.totalItems,
+    this.sort,
+  });
+
+  factory FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogicFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogicToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogicToJson(
+        this,
+      );
+
+  @JsonKey(
+    name: 'Items',
+    includeIfNull: false,
+    defaultValue:
+        <WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog>[],
+  )
+  final List<WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog>?
+  items;
+  @JsonKey(name: 'PageNo', includeIfNull: false)
+  final int? pageNo;
+  @JsonKey(name: 'PageSize', includeIfNull: false)
+  final int? pageSize;
+  @JsonKey(name: 'TotalItems', includeIfNull: false)
+  final int? totalItems;
+  @JsonKey(name: 'Sort', includeIfNull: false)
+  final String? sort;
+  static const fromJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogicFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic) {
+      return false;
+    }
+    if (!(identical(other.items, items) ||
+        const DeepCollectionEquality().equals(other.items, items))) {
+      return false;
+    }
+    if (!(identical(other.pageNo, pageNo) ||
+        const DeepCollectionEquality().equals(other.pageNo, pageNo))) {
+      return false;
+    }
+    if (!(identical(other.pageSize, pageSize) ||
+        const DeepCollectionEquality().equals(other.pageSize, pageSize))) {
+      return false;
+    }
+    if (!(identical(other.totalItems, totalItems) ||
+        const DeepCollectionEquality().equals(other.totalItems, totalItems))) {
+      return false;
+    }
+    if (!(identical(other.sort, sort) ||
+        const DeepCollectionEquality().equals(other.sort, sort))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(items) ^
+      const DeepCollectionEquality().hash(pageNo) ^
+      const DeepCollectionEquality().hash(pageSize) ^
+      const DeepCollectionEquality().hash(totalItems) ^
+      const DeepCollectionEquality().hash(sort) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogicExtension
+    on
+        FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic {
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+  copyWith({
+    List<WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog>?
+    items,
+    int? pageNo,
+    int? pageSize,
+    int? totalItems,
+    String? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic(
+      items: items ?? this.items,
+      pageNo: pageNo ?? this.pageNo,
+      pageSize: pageSize ?? this.pageSize,
+      totalItems: totalItems ?? this.totalItems,
+      sort: sort ?? this.sort,
+    );
+  }
+
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic
+  copyWithWrapped({
+    Wrapped<
+      List<WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog>?
+    >?
+    items,
+    Wrapped<int?>? pageNo,
+    Wrapped<int?>? pageSize,
+    Wrapped<int?>? totalItems,
+    Wrapped<String?>? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogLogic(
+      items: (items != null ? items.value : this.items),
+      pageNo: (pageNo != null ? pageNo.value : this.pageNo),
+      pageSize: (pageSize != null ? pageSize.value : this.pageSize),
+      totalItems: (totalItems != null ? totalItems.value : this.totalItems),
+      sort: (sort != null ? sort.value : this.sort),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class FwStandardModelsFwQueryResponseWebApiModulesSettingsSetSettingsOpeningOpeningLogic {
   const FwStandardModelsFwQueryResponseWebApiModulesSettingsSetSettingsOpeningOpeningLogic({
     this.items,
@@ -77844,6 +78748,142 @@ extension $FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsPoA
     Wrapped<String?>? sort,
   }) {
     return FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsPoAccrualServiceSettingsPoAccrualServiceSettingsLogic(
+      items: (items != null ? items.value : this.items),
+      pageNo: (pageNo != null ? pageNo.value : this.pageNo),
+      pageSize: (pageSize != null ? pageSize.value : this.pageSize),
+      totalItems: (totalItems != null ? totalItems.value : this.totalItems),
+      sort: (sort != null ? sort.value : this.sort),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic {
+  const FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic({
+    this.items,
+    this.pageNo,
+    this.pageSize,
+    this.totalItems,
+    this.sort,
+  });
+
+  factory FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogicFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogicToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogicToJson(
+        this,
+      );
+
+  @JsonKey(
+    name: 'Items',
+    includeIfNull: false,
+    defaultValue:
+        <
+          WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+        >[],
+  )
+  final List<
+    WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+  >?
+  items;
+  @JsonKey(name: 'PageNo', includeIfNull: false)
+  final int? pageNo;
+  @JsonKey(name: 'PageSize', includeIfNull: false)
+  final int? pageSize;
+  @JsonKey(name: 'TotalItems', includeIfNull: false)
+  final int? totalItems;
+  @JsonKey(name: 'Sort', includeIfNull: false)
+  final String? sort;
+  static const fromJsonFactory =
+      _$FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogicFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic) {
+      return false;
+    }
+    if (!(identical(other.items, items) ||
+        const DeepCollectionEquality().equals(other.items, items))) {
+      return false;
+    }
+    if (!(identical(other.pageNo, pageNo) ||
+        const DeepCollectionEquality().equals(other.pageNo, pageNo))) {
+      return false;
+    }
+    if (!(identical(other.pageSize, pageSize) ||
+        const DeepCollectionEquality().equals(other.pageSize, pageSize))) {
+      return false;
+    }
+    if (!(identical(other.totalItems, totalItems) ||
+        const DeepCollectionEquality().equals(other.totalItems, totalItems))) {
+      return false;
+    }
+    if (!(identical(other.sort, sort) ||
+        const DeepCollectionEquality().equals(other.sort, sort))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(items) ^
+      const DeepCollectionEquality().hash(pageNo) ^
+      const DeepCollectionEquality().hash(pageSize) ^
+      const DeepCollectionEquality().hash(totalItems) ^
+      const DeepCollectionEquality().hash(sort) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogicExtension
+    on
+        FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic {
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+  copyWith({
+    List<
+      WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+    >?
+    items,
+    int? pageNo,
+    int? pageSize,
+    int? totalItems,
+    String? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic(
+      items: items ?? this.items,
+      pageNo: pageNo ?? this.pageNo,
+      pageSize: pageSize ?? this.pageSize,
+      totalItems: totalItems ?? this.totalItems,
+      sort: sort ?? this.sort,
+    );
+  }
+
+  FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic
+  copyWithWrapped({
+    Wrapped<
+      List<
+        WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+      >?
+    >?
+    items,
+    Wrapped<int?>? pageNo,
+    Wrapped<int?>? pageSize,
+    Wrapped<int?>? totalItems,
+    Wrapped<String?>? sort,
+  }) {
+    return FwStandardModelsFwQueryResponseWebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsLogic(
       items: (items != null ? items.value : this.items),
       pageNo: (pageNo != null ? pageNo.value : this.pageNo),
       pageSize: (pageSize != null ? pageSize.value : this.pageSize),
@@ -84186,6 +85226,96 @@ extension $FwStandardSqlServerTSpStatusResponseExtension
       status: (status != null ? status.value : this.status),
       success: (success != null ? success.value : this.success),
       msg: (msg != null ? msg.value : this.msg),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class FwStandardUtilitiesFwEmailUtilitySendEmailResponse {
+  const FwStandardUtilitiesFwEmailUtilitySendEmailResponse({
+    this.success,
+    this.statusCode,
+    this.statusMessage,
+  });
+
+  factory FwStandardUtilitiesFwEmailUtilitySendEmailResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => _$FwStandardUtilitiesFwEmailUtilitySendEmailResponseFromJson(json);
+
+  static const toJsonFactory =
+      _$FwStandardUtilitiesFwEmailUtilitySendEmailResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$FwStandardUtilitiesFwEmailUtilitySendEmailResponseToJson(this);
+
+  @JsonKey(name: 'Success', includeIfNull: false)
+  final bool? success;
+  @JsonKey(name: 'StatusCode', includeIfNull: false)
+  final String? statusCode;
+  @JsonKey(name: 'StatusMessage', includeIfNull: false)
+  final String? statusMessage;
+  static const fromJsonFactory =
+      _$FwStandardUtilitiesFwEmailUtilitySendEmailResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! FwStandardUtilitiesFwEmailUtilitySendEmailResponse) {
+      return false;
+    }
+    if (!(identical(other.success, success) ||
+        const DeepCollectionEquality().equals(other.success, success))) {
+      return false;
+    }
+    if (!(identical(other.statusCode, statusCode) ||
+        const DeepCollectionEquality().equals(other.statusCode, statusCode))) {
+      return false;
+    }
+    if (!(identical(other.statusMessage, statusMessage) ||
+        const DeepCollectionEquality().equals(
+          other.statusMessage,
+          statusMessage,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(success) ^
+      const DeepCollectionEquality().hash(statusCode) ^
+      const DeepCollectionEquality().hash(statusMessage) ^
+      runtimeType.hashCode;
+}
+
+extension $FwStandardUtilitiesFwEmailUtilitySendEmailResponseExtension
+    on FwStandardUtilitiesFwEmailUtilitySendEmailResponse {
+  FwStandardUtilitiesFwEmailUtilitySendEmailResponse copyWith({
+    bool? success,
+    String? statusCode,
+    String? statusMessage,
+  }) {
+    return FwStandardUtilitiesFwEmailUtilitySendEmailResponse(
+      success: success ?? this.success,
+      statusCode: statusCode ?? this.statusCode,
+      statusMessage: statusMessage ?? this.statusMessage,
+    );
+  }
+
+  FwStandardUtilitiesFwEmailUtilitySendEmailResponse copyWithWrapped({
+    Wrapped<bool?>? success,
+    Wrapped<String?>? statusCode,
+    Wrapped<String?>? statusMessage,
+  }) {
+    return FwStandardUtilitiesFwEmailUtilitySendEmailResponse(
+      success: (success != null ? success.value : this.success),
+      statusCode: (statusCode != null ? statusCode.value : this.statusCode),
+      statusMessage: (statusMessage != null
+          ? statusMessage.value
+          : this.statusMessage),
     );
   }
 }
@@ -123807,6 +124937,7 @@ class WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog {
   const WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog({
     this.storefrontCatalogId,
     this.description,
+    this.orderBy,
     this.rental,
     this.sales,
     this.integration,
@@ -123867,6 +124998,8 @@ class WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog {
   final String? storefrontCatalogId;
   @JsonKey(name: 'Description', includeIfNull: false)
   final String? description;
+  @JsonKey(name: 'OrderBy', includeIfNull: false)
+  final int? orderBy;
   @JsonKey(name: 'Rental', includeIfNull: false)
   final bool? rental;
   @JsonKey(name: 'Sales', includeIfNull: false)
@@ -123985,6 +125118,10 @@ class WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog {
           other.description,
           description,
         ))) {
+      return false;
+    }
+    if (!(identical(other.orderBy, orderBy) ||
+        const DeepCollectionEquality().equals(other.orderBy, orderBy))) {
       return false;
     }
     if (!(identical(other.rental, rental) ||
@@ -124244,6 +125381,7 @@ class WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog {
   int get hashCode =>
       const DeepCollectionEquality().hash(storefrontCatalogId) ^
       const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(orderBy) ^
       const DeepCollectionEquality().hash(rental) ^
       const DeepCollectionEquality().hash(sales) ^
       const DeepCollectionEquality().hash(integration) ^
@@ -124292,6 +125430,7 @@ extension $WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalogExte
   WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog copyWith({
     String? storefrontCatalogId,
     String? description,
+    int? orderBy,
     bool? rental,
     bool? sales,
     String? integration,
@@ -124336,6 +125475,7 @@ extension $WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalogExte
     return WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalog(
       storefrontCatalogId: storefrontCatalogId ?? this.storefrontCatalogId,
       description: description ?? this.description,
+      orderBy: orderBy ?? this.orderBy,
       rental: rental ?? this.rental,
       sales: sales ?? this.sales,
       integration: integration ?? this.integration,
@@ -124389,6 +125529,7 @@ extension $WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalogExte
   copyWithWrapped({
     Wrapped<String?>? storefrontCatalogId,
     Wrapped<String?>? description,
+    Wrapped<int?>? orderBy,
     Wrapped<bool?>? rental,
     Wrapped<bool?>? sales,
     Wrapped<String?>? integration,
@@ -124436,6 +125577,7 @@ extension $WebApiModulesSettingsInventorySettingsStorefrontStorefrontCatalogExte
           ? storefrontCatalogId.value
           : this.storefrontCatalogId),
       description: (description != null ? description.value : this.description),
+      orderBy: (orderBy != null ? orderBy.value : this.orderBy),
       rental: (rental != null ? rental.value : this.rental),
       sales: (sales != null ? sales.value : this.sales),
       integration: (integration != null ? integration.value : this.integration),
@@ -143157,6 +144299,376 @@ extension $WebApiModulesSettingsOrderSettingsActivityTypeActivityTypeExtension
       isWarehouseDispatch: (isWarehouseDispatch != null
           ? isWarehouseDispatch.value
           : this.isWarehouseDispatch),
+      inactive: (inactive != null ? inactive.value : this.inactive),
+      dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
+      auditNote: (auditNote != null ? auditNote.value : this.auditNote),
+      recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
+      urlIdentifier: (urlIdentifier != null
+          ? urlIdentifier.value
+          : this.urlIdentifier),
+      fields: (fields != null ? fields.value : this.fields),
+      custom: (custom != null ? custom.value : this.custom),
+      defaultFieldAttributes: (defaultFieldAttributes != null
+          ? defaultFieldAttributes.value
+          : this.defaultFieldAttributes),
+      original: (original != null ? original.value : this.original),
+      translation: (translation != null ? translation.value : this.translation),
+      hasImport: (hasImport != null ? hasImport.value : this.hasImport),
+      hasDocuments: (hasDocuments != null
+          ? hasDocuments.value
+          : this.hasDocuments),
+      createdByUserId: (createdByUserId != null
+          ? createdByUserId.value
+          : this.createdByUserId),
+      createdByUserName: (createdByUserName != null
+          ? createdByUserName.value
+          : this.createdByUserName),
+      createdDateTime: (createdDateTime != null
+          ? createdDateTime.value
+          : this.createdDateTime),
+      modifiedByUserId: (modifiedByUserId != null
+          ? modifiedByUserId.value
+          : this.modifiedByUserId),
+      modifiedByUserName: (modifiedByUserName != null
+          ? modifiedByUserName.value
+          : this.modifiedByUserName),
+      modifiedDateTime: (modifiedDateTime != null
+          ? modifiedDateTime.value
+          : this.modifiedDateTime),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesSettingsOrderSettingsCancelReasonCancelReason {
+  const WebApiModulesSettingsOrderSettingsCancelReasonCancelReason({
+    this.cancelReasonId,
+    this.cancelReason,
+    this.inactive,
+    this.dateStamp,
+    this.auditNote,
+    this.recordTitle,
+    this.urlIdentifier,
+    this.fields,
+    this.custom,
+    this.defaultFieldAttributes,
+    this.original,
+    this.translation,
+    this.hasImport,
+    this.hasDocuments,
+    this.createdByUserId,
+    this.createdByUserName,
+    this.createdDateTime,
+    this.modifiedByUserId,
+    this.modifiedByUserName,
+    this.modifiedDateTime,
+  });
+
+  factory WebApiModulesSettingsOrderSettingsCancelReasonCancelReason.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WebApiModulesSettingsOrderSettingsCancelReasonCancelReasonFromJson(
+    json,
+  );
+
+  static const toJsonFactory =
+      _$WebApiModulesSettingsOrderSettingsCancelReasonCancelReasonToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesSettingsOrderSettingsCancelReasonCancelReasonToJson(this);
+
+  @JsonKey(name: 'CancelReasonId', includeIfNull: false)
+  final String? cancelReasonId;
+  @JsonKey(name: 'CancelReason', includeIfNull: false)
+  final String? cancelReason;
+  @JsonKey(name: 'Inactive', includeIfNull: false)
+  final bool? inactive;
+  @JsonKey(name: 'DateStamp', includeIfNull: false)
+  final String? dateStamp;
+  @JsonKey(name: 'AuditNote', includeIfNull: false)
+  final String? auditNote;
+  @JsonKey(name: 'RecordTitle', includeIfNull: false)
+  final String? recordTitle;
+  @JsonKey(name: 'UrlIdentifier', includeIfNull: false)
+  final dynamic urlIdentifier;
+  @JsonKey(
+    name: '_Fields',
+    includeIfNull: false,
+    defaultValue: <FwStandardBusinessLogicFwBusinessLogicFieldDefinition>[],
+  )
+  final List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields;
+  @JsonKey(
+    name: '_Custom',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwCustomValue>[],
+  )
+  final List<FwStandardDataFwCustomValue>? custom;
+  @JsonKey(
+    name: '_DefaultFieldAttributes',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwDefaultAttribute>[],
+  )
+  final List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes;
+  @JsonKey(name: '_Original', includeIfNull: false)
+  final FwStandardBusinessLogicFwBusinessLogic? original;
+  @JsonKey(
+    name: '_Translation',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwTranslatedValue>[],
+  )
+  final List<FwStandardDataFwTranslatedValue>? translation;
+  @JsonKey(name: '_HasImport', includeIfNull: false)
+  final bool? hasImport;
+  @JsonKey(name: '_HasDocuments', includeIfNull: false)
+  final bool? hasDocuments;
+  @JsonKey(name: 'CreatedByUserId', includeIfNull: false)
+  final String? createdByUserId;
+  @JsonKey(name: 'CreatedByUserName', includeIfNull: false)
+  final String? createdByUserName;
+  @JsonKey(name: 'CreatedDateTime', includeIfNull: false)
+  final String? createdDateTime;
+  @JsonKey(name: 'ModifiedByUserId', includeIfNull: false)
+  final String? modifiedByUserId;
+  @JsonKey(name: 'ModifiedByUserName', includeIfNull: false)
+  final String? modifiedByUserName;
+  @JsonKey(name: 'ModifiedDateTime', includeIfNull: false)
+  final String? modifiedDateTime;
+  static const fromJsonFactory =
+      _$WebApiModulesSettingsOrderSettingsCancelReasonCancelReasonFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebApiModulesSettingsOrderSettingsCancelReasonCancelReason) {
+      return false;
+    }
+    if (!(identical(other.cancelReasonId, cancelReasonId) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReasonId,
+          cancelReasonId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.cancelReason, cancelReason) ||
+        const DeepCollectionEquality().equals(
+          other.cancelReason,
+          cancelReason,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.inactive, inactive) ||
+        const DeepCollectionEquality().equals(other.inactive, inactive))) {
+      return false;
+    }
+    if (!(identical(other.dateStamp, dateStamp) ||
+        const DeepCollectionEquality().equals(other.dateStamp, dateStamp))) {
+      return false;
+    }
+    if (!(identical(other.auditNote, auditNote) ||
+        const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
+      return false;
+    }
+    if (!(identical(other.recordTitle, recordTitle) ||
+        const DeepCollectionEquality().equals(
+          other.recordTitle,
+          recordTitle,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.urlIdentifier, urlIdentifier) ||
+        const DeepCollectionEquality().equals(
+          other.urlIdentifier,
+          urlIdentifier,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fields, fields) ||
+        const DeepCollectionEquality().equals(other.fields, fields))) {
+      return false;
+    }
+    if (!(identical(other.custom, custom) ||
+        const DeepCollectionEquality().equals(other.custom, custom))) {
+      return false;
+    }
+    if (!(identical(other.defaultFieldAttributes, defaultFieldAttributes) ||
+        const DeepCollectionEquality().equals(
+          other.defaultFieldAttributes,
+          defaultFieldAttributes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.original, original) ||
+        const DeepCollectionEquality().equals(other.original, original))) {
+      return false;
+    }
+    if (!(identical(other.translation, translation) ||
+        const DeepCollectionEquality().equals(
+          other.translation,
+          translation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.hasImport, hasImport) ||
+        const DeepCollectionEquality().equals(other.hasImport, hasImport))) {
+      return false;
+    }
+    if (!(identical(other.hasDocuments, hasDocuments) ||
+        const DeepCollectionEquality().equals(
+          other.hasDocuments,
+          hasDocuments,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserId, createdByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserId,
+          createdByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserName, createdByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserName,
+          createdByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdDateTime, createdDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.createdDateTime,
+          createdDateTime,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserId, modifiedByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserId,
+          modifiedByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserName, modifiedByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserName,
+          modifiedByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedDateTime, modifiedDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedDateTime,
+          modifiedDateTime,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(cancelReasonId) ^
+      const DeepCollectionEquality().hash(cancelReason) ^
+      const DeepCollectionEquality().hash(inactive) ^
+      const DeepCollectionEquality().hash(dateStamp) ^
+      const DeepCollectionEquality().hash(auditNote) ^
+      const DeepCollectionEquality().hash(recordTitle) ^
+      const DeepCollectionEquality().hash(urlIdentifier) ^
+      const DeepCollectionEquality().hash(fields) ^
+      const DeepCollectionEquality().hash(custom) ^
+      const DeepCollectionEquality().hash(defaultFieldAttributes) ^
+      const DeepCollectionEquality().hash(original) ^
+      const DeepCollectionEquality().hash(translation) ^
+      const DeepCollectionEquality().hash(hasImport) ^
+      const DeepCollectionEquality().hash(hasDocuments) ^
+      const DeepCollectionEquality().hash(createdByUserId) ^
+      const DeepCollectionEquality().hash(createdByUserName) ^
+      const DeepCollectionEquality().hash(createdDateTime) ^
+      const DeepCollectionEquality().hash(modifiedByUserId) ^
+      const DeepCollectionEquality().hash(modifiedByUserName) ^
+      const DeepCollectionEquality().hash(modifiedDateTime) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesSettingsOrderSettingsCancelReasonCancelReasonExtension
+    on WebApiModulesSettingsOrderSettingsCancelReasonCancelReason {
+  WebApiModulesSettingsOrderSettingsCancelReasonCancelReason copyWith({
+    String? cancelReasonId,
+    String? cancelReason,
+    bool? inactive,
+    String? dateStamp,
+    String? auditNote,
+    String? recordTitle,
+    dynamic urlIdentifier,
+    List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields,
+    List<FwStandardDataFwCustomValue>? custom,
+    List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes,
+    FwStandardBusinessLogicFwBusinessLogic? original,
+    List<FwStandardDataFwTranslatedValue>? translation,
+    bool? hasImport,
+    bool? hasDocuments,
+    String? createdByUserId,
+    String? createdByUserName,
+    String? createdDateTime,
+    String? modifiedByUserId,
+    String? modifiedByUserName,
+    String? modifiedDateTime,
+  }) {
+    return WebApiModulesSettingsOrderSettingsCancelReasonCancelReason(
+      cancelReasonId: cancelReasonId ?? this.cancelReasonId,
+      cancelReason: cancelReason ?? this.cancelReason,
+      inactive: inactive ?? this.inactive,
+      dateStamp: dateStamp ?? this.dateStamp,
+      auditNote: auditNote ?? this.auditNote,
+      recordTitle: recordTitle ?? this.recordTitle,
+      urlIdentifier: urlIdentifier ?? this.urlIdentifier,
+      fields: fields ?? this.fields,
+      custom: custom ?? this.custom,
+      defaultFieldAttributes:
+          defaultFieldAttributes ?? this.defaultFieldAttributes,
+      original: original ?? this.original,
+      translation: translation ?? this.translation,
+      hasImport: hasImport ?? this.hasImport,
+      hasDocuments: hasDocuments ?? this.hasDocuments,
+      createdByUserId: createdByUserId ?? this.createdByUserId,
+      createdByUserName: createdByUserName ?? this.createdByUserName,
+      createdDateTime: createdDateTime ?? this.createdDateTime,
+      modifiedByUserId: modifiedByUserId ?? this.modifiedByUserId,
+      modifiedByUserName: modifiedByUserName ?? this.modifiedByUserName,
+      modifiedDateTime: modifiedDateTime ?? this.modifiedDateTime,
+    );
+  }
+
+  WebApiModulesSettingsOrderSettingsCancelReasonCancelReason copyWithWrapped({
+    Wrapped<String?>? cancelReasonId,
+    Wrapped<String?>? cancelReason,
+    Wrapped<bool?>? inactive,
+    Wrapped<String?>? dateStamp,
+    Wrapped<String?>? auditNote,
+    Wrapped<String?>? recordTitle,
+    Wrapped<dynamic>? urlIdentifier,
+    Wrapped<List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>?>?
+    fields,
+    Wrapped<List<FwStandardDataFwCustomValue>?>? custom,
+    Wrapped<List<FwStandardDataFwDefaultAttribute>?>? defaultFieldAttributes,
+    Wrapped<FwStandardBusinessLogicFwBusinessLogic?>? original,
+    Wrapped<List<FwStandardDataFwTranslatedValue>?>? translation,
+    Wrapped<bool?>? hasImport,
+    Wrapped<bool?>? hasDocuments,
+    Wrapped<String?>? createdByUserId,
+    Wrapped<String?>? createdByUserName,
+    Wrapped<String?>? createdDateTime,
+    Wrapped<String?>? modifiedByUserId,
+    Wrapped<String?>? modifiedByUserName,
+    Wrapped<String?>? modifiedDateTime,
+  }) {
+    return WebApiModulesSettingsOrderSettingsCancelReasonCancelReason(
+      cancelReasonId: (cancelReasonId != null
+          ? cancelReasonId.value
+          : this.cancelReasonId),
+      cancelReason: (cancelReason != null
+          ? cancelReason.value
+          : this.cancelReason),
       inactive: (inactive != null ? inactive.value : this.inactive),
       dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
       auditNote: (auditNote != null ? auditNote.value : this.auditNote),
@@ -161959,6 +163471,401 @@ extension $WebApiModulesSettingsRepairSettingsRepairItemStatusRepairItemStatusEx
 }
 
 @JsonSerializable(explicitToJson: true)
+class WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog {
+  const WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog({
+    this.id,
+    this.serviceName,
+    this.serverName,
+    this.logDateTime,
+    this.logMessage,
+    this.dateStamp,
+    this.auditNote,
+    this.recordTitle,
+    this.urlIdentifier,
+    this.fields,
+    this.custom,
+    this.defaultFieldAttributes,
+    this.original,
+    this.translation,
+    this.hasImport,
+    this.hasDocuments,
+    this.createdByUserId,
+    this.createdByUserName,
+    this.createdDateTime,
+    this.modifiedByUserId,
+    this.modifiedByUserName,
+    this.modifiedDateTime,
+  });
+
+  factory WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogToJson(
+        this,
+      );
+
+  @JsonKey(name: 'Id', includeIfNull: false)
+  final int? id;
+  @JsonKey(name: 'ServiceName', includeIfNull: false)
+  final String? serviceName;
+  @JsonKey(name: 'ServerName', includeIfNull: false)
+  final String? serverName;
+  @JsonKey(name: 'LogDateTime', includeIfNull: false)
+  final DateTime? logDateTime;
+  @JsonKey(name: 'LogMessage', includeIfNull: false)
+  final String? logMessage;
+  @JsonKey(name: 'DateStamp', includeIfNull: false)
+  final String? dateStamp;
+  @JsonKey(name: 'AuditNote', includeIfNull: false)
+  final String? auditNote;
+  @JsonKey(name: 'RecordTitle', includeIfNull: false)
+  final String? recordTitle;
+  @JsonKey(name: 'UrlIdentifier', includeIfNull: false)
+  final dynamic urlIdentifier;
+  @JsonKey(
+    name: '_Fields',
+    includeIfNull: false,
+    defaultValue: <FwStandardBusinessLogicFwBusinessLogicFieldDefinition>[],
+  )
+  final List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields;
+  @JsonKey(
+    name: '_Custom',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwCustomValue>[],
+  )
+  final List<FwStandardDataFwCustomValue>? custom;
+  @JsonKey(
+    name: '_DefaultFieldAttributes',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwDefaultAttribute>[],
+  )
+  final List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes;
+  @JsonKey(name: '_Original', includeIfNull: false)
+  final FwStandardBusinessLogicFwBusinessLogic? original;
+  @JsonKey(
+    name: '_Translation',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwTranslatedValue>[],
+  )
+  final List<FwStandardDataFwTranslatedValue>? translation;
+  @JsonKey(name: '_HasImport', includeIfNull: false)
+  final bool? hasImport;
+  @JsonKey(name: '_HasDocuments', includeIfNull: false)
+  final bool? hasDocuments;
+  @JsonKey(name: 'CreatedByUserId', includeIfNull: false)
+  final String? createdByUserId;
+  @JsonKey(name: 'CreatedByUserName', includeIfNull: false)
+  final String? createdByUserName;
+  @JsonKey(name: 'CreatedDateTime', includeIfNull: false)
+  final String? createdDateTime;
+  @JsonKey(name: 'ModifiedByUserId', includeIfNull: false)
+  final String? modifiedByUserId;
+  @JsonKey(name: 'ModifiedByUserName', includeIfNull: false)
+  final String? modifiedByUserName;
+  @JsonKey(name: 'ModifiedDateTime', includeIfNull: false)
+  final String? modifiedDateTime;
+  static const fromJsonFactory =
+      _$WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog) {
+      return false;
+    }
+    if (!(identical(other.id, id) ||
+        const DeepCollectionEquality().equals(other.id, id))) {
+      return false;
+    }
+    if (!(identical(other.serviceName, serviceName) ||
+        const DeepCollectionEquality().equals(
+          other.serviceName,
+          serviceName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.serverName, serverName) ||
+        const DeepCollectionEquality().equals(other.serverName, serverName))) {
+      return false;
+    }
+    if (!(identical(other.logDateTime, logDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.logDateTime,
+          logDateTime,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.logMessage, logMessage) ||
+        const DeepCollectionEquality().equals(other.logMessage, logMessage))) {
+      return false;
+    }
+    if (!(identical(other.dateStamp, dateStamp) ||
+        const DeepCollectionEquality().equals(other.dateStamp, dateStamp))) {
+      return false;
+    }
+    if (!(identical(other.auditNote, auditNote) ||
+        const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
+      return false;
+    }
+    if (!(identical(other.recordTitle, recordTitle) ||
+        const DeepCollectionEquality().equals(
+          other.recordTitle,
+          recordTitle,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.urlIdentifier, urlIdentifier) ||
+        const DeepCollectionEquality().equals(
+          other.urlIdentifier,
+          urlIdentifier,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fields, fields) ||
+        const DeepCollectionEquality().equals(other.fields, fields))) {
+      return false;
+    }
+    if (!(identical(other.custom, custom) ||
+        const DeepCollectionEquality().equals(other.custom, custom))) {
+      return false;
+    }
+    if (!(identical(other.defaultFieldAttributes, defaultFieldAttributes) ||
+        const DeepCollectionEquality().equals(
+          other.defaultFieldAttributes,
+          defaultFieldAttributes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.original, original) ||
+        const DeepCollectionEquality().equals(other.original, original))) {
+      return false;
+    }
+    if (!(identical(other.translation, translation) ||
+        const DeepCollectionEquality().equals(
+          other.translation,
+          translation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.hasImport, hasImport) ||
+        const DeepCollectionEquality().equals(other.hasImport, hasImport))) {
+      return false;
+    }
+    if (!(identical(other.hasDocuments, hasDocuments) ||
+        const DeepCollectionEquality().equals(
+          other.hasDocuments,
+          hasDocuments,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserId, createdByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserId,
+          createdByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserName, createdByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserName,
+          createdByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdDateTime, createdDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.createdDateTime,
+          createdDateTime,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserId, modifiedByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserId,
+          modifiedByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserName, modifiedByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserName,
+          modifiedByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedDateTime, modifiedDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedDateTime,
+          modifiedDateTime,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(serviceName) ^
+      const DeepCollectionEquality().hash(serverName) ^
+      const DeepCollectionEquality().hash(logDateTime) ^
+      const DeepCollectionEquality().hash(logMessage) ^
+      const DeepCollectionEquality().hash(dateStamp) ^
+      const DeepCollectionEquality().hash(auditNote) ^
+      const DeepCollectionEquality().hash(recordTitle) ^
+      const DeepCollectionEquality().hash(urlIdentifier) ^
+      const DeepCollectionEquality().hash(fields) ^
+      const DeepCollectionEquality().hash(custom) ^
+      const DeepCollectionEquality().hash(defaultFieldAttributes) ^
+      const DeepCollectionEquality().hash(original) ^
+      const DeepCollectionEquality().hash(translation) ^
+      const DeepCollectionEquality().hash(hasImport) ^
+      const DeepCollectionEquality().hash(hasDocuments) ^
+      const DeepCollectionEquality().hash(createdByUserId) ^
+      const DeepCollectionEquality().hash(createdByUserName) ^
+      const DeepCollectionEquality().hash(createdDateTime) ^
+      const DeepCollectionEquality().hash(modifiedByUserId) ^
+      const DeepCollectionEquality().hash(modifiedByUserName) ^
+      const DeepCollectionEquality().hash(modifiedDateTime) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLogExtension
+    on WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog {
+  WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog copyWith({
+    int? id,
+    String? serviceName,
+    String? serverName,
+    DateTime? logDateTime,
+    String? logMessage,
+    String? dateStamp,
+    String? auditNote,
+    String? recordTitle,
+    dynamic urlIdentifier,
+    List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields,
+    List<FwStandardDataFwCustomValue>? custom,
+    List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes,
+    FwStandardBusinessLogicFwBusinessLogic? original,
+    List<FwStandardDataFwTranslatedValue>? translation,
+    bool? hasImport,
+    bool? hasDocuments,
+    String? createdByUserId,
+    String? createdByUserName,
+    String? createdDateTime,
+    String? modifiedByUserId,
+    String? modifiedByUserName,
+    String? modifiedDateTime,
+  }) {
+    return WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog(
+      id: id ?? this.id,
+      serviceName: serviceName ?? this.serviceName,
+      serverName: serverName ?? this.serverName,
+      logDateTime: logDateTime ?? this.logDateTime,
+      logMessage: logMessage ?? this.logMessage,
+      dateStamp: dateStamp ?? this.dateStamp,
+      auditNote: auditNote ?? this.auditNote,
+      recordTitle: recordTitle ?? this.recordTitle,
+      urlIdentifier: urlIdentifier ?? this.urlIdentifier,
+      fields: fields ?? this.fields,
+      custom: custom ?? this.custom,
+      defaultFieldAttributes:
+          defaultFieldAttributes ?? this.defaultFieldAttributes,
+      original: original ?? this.original,
+      translation: translation ?? this.translation,
+      hasImport: hasImport ?? this.hasImport,
+      hasDocuments: hasDocuments ?? this.hasDocuments,
+      createdByUserId: createdByUserId ?? this.createdByUserId,
+      createdByUserName: createdByUserName ?? this.createdByUserName,
+      createdDateTime: createdDateTime ?? this.createdDateTime,
+      modifiedByUserId: modifiedByUserId ?? this.modifiedByUserId,
+      modifiedByUserName: modifiedByUserName ?? this.modifiedByUserName,
+      modifiedDateTime: modifiedDateTime ?? this.modifiedDateTime,
+    );
+  }
+
+  WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog
+  copyWithWrapped({
+    Wrapped<int?>? id,
+    Wrapped<String?>? serviceName,
+    Wrapped<String?>? serverName,
+    Wrapped<DateTime?>? logDateTime,
+    Wrapped<String?>? logMessage,
+    Wrapped<String?>? dateStamp,
+    Wrapped<String?>? auditNote,
+    Wrapped<String?>? recordTitle,
+    Wrapped<dynamic>? urlIdentifier,
+    Wrapped<List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>?>?
+    fields,
+    Wrapped<List<FwStandardDataFwCustomValue>?>? custom,
+    Wrapped<List<FwStandardDataFwDefaultAttribute>?>? defaultFieldAttributes,
+    Wrapped<FwStandardBusinessLogicFwBusinessLogic?>? original,
+    Wrapped<List<FwStandardDataFwTranslatedValue>?>? translation,
+    Wrapped<bool?>? hasImport,
+    Wrapped<bool?>? hasDocuments,
+    Wrapped<String?>? createdByUserId,
+    Wrapped<String?>? createdByUserName,
+    Wrapped<String?>? createdDateTime,
+    Wrapped<String?>? modifiedByUserId,
+    Wrapped<String?>? modifiedByUserName,
+    Wrapped<String?>? modifiedDateTime,
+  }) {
+    return WebApiModulesSettingsS3ProcessingServiceLogS3ProcessingServiceLog(
+      id: (id != null ? id.value : this.id),
+      serviceName: (serviceName != null ? serviceName.value : this.serviceName),
+      serverName: (serverName != null ? serverName.value : this.serverName),
+      logDateTime: (logDateTime != null ? logDateTime.value : this.logDateTime),
+      logMessage: (logMessage != null ? logMessage.value : this.logMessage),
+      dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
+      auditNote: (auditNote != null ? auditNote.value : this.auditNote),
+      recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
+      urlIdentifier: (urlIdentifier != null
+          ? urlIdentifier.value
+          : this.urlIdentifier),
+      fields: (fields != null ? fields.value : this.fields),
+      custom: (custom != null ? custom.value : this.custom),
+      defaultFieldAttributes: (defaultFieldAttributes != null
+          ? defaultFieldAttributes.value
+          : this.defaultFieldAttributes),
+      original: (original != null ? original.value : this.original),
+      translation: (translation != null ? translation.value : this.translation),
+      hasImport: (hasImport != null ? hasImport.value : this.hasImport),
+      hasDocuments: (hasDocuments != null
+          ? hasDocuments.value
+          : this.hasDocuments),
+      createdByUserId: (createdByUserId != null
+          ? createdByUserId.value
+          : this.createdByUserId),
+      createdByUserName: (createdByUserName != null
+          ? createdByUserName.value
+          : this.createdByUserName),
+      createdDateTime: (createdDateTime != null
+          ? createdDateTime.value
+          : this.createdDateTime),
+      modifiedByUserId: (modifiedByUserId != null
+          ? modifiedByUserId.value
+          : this.modifiedByUserId),
+      modifiedByUserName: (modifiedByUserName != null
+          ? modifiedByUserName.value
+          : this.modifiedByUserName),
+      modifiedDateTime: (modifiedDateTime != null
+          ? modifiedDateTime.value
+          : this.modifiedDateTime),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesSettingsSetSettingsOpeningOpening {
   const WebApiModulesSettingsSetSettingsOpeningOpening({
     this.openingId,
@@ -170365,6 +172272,71 @@ extension $WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsExtensio
 }
 
 @JsonSerializable(explicitToJson: true)
+class WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest {
+  const WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest({
+    required this.recipient,
+  });
+
+  factory WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequestFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequestToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequestToJson(
+        this,
+      );
+
+  @JsonKey(name: 'Recipient', includeIfNull: false)
+  final String recipient;
+  static const fromJsonFactory =
+      _$WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequestFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest) {
+      return false;
+    }
+    if (!(identical(other.recipient, recipient) ||
+        const DeepCollectionEquality().equals(other.recipient, recipient))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(recipient) ^ runtimeType.hashCode;
+}
+
+extension $WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequestExtension
+    on
+        WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest {
+  WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest
+  copyWith({String? recipient}) {
+    return WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest(
+      recipient: recipient ?? this.recipient,
+    );
+  }
+
+  WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest
+  copyWithWrapped({Wrapped<String>? recipient}) {
+    return WebApiModulesSettingsSystemSettingsEmailSettingsEmailSettingsControllerSendTestEmailRequest(
+      recipient: (recipient != null ? recipient.value : this.recipient),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings {
   const WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings({
     this.inventorySettingsId,
@@ -170407,6 +172379,7 @@ class WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings {
     this.physicalInventoryRetiredReasonId,
     this.physicalInventoryRetiredReason,
     this.physicalInventoryDefaultCost,
+    this.purchaseUtilityDefaultCost,
     this.physicalInventoryAdjustmentReasonId,
     this.physicalInventoryAdjustmentReason,
     this.enableInventoryCertification,
@@ -170549,6 +172522,8 @@ class WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings {
   final String? physicalInventoryRetiredReason;
   @JsonKey(name: 'PhysicalInventoryDefaultCost', includeIfNull: false)
   final String? physicalInventoryDefaultCost;
+  @JsonKey(name: 'PurchaseUtilityDefaultCost', includeIfNull: false)
+  final String? purchaseUtilityDefaultCost;
   @JsonKey(name: 'PhysicalInventoryAdjustmentReasonId', includeIfNull: false)
   final String? physicalInventoryAdjustmentReasonId;
   @JsonKey(name: 'PhysicalInventoryAdjustmentReason', includeIfNull: false)
@@ -170966,6 +172941,16 @@ class WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings {
       return false;
     }
     if (!(identical(
+          other.purchaseUtilityDefaultCost,
+          purchaseUtilityDefaultCost,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.purchaseUtilityDefaultCost,
+          purchaseUtilityDefaultCost,
+        ))) {
+      return false;
+    }
+    if (!(identical(
           other.physicalInventoryAdjustmentReasonId,
           physicalInventoryAdjustmentReasonId,
         ) ||
@@ -171248,6 +173233,7 @@ class WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings {
       const DeepCollectionEquality().hash(physicalInventoryRetiredReasonId) ^
       const DeepCollectionEquality().hash(physicalInventoryRetiredReason) ^
       const DeepCollectionEquality().hash(physicalInventoryDefaultCost) ^
+      const DeepCollectionEquality().hash(purchaseUtilityDefaultCost) ^
       const DeepCollectionEquality().hash(physicalInventoryAdjustmentReasonId) ^
       const DeepCollectionEquality().hash(physicalInventoryAdjustmentReason) ^
       const DeepCollectionEquality().hash(enableInventoryCertification) ^
@@ -171328,6 +173314,7 @@ extension $WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings
     String? physicalInventoryRetiredReasonId,
     String? physicalInventoryRetiredReason,
     String? physicalInventoryDefaultCost,
+    String? purchaseUtilityDefaultCost,
     String? physicalInventoryAdjustmentReasonId,
     String? physicalInventoryAdjustmentReason,
     bool? enableInventoryCertification,
@@ -171442,6 +173429,8 @@ extension $WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings
           physicalInventoryRetiredReason ?? this.physicalInventoryRetiredReason,
       physicalInventoryDefaultCost:
           physicalInventoryDefaultCost ?? this.physicalInventoryDefaultCost,
+      purchaseUtilityDefaultCost:
+          purchaseUtilityDefaultCost ?? this.purchaseUtilityDefaultCost,
       physicalInventoryAdjustmentReasonId:
           physicalInventoryAdjustmentReasonId ??
           this.physicalInventoryAdjustmentReasonId,
@@ -171532,6 +173521,7 @@ extension $WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings
     Wrapped<String?>? physicalInventoryRetiredReasonId,
     Wrapped<String?>? physicalInventoryRetiredReason,
     Wrapped<String?>? physicalInventoryDefaultCost,
+    Wrapped<String?>? purchaseUtilityDefaultCost,
     Wrapped<String?>? physicalInventoryAdjustmentReasonId,
     Wrapped<String?>? physicalInventoryAdjustmentReason,
     Wrapped<bool?>? enableInventoryCertification,
@@ -171681,6 +173671,9 @@ extension $WebApiModulesSettingsSystemSettingsInventorySettingsInventorySettings
       physicalInventoryDefaultCost: (physicalInventoryDefaultCost != null
           ? physicalInventoryDefaultCost.value
           : this.physicalInventoryDefaultCost),
+      purchaseUtilityDefaultCost: (purchaseUtilityDefaultCost != null
+          ? purchaseUtilityDefaultCost.value
+          : this.purchaseUtilityDefaultCost),
       physicalInventoryAdjustmentReasonId:
           (physicalInventoryAdjustmentReasonId != null
           ? physicalInventoryAdjustmentReasonId.value
@@ -172591,6 +174584,370 @@ extension $WebApiModulesSettingsSystemSettingsPoAccrualServiceSettingsPoAccrualS
 }
 
 @JsonSerializable(explicitToJson: true)
+class WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings {
+  const WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings({
+    this.controlId,
+    this.s3ProcessingServiceSettings,
+    this.dateStamp,
+    this.auditNote,
+    this.recordTitle,
+    this.urlIdentifier,
+    this.fields,
+    this.custom,
+    this.defaultFieldAttributes,
+    this.original,
+    this.translation,
+    this.hasImport,
+    this.hasDocuments,
+    this.createdByUserId,
+    this.createdByUserName,
+    this.createdDateTime,
+    this.modifiedByUserId,
+    this.modifiedByUserName,
+    this.modifiedDateTime,
+  });
+
+  factory WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsToJson(
+        this,
+      );
+
+  @JsonKey(name: 'ControlId', includeIfNull: false)
+  final String? controlId;
+  @JsonKey(name: 'S3ProcessingServiceSettings', includeIfNull: false)
+  final String? s3ProcessingServiceSettings;
+  @JsonKey(name: 'DateStamp', includeIfNull: false)
+  final String? dateStamp;
+  @JsonKey(name: 'AuditNote', includeIfNull: false)
+  final String? auditNote;
+  @JsonKey(name: 'RecordTitle', includeIfNull: false)
+  final String? recordTitle;
+  @JsonKey(name: 'UrlIdentifier', includeIfNull: false)
+  final dynamic urlIdentifier;
+  @JsonKey(
+    name: '_Fields',
+    includeIfNull: false,
+    defaultValue: <FwStandardBusinessLogicFwBusinessLogicFieldDefinition>[],
+  )
+  final List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields;
+  @JsonKey(
+    name: '_Custom',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwCustomValue>[],
+  )
+  final List<FwStandardDataFwCustomValue>? custom;
+  @JsonKey(
+    name: '_DefaultFieldAttributes',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwDefaultAttribute>[],
+  )
+  final List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes;
+  @JsonKey(name: '_Original', includeIfNull: false)
+  final FwStandardBusinessLogicFwBusinessLogic? original;
+  @JsonKey(
+    name: '_Translation',
+    includeIfNull: false,
+    defaultValue: <FwStandardDataFwTranslatedValue>[],
+  )
+  final List<FwStandardDataFwTranslatedValue>? translation;
+  @JsonKey(name: '_HasImport', includeIfNull: false)
+  final bool? hasImport;
+  @JsonKey(name: '_HasDocuments', includeIfNull: false)
+  final bool? hasDocuments;
+  @JsonKey(name: 'CreatedByUserId', includeIfNull: false)
+  final String? createdByUserId;
+  @JsonKey(name: 'CreatedByUserName', includeIfNull: false)
+  final String? createdByUserName;
+  @JsonKey(name: 'CreatedDateTime', includeIfNull: false)
+  final String? createdDateTime;
+  @JsonKey(name: 'ModifiedByUserId', includeIfNull: false)
+  final String? modifiedByUserId;
+  @JsonKey(name: 'ModifiedByUserName', includeIfNull: false)
+  final String? modifiedByUserName;
+  @JsonKey(name: 'ModifiedDateTime', includeIfNull: false)
+  final String? modifiedDateTime;
+  static const fromJsonFactory =
+      _$WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings) {
+      return false;
+    }
+    if (!(identical(other.controlId, controlId) ||
+        const DeepCollectionEquality().equals(other.controlId, controlId))) {
+      return false;
+    }
+    if (!(identical(
+          other.s3ProcessingServiceSettings,
+          s3ProcessingServiceSettings,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.s3ProcessingServiceSettings,
+          s3ProcessingServiceSettings,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.dateStamp, dateStamp) ||
+        const DeepCollectionEquality().equals(other.dateStamp, dateStamp))) {
+      return false;
+    }
+    if (!(identical(other.auditNote, auditNote) ||
+        const DeepCollectionEquality().equals(other.auditNote, auditNote))) {
+      return false;
+    }
+    if (!(identical(other.recordTitle, recordTitle) ||
+        const DeepCollectionEquality().equals(
+          other.recordTitle,
+          recordTitle,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.urlIdentifier, urlIdentifier) ||
+        const DeepCollectionEquality().equals(
+          other.urlIdentifier,
+          urlIdentifier,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.fields, fields) ||
+        const DeepCollectionEquality().equals(other.fields, fields))) {
+      return false;
+    }
+    if (!(identical(other.custom, custom) ||
+        const DeepCollectionEquality().equals(other.custom, custom))) {
+      return false;
+    }
+    if (!(identical(other.defaultFieldAttributes, defaultFieldAttributes) ||
+        const DeepCollectionEquality().equals(
+          other.defaultFieldAttributes,
+          defaultFieldAttributes,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.original, original) ||
+        const DeepCollectionEquality().equals(other.original, original))) {
+      return false;
+    }
+    if (!(identical(other.translation, translation) ||
+        const DeepCollectionEquality().equals(
+          other.translation,
+          translation,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.hasImport, hasImport) ||
+        const DeepCollectionEquality().equals(other.hasImport, hasImport))) {
+      return false;
+    }
+    if (!(identical(other.hasDocuments, hasDocuments) ||
+        const DeepCollectionEquality().equals(
+          other.hasDocuments,
+          hasDocuments,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserId, createdByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserId,
+          createdByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdByUserName, createdByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.createdByUserName,
+          createdByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.createdDateTime, createdDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.createdDateTime,
+          createdDateTime,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserId, modifiedByUserId) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserId,
+          modifiedByUserId,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedByUserName, modifiedByUserName) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedByUserName,
+          modifiedByUserName,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.modifiedDateTime, modifiedDateTime) ||
+        const DeepCollectionEquality().equals(
+          other.modifiedDateTime,
+          modifiedDateTime,
+        ))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(controlId) ^
+      const DeepCollectionEquality().hash(s3ProcessingServiceSettings) ^
+      const DeepCollectionEquality().hash(dateStamp) ^
+      const DeepCollectionEquality().hash(auditNote) ^
+      const DeepCollectionEquality().hash(recordTitle) ^
+      const DeepCollectionEquality().hash(urlIdentifier) ^
+      const DeepCollectionEquality().hash(fields) ^
+      const DeepCollectionEquality().hash(custom) ^
+      const DeepCollectionEquality().hash(defaultFieldAttributes) ^
+      const DeepCollectionEquality().hash(original) ^
+      const DeepCollectionEquality().hash(translation) ^
+      const DeepCollectionEquality().hash(hasImport) ^
+      const DeepCollectionEquality().hash(hasDocuments) ^
+      const DeepCollectionEquality().hash(createdByUserId) ^
+      const DeepCollectionEquality().hash(createdByUserName) ^
+      const DeepCollectionEquality().hash(createdDateTime) ^
+      const DeepCollectionEquality().hash(modifiedByUserId) ^
+      const DeepCollectionEquality().hash(modifiedByUserName) ^
+      const DeepCollectionEquality().hash(modifiedDateTime) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettingsExtension
+    on
+        WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings {
+  WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+  copyWith({
+    String? controlId,
+    String? s3ProcessingServiceSettings,
+    String? dateStamp,
+    String? auditNote,
+    String? recordTitle,
+    dynamic urlIdentifier,
+    List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>? fields,
+    List<FwStandardDataFwCustomValue>? custom,
+    List<FwStandardDataFwDefaultAttribute>? defaultFieldAttributes,
+    FwStandardBusinessLogicFwBusinessLogic? original,
+    List<FwStandardDataFwTranslatedValue>? translation,
+    bool? hasImport,
+    bool? hasDocuments,
+    String? createdByUserId,
+    String? createdByUserName,
+    String? createdDateTime,
+    String? modifiedByUserId,
+    String? modifiedByUserName,
+    String? modifiedDateTime,
+  }) {
+    return WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings(
+      controlId: controlId ?? this.controlId,
+      s3ProcessingServiceSettings:
+          s3ProcessingServiceSettings ?? this.s3ProcessingServiceSettings,
+      dateStamp: dateStamp ?? this.dateStamp,
+      auditNote: auditNote ?? this.auditNote,
+      recordTitle: recordTitle ?? this.recordTitle,
+      urlIdentifier: urlIdentifier ?? this.urlIdentifier,
+      fields: fields ?? this.fields,
+      custom: custom ?? this.custom,
+      defaultFieldAttributes:
+          defaultFieldAttributes ?? this.defaultFieldAttributes,
+      original: original ?? this.original,
+      translation: translation ?? this.translation,
+      hasImport: hasImport ?? this.hasImport,
+      hasDocuments: hasDocuments ?? this.hasDocuments,
+      createdByUserId: createdByUserId ?? this.createdByUserId,
+      createdByUserName: createdByUserName ?? this.createdByUserName,
+      createdDateTime: createdDateTime ?? this.createdDateTime,
+      modifiedByUserId: modifiedByUserId ?? this.modifiedByUserId,
+      modifiedByUserName: modifiedByUserName ?? this.modifiedByUserName,
+      modifiedDateTime: modifiedDateTime ?? this.modifiedDateTime,
+    );
+  }
+
+  WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings
+  copyWithWrapped({
+    Wrapped<String?>? controlId,
+    Wrapped<String?>? s3ProcessingServiceSettings,
+    Wrapped<String?>? dateStamp,
+    Wrapped<String?>? auditNote,
+    Wrapped<String?>? recordTitle,
+    Wrapped<dynamic>? urlIdentifier,
+    Wrapped<List<FwStandardBusinessLogicFwBusinessLogicFieldDefinition>?>?
+    fields,
+    Wrapped<List<FwStandardDataFwCustomValue>?>? custom,
+    Wrapped<List<FwStandardDataFwDefaultAttribute>?>? defaultFieldAttributes,
+    Wrapped<FwStandardBusinessLogicFwBusinessLogic?>? original,
+    Wrapped<List<FwStandardDataFwTranslatedValue>?>? translation,
+    Wrapped<bool?>? hasImport,
+    Wrapped<bool?>? hasDocuments,
+    Wrapped<String?>? createdByUserId,
+    Wrapped<String?>? createdByUserName,
+    Wrapped<String?>? createdDateTime,
+    Wrapped<String?>? modifiedByUserId,
+    Wrapped<String?>? modifiedByUserName,
+    Wrapped<String?>? modifiedDateTime,
+  }) {
+    return WebApiModulesSettingsSystemSettingsS3ProcessingServiceSettingsS3ProcessingServiceSettings(
+      controlId: (controlId != null ? controlId.value : this.controlId),
+      s3ProcessingServiceSettings: (s3ProcessingServiceSettings != null
+          ? s3ProcessingServiceSettings.value
+          : this.s3ProcessingServiceSettings),
+      dateStamp: (dateStamp != null ? dateStamp.value : this.dateStamp),
+      auditNote: (auditNote != null ? auditNote.value : this.auditNote),
+      recordTitle: (recordTitle != null ? recordTitle.value : this.recordTitle),
+      urlIdentifier: (urlIdentifier != null
+          ? urlIdentifier.value
+          : this.urlIdentifier),
+      fields: (fields != null ? fields.value : this.fields),
+      custom: (custom != null ? custom.value : this.custom),
+      defaultFieldAttributes: (defaultFieldAttributes != null
+          ? defaultFieldAttributes.value
+          : this.defaultFieldAttributes),
+      original: (original != null ? original.value : this.original),
+      translation: (translation != null ? translation.value : this.translation),
+      hasImport: (hasImport != null ? hasImport.value : this.hasImport),
+      hasDocuments: (hasDocuments != null
+          ? hasDocuments.value
+          : this.hasDocuments),
+      createdByUserId: (createdByUserId != null
+          ? createdByUserId.value
+          : this.createdByUserId),
+      createdByUserName: (createdByUserName != null
+          ? createdByUserName.value
+          : this.createdByUserName),
+      createdDateTime: (createdDateTime != null
+          ? createdDateTime.value
+          : this.createdDateTime),
+      modifiedByUserId: (modifiedByUserId != null
+          ? modifiedByUserId.value
+          : this.modifiedByUserId),
+      modifiedByUserName: (modifiedByUserName != null
+          ? modifiedByUserName.value
+          : this.modifiedByUserName),
+      modifiedDateTime: (modifiedDateTime != null
+          ? modifiedDateTime.value
+          : this.modifiedDateTime),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
   const WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings({
     this.systemSettingsId,
@@ -172601,6 +174958,7 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
     this.enableReceipts,
     this.enableVendorInvoice,
     this.autoCreateInternalVendorInvoices,
+    this.includeInternalPurchaseOrderCost,
     this.closePoReminingInvoiceAmount,
     this.enableBetaUpdates,
     this.enableQaUpdates,
@@ -172630,6 +174988,7 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
     this.deleteDataHealthDays,
     this.allCaps,
     this.enableQuikLocate,
+    this.defaultQuikLocateRegionWarehouses,
     this.enableOrderItemViews,
     this.quikSearchDontUpdateBottomLine,
     this.hasInternalVendors,
@@ -172704,6 +175063,8 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
   final bool? enableVendorInvoice;
   @JsonKey(name: 'AutoCreateInternalVendorInvoices', includeIfNull: false)
   final bool? autoCreateInternalVendorInvoices;
+  @JsonKey(name: 'IncludeInternalPurchaseOrderCost', includeIfNull: false)
+  final bool? includeInternalPurchaseOrderCost;
   @JsonKey(name: 'ClosePoReminingInvoiceAmount', includeIfNull: false)
   final double? closePoReminingInvoiceAmount;
   @JsonKey(name: 'EnableBetaUpdates', includeIfNull: false)
@@ -172771,6 +175132,8 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
   final bool? allCaps;
   @JsonKey(name: 'EnableQuikLocate', includeIfNull: false)
   final bool? enableQuikLocate;
+  @JsonKey(name: 'DefaultQuikLocateRegionWarehouses', includeIfNull: false)
+  final bool? defaultQuikLocateRegionWarehouses;
   @JsonKey(name: 'EnableOrderItemViews', includeIfNull: false)
   final bool? enableOrderItemViews;
   @JsonKey(name: 'QuikSearchDontUpdateBottomLine', includeIfNull: false)
@@ -172946,6 +175309,16 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
         const DeepCollectionEquality().equals(
           other.autoCreateInternalVendorInvoices,
           autoCreateInternalVendorInvoices,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.includeInternalPurchaseOrderCost,
+          includeInternalPurchaseOrderCost,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.includeInternalPurchaseOrderCost,
+          includeInternalPurchaseOrderCost,
         ))) {
       return false;
     }
@@ -173197,6 +175570,16 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
         const DeepCollectionEquality().equals(
           other.enableQuikLocate,
           enableQuikLocate,
+        ))) {
+      return false;
+    }
+    if (!(identical(
+          other.defaultQuikLocateRegionWarehouses,
+          defaultQuikLocateRegionWarehouses,
+        ) ||
+        const DeepCollectionEquality().equals(
+          other.defaultQuikLocateRegionWarehouses,
+          defaultQuikLocateRegionWarehouses,
         ))) {
       return false;
     }
@@ -173501,6 +175884,7 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
       const DeepCollectionEquality().hash(enableReceipts) ^
       const DeepCollectionEquality().hash(enableVendorInvoice) ^
       const DeepCollectionEquality().hash(autoCreateInternalVendorInvoices) ^
+      const DeepCollectionEquality().hash(includeInternalPurchaseOrderCost) ^
       const DeepCollectionEquality().hash(closePoReminingInvoiceAmount) ^
       const DeepCollectionEquality().hash(enableBetaUpdates) ^
       const DeepCollectionEquality().hash(enableQaUpdates) ^
@@ -173542,6 +175926,7 @@ class WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettings {
       const DeepCollectionEquality().hash(deleteDataHealthDays) ^
       const DeepCollectionEquality().hash(allCaps) ^
       const DeepCollectionEquality().hash(enableQuikLocate) ^
+      const DeepCollectionEquality().hash(defaultQuikLocateRegionWarehouses) ^
       const DeepCollectionEquality().hash(enableOrderItemViews) ^
       const DeepCollectionEquality().hash(quikSearchDontUpdateBottomLine) ^
       const DeepCollectionEquality().hash(hasInternalVendors) ^
@@ -173598,6 +175983,7 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
     bool? enableReceipts,
     bool? enableVendorInvoice,
     bool? autoCreateInternalVendorInvoices,
+    bool? includeInternalPurchaseOrderCost,
     double? closePoReminingInvoiceAmount,
     bool? enableBetaUpdates,
     bool? enableQaUpdates,
@@ -173627,6 +176013,7 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
     int? deleteDataHealthDays,
     bool? allCaps,
     bool? enableQuikLocate,
+    bool? defaultQuikLocateRegionWarehouses,
     bool? enableOrderItemViews,
     bool? quikSearchDontUpdateBottomLine,
     bool? hasInternalVendors,
@@ -173685,6 +176072,9 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
       autoCreateInternalVendorInvoices:
           autoCreateInternalVendorInvoices ??
           this.autoCreateInternalVendorInvoices,
+      includeInternalPurchaseOrderCost:
+          includeInternalPurchaseOrderCost ??
+          this.includeInternalPurchaseOrderCost,
       closePoReminingInvoiceAmount:
           closePoReminingInvoiceAmount ?? this.closePoReminingInvoiceAmount,
       enableBetaUpdates: enableBetaUpdates ?? this.enableBetaUpdates,
@@ -173744,6 +176134,9 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
       deleteDataHealthDays: deleteDataHealthDays ?? this.deleteDataHealthDays,
       allCaps: allCaps ?? this.allCaps,
       enableQuikLocate: enableQuikLocate ?? this.enableQuikLocate,
+      defaultQuikLocateRegionWarehouses:
+          defaultQuikLocateRegionWarehouses ??
+          this.defaultQuikLocateRegionWarehouses,
       enableOrderItemViews: enableOrderItemViews ?? this.enableOrderItemViews,
       quikSearchDontUpdateBottomLine:
           quikSearchDontUpdateBottomLine ?? this.quikSearchDontUpdateBottomLine,
@@ -173809,6 +176202,7 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
     Wrapped<bool?>? enableReceipts,
     Wrapped<bool?>? enableVendorInvoice,
     Wrapped<bool?>? autoCreateInternalVendorInvoices,
+    Wrapped<bool?>? includeInternalPurchaseOrderCost,
     Wrapped<double?>? closePoReminingInvoiceAmount,
     Wrapped<bool?>? enableBetaUpdates,
     Wrapped<bool?>? enableQaUpdates,
@@ -173838,6 +176232,7 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
     Wrapped<int?>? deleteDataHealthDays,
     Wrapped<bool?>? allCaps,
     Wrapped<bool?>? enableQuikLocate,
+    Wrapped<bool?>? defaultQuikLocateRegionWarehouses,
     Wrapped<bool?>? enableOrderItemViews,
     Wrapped<bool?>? quikSearchDontUpdateBottomLine,
     Wrapped<bool?>? hasInternalVendors,
@@ -173908,6 +176303,10 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
           (autoCreateInternalVendorInvoices != null
           ? autoCreateInternalVendorInvoices.value
           : this.autoCreateInternalVendorInvoices),
+      includeInternalPurchaseOrderCost:
+          (includeInternalPurchaseOrderCost != null
+          ? includeInternalPurchaseOrderCost.value
+          : this.includeInternalPurchaseOrderCost),
       closePoReminingInvoiceAmount: (closePoReminingInvoiceAmount != null
           ? closePoReminingInvoiceAmount.value
           : this.closePoReminingInvoiceAmount),
@@ -174004,6 +176403,10 @@ extension $WebApiModulesSettingsSystemSettingsSystemSettingsSystemSettingsExtens
       enableQuikLocate: (enableQuikLocate != null
           ? enableQuikLocate.value
           : this.enableQuikLocate),
+      defaultQuikLocateRegionWarehouses:
+          (defaultQuikLocateRegionWarehouses != null
+          ? defaultQuikLocateRegionWarehouses.value
+          : this.defaultQuikLocateRegionWarehouses),
       enableOrderItemViews: (enableOrderItemViews != null
           ? enableOrderItemViews.value
           : this.enableOrderItemViews),

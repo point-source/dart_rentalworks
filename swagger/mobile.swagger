@@ -197,51 +197,6 @@
         }
       }
     },
-    "/fwutility/serverutcdatetime": {
-      "get": {
-        "tags": [
-          "FwUtility"
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Controllers.GetServerUtcDateTimeResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/mobile": {
       "post": {
         "tags": [
@@ -1726,7 +1681,7 @@
         ],
         "parameters": [
           {
-            "name": "OrderId",
+            "name": "orderid",
             "in": "path",
             "required": true,
             "schema": {
@@ -1734,7 +1689,7 @@
             }
           },
           {
-            "name": "ContractId",
+            "name": "contractid",
             "in": "query",
             "schema": {
               "type": "string"
@@ -1747,7 +1702,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "boolean"
+                  "$ref": "#/components/schemas/WebApi.Modules.Mobile.Staging.Dto.AllowCreateContractForOrderResponseDto"
                 }
               }
             }
@@ -2145,16 +2100,6 @@
             "type": "string"
           }
         }
-      },
-      "FwCore.Controllers.GetServerUtcDateTimeResponse": {
-        "type": "object",
-        "properties": {
-          "ServerUtcDateTime": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "additionalProperties": false
       },
       "FwStandard.BusinessLogic.FwBusinessLogic": {
         "type": "object",
@@ -4613,6 +4558,23 @@
             "items": {
               "$ref": "#/components/schemas/WebApi.Modules.Mobile.Staging.Dto.ShippingCaseStagedItemModelDto"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Modules.Mobile.Staging.Dto.AllowCreateContractForOrderResponseDto": {
+        "type": "object",
+        "properties": {
+          "AllowCreateContract": {
+            "type": "boolean"
+          },
+          "ReasonCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "Reason": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false

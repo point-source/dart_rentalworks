@@ -27,21 +27,6 @@ _$FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResultToJson(
   instance,
 ) => <String, dynamic>{'downloadUrl': ?instance.downloadUrl};
 
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
-
 FwStandardBusinessLogicFwBusinessLogic
 _$FwStandardBusinessLogicFwBusinessLogicFromJson(
   Map<String, dynamic> json,
@@ -7852,6 +7837,18 @@ Map<String, dynamic> _$WebApiModulesAgentDealNoteDealNoteToJson(
   'ModifiedDateTime': ?instance.modifiedDateTime,
 };
 
+WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest
+_$WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequestFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest(
+  lossAndDamageOrderId: json['LossAndDamageOrderId'] as String,
+);
+
+Map<String, dynamic>
+_$WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequestToJson(
+  WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest instance,
+) => <String, dynamic>{'LossAndDamageOrderId': instance.lossAndDamageOrderId};
+
 WebApiModulesAgentLossAndDamageCompleteLossAndDamageSessionRequest
 _$WebApiModulesAgentLossAndDamageCompleteLossAndDamageSessionRequestFromJson(
   Map<String, dynamic> json,
@@ -7888,6 +7885,25 @@ _$WebApiModulesAgentLossAndDamageCompleteLossAndDamageSessionResponseToJson(
   'msg': ?instance.msg,
 };
 
+WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairErrorFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError(
+  repairId: json['RepairId'] as String?,
+  repairNumber: json['RepairNumber'] as String?,
+  msg: json['msg'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairErrorToJson(
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError
+  instance,
+) => <String, dynamic>{
+  'RepairId': ?instance.repairId,
+  'RepairNumber': ?instance.repairNumber,
+  'msg': ?instance.msg,
+};
+
 WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse
 _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponseFromJson(
   Map<String, dynamic> json,
@@ -7911,6 +7927,88 @@ _$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponseToJso
   'success': ?instance.success,
   'msg': ?instance.msg,
   'Order': ?instance.order?.toJson(),
+};
+
+WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummaryFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary(
+  orderId: json['OrderId'] as String?,
+  orderNumber: json['OrderNumber'] as String?,
+  orderDescription: json['OrderDescription'] as String?,
+  dealId: json['DealId'] as String?,
+  deal: json['Deal'] as String?,
+  repairIds:
+      (json['RepairIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummaryToJson(
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary instance,
+) => <String, dynamic>{
+  'OrderId': ?instance.orderId,
+  'OrderNumber': ?instance.orderNumber,
+  'OrderDescription': ?instance.orderDescription,
+  'DealId': ?instance.dealId,
+  'Deal': ?instance.deal,
+  'RepairIds': ?instance.repairIds,
+};
+
+WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequestFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest(
+  repairIds:
+      (json['RepairIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequestToJson(
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest
+  instance,
+) => <String, dynamic>{'RepairIds': instance.repairIds};
+
+WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponseFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse(
+  status: (json['status'] as num?)?.toInt(),
+  success: json['success'] as bool?,
+  msg: json['msg'] as String?,
+  orders:
+      (json['Orders'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderSummary.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  errors:
+      (json['Errors'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairError.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponseToJson(
+  WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+  instance,
+) => <String, dynamic>{
+  'status': ?instance.status,
+  'success': ?instance.success,
+  'msg': ?instance.msg,
+  'Orders': ?instance.orders?.map((e) => e.toJson()).toList(),
+  'Errors': ?instance.errors?.map((e) => e.toJson()).toList(),
 };
 
 WebApiModulesAgentLossAndDamageRetireLossAndDamageItemRequest
@@ -8094,6 +8192,21 @@ Map<String, dynamic> _$WebApiModulesAgentOrderApplyTemplateResponseToJson(
   'status': ?instance.status,
   'success': ?instance.success,
   'msg': ?instance.msg,
+};
+
+WebApiModulesAgentOrderCancelQuoteOrderRequest
+_$WebApiModulesAgentOrderCancelQuoteOrderRequestFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesAgentOrderCancelQuoteOrderRequest(
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReasonNote: json['CancelReasonNote'] as String?,
+);
+
+Map<String, dynamic> _$WebApiModulesAgentOrderCancelQuoteOrderRequestToJson(
+  WebApiModulesAgentOrderCancelQuoteOrderRequest instance,
+) => <String, dynamic>{
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReasonNote': ?instance.cancelReasonNote,
 };
 
 WebApiModulesAgentOrderCancelUncancelQuoteResponse
@@ -8751,6 +8864,9 @@ _$WebApiModulesAgentOrderGetOrderResponseFromJson(
   totalTax: (json['TotalTax'] as num?)?.toDouble(),
   noCharge: json['NoCharge'] as bool?,
   noChargeReason: json['NoChargeReason'] as String?,
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReason: json['CancelReason'] as String?,
+  cancelReasonNote: json['CancelReasonNote'] as String?,
   printIssuedToAddressFrom: json['PrintIssuedToAddressFrom'] as String?,
   issuedToName: json['IssuedToName'] as String?,
   issuedToAttention: json['IssuedToAttention'] as String?,
@@ -9374,6 +9490,9 @@ Map<String, dynamic> _$WebApiModulesAgentOrderGetOrderResponseToJson(
   'TotalTax': ?instance.totalTax,
   'NoCharge': ?instance.noCharge,
   'NoChargeReason': ?instance.noChargeReason,
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReason': ?instance.cancelReason,
+  'CancelReasonNote': ?instance.cancelReasonNote,
   'PrintIssuedToAddressFrom': ?instance.printIssuedToAddressFrom,
   'IssuedToName': ?instance.issuedToName,
   'IssuedToAttention': ?instance.issuedToAttention,
@@ -10099,6 +10218,9 @@ WebApiModulesAgentOrderOrder _$WebApiModulesAgentOrderOrderFromJson(
   totalTax: (json['TotalTax'] as num?)?.toDouble(),
   noCharge: json['NoCharge'] as bool?,
   noChargeReason: json['NoChargeReason'] as String?,
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReason: json['CancelReason'] as String?,
+  cancelReasonNote: json['CancelReasonNote'] as String?,
   printIssuedToAddressFrom: json['PrintIssuedToAddressFrom'] as String?,
   issuedToName: json['IssuedToName'] as String?,
   issuedToAttention: json['IssuedToAttention'] as String?,
@@ -10713,6 +10835,9 @@ Map<String, dynamic> _$WebApiModulesAgentOrderOrderToJson(
   'TotalTax': ?instance.totalTax,
   'NoCharge': ?instance.noCharge,
   'NoChargeReason': ?instance.noChargeReason,
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReason': ?instance.cancelReason,
+  'CancelReasonNote': ?instance.cancelReasonNote,
   'PrintIssuedToAddressFrom': ?instance.printIssuedToAddressFrom,
   'IssuedToName': ?instance.issuedToName,
   'IssuedToAttention': ?instance.issuedToAttention,
@@ -11270,6 +11395,9 @@ WebApiModulesAgentOrderOrderBase _$WebApiModulesAgentOrderOrderBaseFromJson(
   totalTax: (json['TotalTax'] as num?)?.toDouble(),
   noCharge: json['NoCharge'] as bool?,
   noChargeReason: json['NoChargeReason'] as String?,
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReason: json['CancelReason'] as String?,
+  cancelReasonNote: json['CancelReasonNote'] as String?,
   printIssuedToAddressFrom: json['PrintIssuedToAddressFrom'] as String?,
   issuedToName: json['IssuedToName'] as String?,
   issuedToAttention: json['IssuedToAttention'] as String?,
@@ -11872,6 +12000,9 @@ Map<String, dynamic> _$WebApiModulesAgentOrderOrderBaseToJson(
   'TotalTax': ?instance.totalTax,
   'NoCharge': ?instance.noCharge,
   'NoChargeReason': ?instance.noChargeReason,
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReason': ?instance.cancelReason,
+  'CancelReasonNote': ?instance.cancelReasonNote,
   'PrintIssuedToAddressFrom': ?instance.printIssuedToAddressFrom,
   'IssuedToName': ?instance.issuedToName,
   'IssuedToAttention': ?instance.issuedToAttention,
@@ -13920,6 +14051,7 @@ WebApiModulesAgentOrderItemOrderItemDefaultRequest
 _$WebApiModulesAgentOrderItemOrderItemDefaultRequestFromJson(
   Map<String, dynamic> json,
 ) => WebApiModulesAgentOrderItemOrderItemDefaultRequest(
+  order: json['Order'],
   inventoryId: json['InventoryId'] as String?,
   classification: json['Classification'] as String?,
   recType: json['RecType'] as String?,
@@ -13957,6 +14089,7 @@ _$WebApiModulesAgentOrderItemOrderItemDefaultRequestFromJson(
 Map<String, dynamic> _$WebApiModulesAgentOrderItemOrderItemDefaultRequestToJson(
   WebApiModulesAgentOrderItemOrderItemDefaultRequest instance,
 ) => <String, dynamic>{
+  'Order': ?instance.order,
   'InventoryId': ?instance.inventoryId,
   'Classification': ?instance.classification,
   'RecType': ?instance.recType,
@@ -19542,6 +19675,9 @@ WebApiModulesAgentQuoteQuote _$WebApiModulesAgentQuoteQuoteFromJson(
   totalTax: (json['TotalTax'] as num?)?.toDouble(),
   noCharge: json['NoCharge'] as bool?,
   noChargeReason: json['NoChargeReason'] as String?,
+  cancelReasonId: json['CancelReasonId'] as String?,
+  cancelReason: json['CancelReason'] as String?,
+  cancelReasonNote: json['CancelReasonNote'] as String?,
   printIssuedToAddressFrom: json['PrintIssuedToAddressFrom'] as String?,
   issuedToName: json['IssuedToName'] as String?,
   issuedToAttention: json['IssuedToAttention'] as String?,
@@ -20151,6 +20287,9 @@ Map<String, dynamic> _$WebApiModulesAgentQuoteQuoteToJson(
   'TotalTax': ?instance.totalTax,
   'NoCharge': ?instance.noCharge,
   'NoChargeReason': ?instance.noChargeReason,
+  'CancelReasonId': ?instance.cancelReasonId,
+  'CancelReason': ?instance.cancelReason,
+  'CancelReasonNote': ?instance.cancelReasonNote,
   'PrintIssuedToAddressFrom': ?instance.printIssuedToAddressFrom,
   'IssuedToName': ?instance.issuedToName,
   'IssuedToAttention': ?instance.issuedToAttention,
@@ -20804,6 +20943,7 @@ _$WebApiModulesAgentScheduleBarCodeReservationEventFromJson(
   resource: json['resource'] as String?,
   orderId: json['orderId'] as String?,
   orderNumber: json['orderNumber'] as String?,
+  orderType: json['orderType'] as String?,
   rentalItemId: json['rentalItemId'] as String?,
   orderItemId: json['orderItemId'] as String?,
   barCode: json['barCode'] as String?,
@@ -20851,6 +20991,7 @@ Map<String, dynamic> _$WebApiModulesAgentScheduleBarCodeReservationEventToJson(
   'resource': ?instance.resource,
   'orderId': ?instance.orderId,
   'orderNumber': ?instance.orderNumber,
+  'orderType': ?instance.orderType,
   'rentalItemId': ?instance.rentalItemId,
   'orderItemId': ?instance.orderItemId,
   'barCode': ?instance.barCode,
@@ -21993,6 +22134,19 @@ WebApiModulesBillingBillingBilling _$WebApiModulesBillingBillingBillingFromJson(
   outsideSalesRepresentative: json['OutsideSalesRepresentative'] as String?,
   projectNumber: json['ProjectNumber'] as String?,
   projectDescription: json['ProjectDescription'] as String?,
+  taxOption: json['TaxOption'] as String?,
+  tax: (json['Tax'] as num?)?.toDouble(),
+  rentalTax: (json['RentalTax'] as num?)?.toDouble(),
+  salesTax: (json['SalesTax'] as num?)?.toDouble(),
+  rentalSaleTax: (json['RentalSaleTax'] as num?)?.toDouble(),
+  laborTax: (json['LaborTax'] as num?)?.toDouble(),
+  miscTax: (json['MiscTax'] as num?)?.toDouble(),
+  outDeliveryToAddress1: json['OutDeliveryToAddress1'] as String?,
+  outDeliveryToAddress2: json['OutDeliveryToAddress2'] as String?,
+  outDeliveryToCity: json['OutDeliveryToCity'] as String?,
+  outDeliveryToState: json['OutDeliveryToState'] as String?,
+  outDeliveryToZipCode: json['OutDeliveryToZipCode'] as String?,
+  outDeliveryToCountry: json['OutDeliveryToCountry'] as String?,
   orderNumberColor: json['OrderNumberColor'] as String?,
   descriptionColor: json['DescriptionColor'] as String?,
   billingStopDateColor: json['BillingStopDateColor'] as String?,
@@ -22131,6 +22285,19 @@ Map<String, dynamic> _$WebApiModulesBillingBillingBillingToJson(
   'OutsideSalesRepresentative': ?instance.outsideSalesRepresentative,
   'ProjectNumber': ?instance.projectNumber,
   'ProjectDescription': ?instance.projectDescription,
+  'TaxOption': ?instance.taxOption,
+  'Tax': ?instance.tax,
+  'RentalTax': ?instance.rentalTax,
+  'SalesTax': ?instance.salesTax,
+  'RentalSaleTax': ?instance.rentalSaleTax,
+  'LaborTax': ?instance.laborTax,
+  'MiscTax': ?instance.miscTax,
+  'OutDeliveryToAddress1': ?instance.outDeliveryToAddress1,
+  'OutDeliveryToAddress2': ?instance.outDeliveryToAddress2,
+  'OutDeliveryToCity': ?instance.outDeliveryToCity,
+  'OutDeliveryToState': ?instance.outDeliveryToState,
+  'OutDeliveryToZipCode': ?instance.outDeliveryToZipCode,
+  'OutDeliveryToCountry': ?instance.outDeliveryToCountry,
   'OrderNumberColor': ?instance.orderNumberColor,
   'DescriptionColor': ?instance.descriptionColor,
   'BillingStopDateColor': ?instance.billingStopDateColor,
@@ -23075,6 +23242,7 @@ WebApiModulesBillingInvoiceInvoice _$WebApiModulesBillingInvoiceInvoiceFromJson(
   status: json['Status'] as String?,
   statusDate: json['StatusDate'] as String?,
   isNoCharge: json['IsNoCharge'] as bool?,
+  isDepositInvoice: json['IsDepositInvoice'] as bool?,
   isAdjusted: json['IsAdjusted'] as bool?,
   isBilledHiatus: json['IsBilledHiatus'] as bool?,
   episodeNumber: (json['EpisodeNumber'] as num?)?.toInt(),
@@ -23305,6 +23473,7 @@ Map<String, dynamic> _$WebApiModulesBillingInvoiceInvoiceToJson(
   'Status': ?instance.status,
   'StatusDate': ?instance.statusDate,
   'IsNoCharge': ?instance.isNoCharge,
+  'IsDepositInvoice': ?instance.isDepositInvoice,
   'IsAdjusted': ?instance.isAdjusted,
   'IsBilledHiatus': ?instance.isBilledHiatus,
   'EpisodeNumber': ?instance.episodeNumber,
@@ -23489,6 +23658,8 @@ _$WebApiModulesBillingInvoiceInvoiceReceiptFromJson(
   invoiceOrderDescription: json['InvoiceOrderDescription'] as String?,
   amount: (json['Amount'] as num?)?.toDouble(),
   appliedPaymentTypeFee: (json['AppliedPaymentTypeFee'] as num?)?.toDouble(),
+  depletingDepositId: json['DepletingDepositId'] as String?,
+  isDepositInvoice: json['IsDepositInvoice'] as bool?,
   feePercent: (json['FeePercent'] as num?)?.toDouble(),
   remaining: (json['Remaining'] as num?)?.toDouble(),
   appliedById: json['AppliedById'] as String?,
@@ -23580,6 +23751,8 @@ Map<String, dynamic> _$WebApiModulesBillingInvoiceInvoiceReceiptToJson(
   'InvoiceOrderDescription': ?instance.invoiceOrderDescription,
   'Amount': ?instance.amount,
   'AppliedPaymentTypeFee': ?instance.appliedPaymentTypeFee,
+  'DepletingDepositId': ?instance.depletingDepositId,
+  'IsDepositInvoice': ?instance.isDepositInvoice,
   'FeePercent': ?instance.feePercent,
   'Remaining': ?instance.remaining,
   'AppliedById': ?instance.appliedById,
@@ -25277,6 +25450,8 @@ _$WebApiModulesBillingReceiptInvoiceReceiptInvoiceFromJson(
   currencyId: json['CurrencyId'] as String?,
   currencyCode: json['CurrencyCode'] as String?,
   currencySymbol: json['CurrencySymbol'] as String?,
+  isDepositInvoice: json['IsDepositInvoice'] as bool?,
+  depletingDepositId: json['DepletingDepositId'] as String?,
   auditNote: json['AuditNote'] as String?,
   recordTitle: json['RecordTitle'] as String?,
   urlIdentifier: json['UrlIdentifier'],
@@ -25359,6 +25534,8 @@ Map<String, dynamic> _$WebApiModulesBillingReceiptInvoiceReceiptInvoiceToJson(
   'CurrencyId': ?instance.currencyId,
   'CurrencyCode': ?instance.currencyCode,
   'CurrencySymbol': ?instance.currencySymbol,
+  'IsDepositInvoice': ?instance.isDepositInvoice,
+  'DepletingDepositId': ?instance.depletingDepositId,
   'AuditNote': ?instance.auditNote,
   'RecordTitle': ?instance.recordTitle,
   'UrlIdentifier': ?instance.urlIdentifier,
@@ -26654,6 +26831,7 @@ _$WebApiModulesCompanyCompanyTaxOptionCompanyTaxOptionFromJson(
   companyId: json['CompanyId'] as String?,
   locationId: json['LocationId'] as String?,
   location: json['Location'] as String?,
+  locationOrderBy: (json['LocationOrderBy'] as num?)?.toInt(),
   taxOptionId: json['TaxOptionId'] as String?,
   taxOption: json['TaxOption'] as String?,
   taxCountry: json['TaxCountry'] as String?,
@@ -26738,6 +26916,7 @@ _$WebApiModulesCompanyCompanyTaxOptionCompanyTaxOptionToJson(
   'CompanyId': ?instance.companyId,
   'LocationId': ?instance.locationId,
   'Location': ?instance.location,
+  'LocationOrderBy': ?instance.locationOrderBy,
   'TaxOptionId': ?instance.taxOptionId,
   'TaxOption': ?instance.taxOption,
   'TaxCountry': ?instance.taxCountry,
@@ -27030,6 +27209,198 @@ Map<String, dynamic> _$WebApiModulesContainersContainerContainerToJson(
   'ModifiedByUserId': ?instance.modifiedByUserId,
   'ModifiedByUserName': ?instance.modifiedByUserName,
   'ModifiedDateTime': ?instance.modifiedDateTime,
+};
+
+WebApiModulesContainersContainerContractContainerContractDocument
+_$WebApiModulesContainersContainerContractContainerContractDocumentFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesContainersContainerContractContainerContractDocument(
+  contractId: json['ContractId'] as String?,
+  copying: json['copying'] as bool?,
+  documentId: json['DocumentId'] as String?,
+  documentTypeId: json['DocumentTypeId'] as String?,
+  uniqueId1: json['UniqueId1'] as String?,
+  uniqueId2: json['UniqueId2'] as String?,
+  uniqueId1Int: (json['UniqueId1Int'] as num?)?.toInt(),
+  description: json['Description'] as String?,
+  inputByUsersId: json['InputByUsersId'] as String?,
+  attachDate: json['AttachDate'] as String?,
+  attachTime: json['AttachTime'] as String?,
+  attachToEmail: json['AttachToEmail'] as bool?,
+  inactive: json['Inactive'] as bool?,
+  dateStamp: json['DateStamp'] as String?,
+  extension: json['Extension'] as String?,
+  fileExtension: json['FileExtension'] as String?,
+  documentType: json['DocumentType'] as String?,
+  inputBy: json['InputBy'] as String?,
+  hasImage: json['HasImage'] as bool?,
+  hasFile: json['HasFile'] as bool?,
+  imageDocumentCount: (json['ImageDocumentCount'] as num?)?.toInt(),
+  fileIsModified: json['FileIsModified'] as bool?,
+  fileDataUrl: json['FileDataUrl'] as String?,
+  filePath: json['FilePath'] as String?,
+  auditNote: json['AuditNote'] as String?,
+  recordTitle: json['RecordTitle'] as String?,
+  urlIdentifier: json['UrlIdentifier'],
+  fields:
+      (json['_Fields'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardBusinessLogicFwBusinessLogicFieldDefinition.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  custom:
+      (json['_Custom'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardDataFwCustomValue.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      [],
+  defaultFieldAttributes:
+      (json['_DefaultFieldAttributes'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwDefaultAttribute.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  original: json['_Original'] == null
+      ? null
+      : FwStandardBusinessLogicFwBusinessLogic.fromJson(
+          json['_Original'] as Map<String, dynamic>,
+        ),
+  translation:
+      (json['_Translation'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwTranslatedValue.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  hasImport: json['_HasImport'] as bool?,
+  hasDocuments: json['_HasDocuments'] as bool?,
+  createdByUserId: json['CreatedByUserId'] as String?,
+  createdByUserName: json['CreatedByUserName'] as String?,
+  createdDateTime: json['CreatedDateTime'] as String?,
+  modifiedByUserId: json['ModifiedByUserId'] as String?,
+  modifiedByUserName: json['ModifiedByUserName'] as String?,
+  modifiedDateTime: json['ModifiedDateTime'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesContainersContainerContractContainerContractDocumentToJson(
+  WebApiModulesContainersContainerContractContainerContractDocument instance,
+) => <String, dynamic>{
+  'ContractId': ?instance.contractId,
+  'copying': ?instance.copying,
+  'DocumentId': ?instance.documentId,
+  'DocumentTypeId': ?instance.documentTypeId,
+  'UniqueId1': ?instance.uniqueId1,
+  'UniqueId2': ?instance.uniqueId2,
+  'UniqueId1Int': ?instance.uniqueId1Int,
+  'Description': ?instance.description,
+  'InputByUsersId': ?instance.inputByUsersId,
+  'AttachDate': ?instance.attachDate,
+  'AttachTime': ?instance.attachTime,
+  'AttachToEmail': ?instance.attachToEmail,
+  'Inactive': ?instance.inactive,
+  'DateStamp': ?instance.dateStamp,
+  'Extension': ?instance.extension,
+  'FileExtension': ?instance.fileExtension,
+  'DocumentType': ?instance.documentType,
+  'InputBy': ?instance.inputBy,
+  'HasImage': ?instance.hasImage,
+  'HasFile': ?instance.hasFile,
+  'ImageDocumentCount': ?instance.imageDocumentCount,
+  'FileIsModified': ?instance.fileIsModified,
+  'FileDataUrl': ?instance.fileDataUrl,
+  'FilePath': ?instance.filePath,
+  'AuditNote': ?instance.auditNote,
+  'RecordTitle': ?instance.recordTitle,
+  'UrlIdentifier': ?instance.urlIdentifier,
+  '_Fields': ?instance.fields?.map((e) => e.toJson()).toList(),
+  '_Custom': ?instance.custom?.map((e) => e.toJson()).toList(),
+  '_DefaultFieldAttributes': ?instance.defaultFieldAttributes
+      ?.map((e) => e.toJson())
+      .toList(),
+  '_Original': ?instance.original?.toJson(),
+  '_Translation': ?instance.translation?.map((e) => e.toJson()).toList(),
+  '_HasImport': ?instance.hasImport,
+  '_HasDocuments': ?instance.hasDocuments,
+  'CreatedByUserId': ?instance.createdByUserId,
+  'CreatedByUserName': ?instance.createdByUserName,
+  'CreatedDateTime': ?instance.createdDateTime,
+  'ModifiedByUserId': ?instance.modifiedByUserId,
+  'ModifiedByUserName': ?instance.modifiedByUserName,
+  'ModifiedDateTime': ?instance.modifiedDateTime,
+};
+
+WebApiModulesContainersContainerContractContainerContractDocumentPostRequest
+_$WebApiModulesContainersContainerContractContainerContractDocumentPostRequestFromJson(
+  Map<String, dynamic> json,
+) =>
+    WebApiModulesContainersContainerContractContainerContractDocumentPostRequest(
+      contractId: json['ContractId'] as String?,
+      documentTypeId: json['DocumentTypeId'] as String?,
+      description: json['Description'] as String?,
+      attachToEmail: json['AttachToEmail'] as bool?,
+      inactive: json['Inactive'] as bool?,
+      fileIsModified: json['FileIsModified'] as bool?,
+      fileDataUrl: json['FileDataUrl'] as String?,
+      filePath: json['FilePath'] as String?,
+    );
+
+Map<String, dynamic>
+_$WebApiModulesContainersContainerContractContainerContractDocumentPostRequestToJson(
+  WebApiModulesContainersContainerContractContainerContractDocumentPostRequest
+  instance,
+) => <String, dynamic>{
+  'ContractId': ?instance.contractId,
+  'DocumentTypeId': ?instance.documentTypeId,
+  'Description': ?instance.description,
+  'AttachToEmail': ?instance.attachToEmail,
+  'Inactive': ?instance.inactive,
+  'FileIsModified': ?instance.fileIsModified,
+  'FileDataUrl': ?instance.fileDataUrl,
+  'FilePath': ?instance.filePath,
+};
+
+WebApiModulesContainersContainerContractContainerContractDocumentPutRequest
+_$WebApiModulesContainersContainerContractContainerContractDocumentPutRequestFromJson(
+  Map<String, dynamic> json,
+) =>
+    WebApiModulesContainersContainerContractContainerContractDocumentPutRequest(
+      contractId: json['ContractId'] as String?,
+      documentId: json['DocumentId'] as String?,
+      documentTypeId: json['DocumentTypeId'] as String?,
+      description: json['Description'] as String?,
+      attachToEmail: json['AttachToEmail'] as bool?,
+      inactive: json['Inactive'] as bool?,
+      fileIsModified: json['FileIsModified'] as bool?,
+      fileDataUrl: json['FileDataUrl'] as String?,
+      filePath: json['FilePath'] as String?,
+    );
+
+Map<String, dynamic>
+_$WebApiModulesContainersContainerContractContainerContractDocumentPutRequestToJson(
+  WebApiModulesContainersContainerContractContainerContractDocumentPutRequest
+  instance,
+) => <String, dynamic>{
+  'ContractId': ?instance.contractId,
+  'DocumentId': ?instance.documentId,
+  'DocumentTypeId': ?instance.documentTypeId,
+  'Description': ?instance.description,
+  'AttachToEmail': ?instance.attachToEmail,
+  'Inactive': ?instance.inactive,
+  'FileIsModified': ?instance.fileIsModified,
+  'FileDataUrl': ?instance.fileDataUrl,
+  'FilePath': ?instance.filePath,
 };
 
 WebApiModulesHomeActiveLinkPurchaseOrderApprovalActiveLinkPurchaseOrderApprovalResponse
@@ -40592,6 +40963,77 @@ _$WebApiModulesInventoryRepairKissFlowUpdateRepairOrderTransferRequestToJson(
   'TransferNumber': ?instance.transferNumber,
 };
 
+WebApiModulesInventoryRepairMassRetireRepairItemError
+_$WebApiModulesInventoryRepairMassRetireRepairItemErrorFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesInventoryRepairMassRetireRepairItemError(
+  repairId: json['RepairId'] as String?,
+  repairNumber: json['RepairNumber'] as String?,
+  msg: json['msg'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesInventoryRepairMassRetireRepairItemErrorToJson(
+  WebApiModulesInventoryRepairMassRetireRepairItemError instance,
+) => <String, dynamic>{
+  'RepairId': ?instance.repairId,
+  'RepairNumber': ?instance.repairNumber,
+  'msg': ?instance.msg,
+};
+
+WebApiModulesInventoryRepairMassRetireRepairItemsRequest
+_$WebApiModulesInventoryRepairMassRetireRepairItemsRequestFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesInventoryRepairMassRetireRepairItemsRequest(
+  repairIds:
+      (json['RepairIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  retiredReasonId: json['RetiredReasonId'] as String,
+  notes: json['Notes'] as String?,
+  completeRepair: json['CompleteRepair'] as bool?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesInventoryRepairMassRetireRepairItemsRequestToJson(
+  WebApiModulesInventoryRepairMassRetireRepairItemsRequest instance,
+) => <String, dynamic>{
+  'RepairIds': instance.repairIds,
+  'RetiredReasonId': instance.retiredReasonId,
+  'Notes': ?instance.notes,
+  'CompleteRepair': ?instance.completeRepair,
+};
+
+WebApiModulesInventoryRepairMassRetireRepairItemsResponse
+_$WebApiModulesInventoryRepairMassRetireRepairItemsResponseFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesInventoryRepairMassRetireRepairItemsResponse(
+  status: (json['status'] as num?)?.toInt(),
+  success: json['success'] as bool?,
+  msg: json['msg'] as String?,
+  retiredCount: (json['RetiredCount'] as num?)?.toInt(),
+  errors:
+      (json['Errors'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WebApiModulesInventoryRepairMassRetireRepairItemError.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$WebApiModulesInventoryRepairMassRetireRepairItemsResponseToJson(
+  WebApiModulesInventoryRepairMassRetireRepairItemsResponse instance,
+) => <String, dynamic>{
+  'status': ?instance.status,
+  'success': ?instance.success,
+  'msg': ?instance.msg,
+  'RetiredCount': ?instance.retiredCount,
+  'Errors': ?instance.errors?.map((e) => e.toJson()).toList(),
+};
+
 WebApiModulesInventoryRepairRepair _$WebApiModulesInventoryRepairRepairFromJson(
   Map<String, dynamic> json,
 ) => WebApiModulesInventoryRepairRepair(
@@ -48634,194 +49076,6 @@ _$WebApiModulesWarehouseContractCancelContractRequestToJson(
   WebApiModulesWarehouseContractCancelContractRequest instance,
 ) => <String, dynamic>{'ContractId': ?instance.contractId};
 
-WebApiModulesWarehouseContractContainerContractDocument
-_$WebApiModulesWarehouseContractContainerContractDocumentFromJson(
-  Map<String, dynamic> json,
-) => WebApiModulesWarehouseContractContainerContractDocument(
-  contractId: json['ContractId'] as String?,
-  copying: json['copying'] as bool?,
-  documentId: json['DocumentId'] as String?,
-  documentTypeId: json['DocumentTypeId'] as String?,
-  uniqueId1: json['UniqueId1'] as String?,
-  uniqueId2: json['UniqueId2'] as String?,
-  uniqueId1Int: (json['UniqueId1Int'] as num?)?.toInt(),
-  description: json['Description'] as String?,
-  inputByUsersId: json['InputByUsersId'] as String?,
-  attachDate: json['AttachDate'] as String?,
-  attachTime: json['AttachTime'] as String?,
-  attachToEmail: json['AttachToEmail'] as bool?,
-  inactive: json['Inactive'] as bool?,
-  dateStamp: json['DateStamp'] as String?,
-  extension: json['Extension'] as String?,
-  fileExtension: json['FileExtension'] as String?,
-  documentType: json['DocumentType'] as String?,
-  inputBy: json['InputBy'] as String?,
-  hasImage: json['HasImage'] as bool?,
-  hasFile: json['HasFile'] as bool?,
-  imageDocumentCount: (json['ImageDocumentCount'] as num?)?.toInt(),
-  fileIsModified: json['FileIsModified'] as bool?,
-  fileDataUrl: json['FileDataUrl'] as String?,
-  filePath: json['FilePath'] as String?,
-  auditNote: json['AuditNote'] as String?,
-  recordTitle: json['RecordTitle'] as String?,
-  urlIdentifier: json['UrlIdentifier'],
-  fields:
-      (json['_Fields'] as List<dynamic>?)
-          ?.map(
-            (e) =>
-                FwStandardBusinessLogicFwBusinessLogicFieldDefinition.fromJson(
-                  e as Map<String, dynamic>,
-                ),
-          )
-          .toList() ??
-      [],
-  custom:
-      (json['_Custom'] as List<dynamic>?)
-          ?.map(
-            (e) =>
-                FwStandardDataFwCustomValue.fromJson(e as Map<String, dynamic>),
-          )
-          .toList() ??
-      [],
-  defaultFieldAttributes:
-      (json['_DefaultFieldAttributes'] as List<dynamic>?)
-          ?.map(
-            (e) => FwStandardDataFwDefaultAttribute.fromJson(
-              e as Map<String, dynamic>,
-            ),
-          )
-          .toList() ??
-      [],
-  original: json['_Original'] == null
-      ? null
-      : FwStandardBusinessLogicFwBusinessLogic.fromJson(
-          json['_Original'] as Map<String, dynamic>,
-        ),
-  translation:
-      (json['_Translation'] as List<dynamic>?)
-          ?.map(
-            (e) => FwStandardDataFwTranslatedValue.fromJson(
-              e as Map<String, dynamic>,
-            ),
-          )
-          .toList() ??
-      [],
-  hasImport: json['_HasImport'] as bool?,
-  hasDocuments: json['_HasDocuments'] as bool?,
-  createdByUserId: json['CreatedByUserId'] as String?,
-  createdByUserName: json['CreatedByUserName'] as String?,
-  createdDateTime: json['CreatedDateTime'] as String?,
-  modifiedByUserId: json['ModifiedByUserId'] as String?,
-  modifiedByUserName: json['ModifiedByUserName'] as String?,
-  modifiedDateTime: json['ModifiedDateTime'] as String?,
-);
-
-Map<String, dynamic>
-_$WebApiModulesWarehouseContractContainerContractDocumentToJson(
-  WebApiModulesWarehouseContractContainerContractDocument instance,
-) => <String, dynamic>{
-  'ContractId': ?instance.contractId,
-  'copying': ?instance.copying,
-  'DocumentId': ?instance.documentId,
-  'DocumentTypeId': ?instance.documentTypeId,
-  'UniqueId1': ?instance.uniqueId1,
-  'UniqueId2': ?instance.uniqueId2,
-  'UniqueId1Int': ?instance.uniqueId1Int,
-  'Description': ?instance.description,
-  'InputByUsersId': ?instance.inputByUsersId,
-  'AttachDate': ?instance.attachDate,
-  'AttachTime': ?instance.attachTime,
-  'AttachToEmail': ?instance.attachToEmail,
-  'Inactive': ?instance.inactive,
-  'DateStamp': ?instance.dateStamp,
-  'Extension': ?instance.extension,
-  'FileExtension': ?instance.fileExtension,
-  'DocumentType': ?instance.documentType,
-  'InputBy': ?instance.inputBy,
-  'HasImage': ?instance.hasImage,
-  'HasFile': ?instance.hasFile,
-  'ImageDocumentCount': ?instance.imageDocumentCount,
-  'FileIsModified': ?instance.fileIsModified,
-  'FileDataUrl': ?instance.fileDataUrl,
-  'FilePath': ?instance.filePath,
-  'AuditNote': ?instance.auditNote,
-  'RecordTitle': ?instance.recordTitle,
-  'UrlIdentifier': ?instance.urlIdentifier,
-  '_Fields': ?instance.fields?.map((e) => e.toJson()).toList(),
-  '_Custom': ?instance.custom?.map((e) => e.toJson()).toList(),
-  '_DefaultFieldAttributes': ?instance.defaultFieldAttributes
-      ?.map((e) => e.toJson())
-      .toList(),
-  '_Original': ?instance.original?.toJson(),
-  '_Translation': ?instance.translation?.map((e) => e.toJson()).toList(),
-  '_HasImport': ?instance.hasImport,
-  '_HasDocuments': ?instance.hasDocuments,
-  'CreatedByUserId': ?instance.createdByUserId,
-  'CreatedByUserName': ?instance.createdByUserName,
-  'CreatedDateTime': ?instance.createdDateTime,
-  'ModifiedByUserId': ?instance.modifiedByUserId,
-  'ModifiedByUserName': ?instance.modifiedByUserName,
-  'ModifiedDateTime': ?instance.modifiedDateTime,
-};
-
-WebApiModulesWarehouseContractContainerContractDocumentPostRequest
-_$WebApiModulesWarehouseContractContainerContractDocumentPostRequestFromJson(
-  Map<String, dynamic> json,
-) => WebApiModulesWarehouseContractContainerContractDocumentPostRequest(
-  contractId: json['ContractId'] as String?,
-  documentTypeId: json['DocumentTypeId'] as String?,
-  description: json['Description'] as String?,
-  attachToEmail: json['AttachToEmail'] as bool?,
-  inactive: json['Inactive'] as bool?,
-  fileIsModified: json['FileIsModified'] as bool?,
-  fileDataUrl: json['FileDataUrl'] as String?,
-  filePath: json['FilePath'] as String?,
-);
-
-Map<String, dynamic>
-_$WebApiModulesWarehouseContractContainerContractDocumentPostRequestToJson(
-  WebApiModulesWarehouseContractContainerContractDocumentPostRequest instance,
-) => <String, dynamic>{
-  'ContractId': ?instance.contractId,
-  'DocumentTypeId': ?instance.documentTypeId,
-  'Description': ?instance.description,
-  'AttachToEmail': ?instance.attachToEmail,
-  'Inactive': ?instance.inactive,
-  'FileIsModified': ?instance.fileIsModified,
-  'FileDataUrl': ?instance.fileDataUrl,
-  'FilePath': ?instance.filePath,
-};
-
-WebApiModulesWarehouseContractContainerContractDocumentPutRequest
-_$WebApiModulesWarehouseContractContainerContractDocumentPutRequestFromJson(
-  Map<String, dynamic> json,
-) => WebApiModulesWarehouseContractContainerContractDocumentPutRequest(
-  contractId: json['ContractId'] as String?,
-  documentId: json['DocumentId'] as String?,
-  documentTypeId: json['DocumentTypeId'] as String?,
-  description: json['Description'] as String?,
-  attachToEmail: json['AttachToEmail'] as bool?,
-  inactive: json['Inactive'] as bool?,
-  fileIsModified: json['FileIsModified'] as bool?,
-  fileDataUrl: json['FileDataUrl'] as String?,
-  filePath: json['FilePath'] as String?,
-);
-
-Map<String, dynamic>
-_$WebApiModulesWarehouseContractContainerContractDocumentPutRequestToJson(
-  WebApiModulesWarehouseContractContainerContractDocumentPutRequest instance,
-) => <String, dynamic>{
-  'ContractId': ?instance.contractId,
-  'DocumentId': ?instance.documentId,
-  'DocumentTypeId': ?instance.documentTypeId,
-  'Description': ?instance.description,
-  'AttachToEmail': ?instance.attachToEmail,
-  'Inactive': ?instance.inactive,
-  'FileIsModified': ?instance.fileIsModified,
-  'FileDataUrl': ?instance.fileDataUrl,
-  'FilePath': ?instance.filePath,
-};
-
 WebApiModulesWarehouseContractContract
 _$WebApiModulesWarehouseContractContractFromJson(
   Map<String, dynamic> json,
@@ -53319,6 +53573,9 @@ _$WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReservationFro
       ? null
       : DateTime.parse(json['EstimatedStopDate'] as String),
   toDateTimeDisplay: json['ToDateTimeDisplay'] as String?,
+  firstStagedDateTime: json['FirstStagedDateTime'] == null
+      ? null
+      : DateTime.parse(json['FirstStagedDateTime'] as String),
   isFuture: json['IsFuture'] as bool?,
   roundTripRental: json['RoundTripRental'] as bool?,
   late: json['Late'] as bool?,
@@ -53405,6 +53662,7 @@ _$WebApiServicesAvailabilityServiceTInventoryWarehouseAvailabilityReservationToJ
   'ToDateTime': ?instance.toDateTime?.toIso8601String(),
   'EstimatedStopDate': ?instance.estimatedStopDate?.toIso8601String(),
   'ToDateTimeDisplay': ?instance.toDateTimeDisplay,
+  'FirstStagedDateTime': ?instance.firstStagedDateTime?.toIso8601String(),
   'IsFuture': ?instance.isFuture,
   'RoundTripRental': ?instance.roundTripRental,
   'Late': ?instance.late,

@@ -430,6 +430,7 @@ FwStandardModelsFwAppImageModel _$FwStandardModelsFwAppImageModelFromJson(
   fileDownloadName: json['FileDownloadName'] as String?,
   orderBy: (json['OrderBy'] as num?)?.toInt(),
   image: json['Image'] as String?,
+  s3Url: json['S3Url'] as String?,
 );
 
 Map<String, dynamic> _$FwStandardModelsFwAppImageModelToJson(
@@ -446,6 +447,7 @@ Map<String, dynamic> _$FwStandardModelsFwAppImageModelToJson(
   'FileDownloadName': ?instance.fileDownloadName,
   'OrderBy': ?instance.orderBy,
   'Image': ?instance.image,
+  'S3Url': ?instance.s3Url,
 };
 
 FwStandardModelsFwQueryFilter _$FwStandardModelsFwQueryFilterFromJson(
@@ -964,6 +966,38 @@ _$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsQuikActivitySetti
 Map<String, dynamic>
 _$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsQuikActivitySettingsQuikActivitySettingsLogicToJson(
   FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsQuikActivitySettingsQuikActivitySettingsLogic
+  instance,
+) => <String, dynamic>{
+  'Items': ?instance.items?.map((e) => e.toJson()).toList(),
+  'PageNo': ?instance.pageNo,
+  'PageSize': ?instance.pageSize,
+  'TotalItems': ?instance.totalItems,
+  'Sort': ?instance.sort,
+};
+
+FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
+_$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogicFromJson(
+  Map<String, dynamic> json,
+) => FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic(
+  items:
+      (json['Items'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  pageNo: (json['PageNo'] as num?)?.toInt(),
+  pageSize: (json['PageSize'] as num?)?.toInt(),
+  totalItems: (json['TotalItems'] as num?)?.toInt(),
+  sort: json['Sort'] as String?,
+);
+
+Map<String, dynamic>
+_$FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogicToJson(
+  FwStandardModelsFwQueryResponseWebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutLogic
   instance,
 ) => <String, dynamic>{
   'Items': ?instance.items?.map((e) => e.toJson()).toList(),
@@ -4590,6 +4624,7 @@ _$WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyncReq
       extension: json['Extension'] as String?,
       recType: json['RecType'] as String?,
       imageDataUrl: json['ImageDataUrl'] as String?,
+      keepInDatabase: json['KeepInDatabase'] as bool?,
     );
 
 Map<String, dynamic>
@@ -4605,6 +4640,7 @@ _$WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerAddAsyncReq
   'Extension': ?instance.extension,
   'RecType': ?instance.recType,
   'ImageDataUrl': ?instance.imageDataUrl,
+  'KeepInDatabase': ?instance.keepInDatabase,
 };
 
 WebApiModulesSharedControlsSystemControlsAppImageAppImageControllerDeleteAsyncRequest
@@ -5993,6 +6029,7 @@ _$WebApiModulesUtilitiesQuikActivityQuikActivityFromJson(
   activityStatusTextColor: json['ActivityStatusTextColor'] as String?,
   orderId: json['OrderId'] as String?,
   orderNumber: json['OrderNumber'] as String?,
+  activityDateColor: json['ActivityDateColor'] as String?,
   orderType: json['OrderType'] as String?,
   orderTypeController: json['OrderTypeController'] as String?,
   orderDescription: json['OrderDescription'] as String?,
@@ -6027,6 +6064,8 @@ _$WebApiModulesUtilitiesQuikActivityQuikActivityFromJson(
   orderRentalSaleActivity: json['OrderRentalSaleActivity'] as bool?,
   orderLossAndDamageActivity: json['OrderLossAndDamageActivity'] as bool?,
   orderRepairActivity: json['OrderRepairActivity'] as bool?,
+  hasDetailRows: json['HasDetailRows'] as String?,
+  hasPickList: json['HasPickList'] as bool?,
   auditNote: json['AuditNote'] as String?,
   recordTitle: json['RecordTitle'] as String?,
   urlIdentifier: json['UrlIdentifier'],
@@ -6097,6 +6136,7 @@ Map<String, dynamic> _$WebApiModulesUtilitiesQuikActivityQuikActivityToJson(
   'ActivityStatusTextColor': ?instance.activityStatusTextColor,
   'OrderId': ?instance.orderId,
   'OrderNumber': ?instance.orderNumber,
+  'ActivityDateColor': ?instance.activityDateColor,
   'OrderType': ?instance.orderType,
   'OrderTypeController': ?instance.orderTypeController,
   'OrderDescription': ?instance.orderDescription,
@@ -6129,6 +6169,8 @@ Map<String, dynamic> _$WebApiModulesUtilitiesQuikActivityQuikActivityToJson(
   'OrderRentalSaleActivity': ?instance.orderRentalSaleActivity,
   'OrderLossAndDamageActivity': ?instance.orderLossAndDamageActivity,
   'OrderRepairActivity': ?instance.orderRepairActivity,
+  'HasDetailRows': ?instance.hasDetailRows,
+  'HasPickList': ?instance.hasPickList,
   'AuditNote': ?instance.auditNote,
   'RecordTitle': ?instance.recordTitle,
   'UrlIdentifier': ?instance.urlIdentifier,
@@ -6170,6 +6212,14 @@ _$WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequestF
       includeCompleted: json['IncludeCompleted'] as bool?,
       includeUnreserved: json['IncludeUnreserved'] as bool?,
       summary: json['Summary'] as bool?,
+      includeReserved: json['IncludeReserved'] as bool?,
+      projectId: json['ProjectId'] as String?,
+      quoteId: json['QuoteId'] as String?,
+      orderId: json['OrderId'] as String?,
+      transferId: json['TransferId'] as String?,
+      purchaseOrderId: json['PurchaseOrderId'] as String?,
+      repairId: json['RepairId'] as String?,
+      activityId: json['ActivityId'] as String?,
     );
 
 Map<String, dynamic>
@@ -6189,6 +6239,14 @@ _$WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityRequestT
   'IncludeCompleted': ?instance.includeCompleted,
   'IncludeUnreserved': ?instance.includeUnreserved,
   'Summary': ?instance.summary,
+  'IncludeReserved': ?instance.includeReserved,
+  'ProjectId': ?instance.projectId,
+  'QuoteId': ?instance.quoteId,
+  'OrderId': ?instance.orderId,
+  'TransferId': ?instance.transferId,
+  'PurchaseOrderId': ?instance.purchaseOrderId,
+  'RepairId': ?instance.repairId,
+  'ActivityId': ?instance.activityId,
 };
 
 WebApiModulesUtilitiesQuikActivityQuikActivityFuncPopulateQuikActivityResponse
@@ -6261,7 +6319,14 @@ _$WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequestF
       assignedToUserId: json['AssignedToUserId'] as String?,
       includeCompleted: json['IncludeCompleted'] as bool?,
       includeUnreserved: json['IncludeUnreserved'] as bool?,
+      includeReserved: json['IncludeReserved'] as bool?,
       includeTimes: json['IncludeTimes'] as bool?,
+      projectId: json['ProjectId'] as String?,
+      quoteId: json['QuoteId'] as String?,
+      orderId: json['OrderId'] as String?,
+      transferId: json['TransferId'] as String?,
+      purchaseOrderId: json['PurchaseOrderId'] as String?,
+      repairId: json['RepairId'] as String?,
     );
 
 Map<String, dynamic>
@@ -6280,7 +6345,14 @@ _$WebApiModulesUtilitiesQuikActivityQuikActivityFuncQuikActivityCalendarRequestT
   'AssignedToUserId': ?instance.assignedToUserId,
   'IncludeCompleted': ?instance.includeCompleted,
   'IncludeUnreserved': ?instance.includeUnreserved,
+  'IncludeReserved': ?instance.includeReserved,
   'IncludeTimes': ?instance.includeTimes,
+  'ProjectId': ?instance.projectId,
+  'QuoteId': ?instance.quoteId,
+  'OrderId': ?instance.orderId,
+  'TransferId': ?instance.transferId,
+  'PurchaseOrderId': ?instance.purchaseOrderId,
+  'RepairId': ?instance.repairId,
 };
 
 WebApiModulesUtilitiesQuikActivityQuikActivityFuncTQuikActivityCalendarResponse
@@ -7862,6 +7934,106 @@ _$WebApiModulesUtilitiesControlsQuikActivitySettingsQuikActivitySettingsToJson(
   'Description': ?instance.description,
   'Settings': ?instance.settings,
   'DateStamp': ?instance.dateStamp,
+  'AuditNote': ?instance.auditNote,
+  'RecordTitle': ?instance.recordTitle,
+  'UrlIdentifier': ?instance.urlIdentifier,
+  '_Fields': ?instance.fields?.map((e) => e.toJson()).toList(),
+  '_Custom': ?instance.custom?.map((e) => e.toJson()).toList(),
+  '_DefaultFieldAttributes': ?instance.defaultFieldAttributes
+      ?.map((e) => e.toJson())
+      .toList(),
+  '_Original': ?instance.original?.toJson(),
+  '_Translation': ?instance.translation?.map((e) => e.toJson()).toList(),
+  '_HasImport': ?instance.hasImport,
+  '_HasDocuments': ?instance.hasDocuments,
+  'CreatedByUserId': ?instance.createdByUserId,
+  'CreatedByUserName': ?instance.createdByUserName,
+  'CreatedDateTime': ?instance.createdDateTime,
+  'ModifiedByUserId': ?instance.modifiedByUserId,
+  'ModifiedByUserName': ?instance.modifiedByUserName,
+  'ModifiedDateTime': ?instance.modifiedDateTime,
+};
+
+WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut
+_$WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut(
+  webUserShortcutId: (json['WebUserShortcutId'] as num?)?.toInt(),
+  webUserId: json['WebUserId'] as String?,
+  shortcutKey: json['ShortcutKey'] as String?,
+  actionType: json['ActionType'] as String?,
+  action: json['Action'] as String?,
+  actionDescription: json['ActionDescription'] as String?,
+  dateStamp: json['DateStamp'] as String?,
+  isSystemShortcut: json['IsSystemShortcut'] as bool?,
+  shortcutColor: json['ShortcutColor'] as String?,
+  auditNote: json['AuditNote'] as String?,
+  recordTitle: json['RecordTitle'] as String?,
+  urlIdentifier: json['UrlIdentifier'],
+  fields:
+      (json['_Fields'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardBusinessLogicFwBusinessLogicFieldDefinition.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  custom:
+      (json['_Custom'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                FwStandardDataFwCustomValue.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      [],
+  defaultFieldAttributes:
+      (json['_DefaultFieldAttributes'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwDefaultAttribute.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  original: json['_Original'] == null
+      ? null
+      : FwStandardBusinessLogicFwBusinessLogic.fromJson(
+          json['_Original'] as Map<String, dynamic>,
+        ),
+  translation:
+      (json['_Translation'] as List<dynamic>?)
+          ?.map(
+            (e) => FwStandardDataFwTranslatedValue.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  hasImport: json['_HasImport'] as bool?,
+  hasDocuments: json['_HasDocuments'] as bool?,
+  createdByUserId: json['CreatedByUserId'] as String?,
+  createdByUserName: json['CreatedByUserName'] as String?,
+  createdDateTime: json['CreatedDateTime'] as String?,
+  modifiedByUserId: json['ModifiedByUserId'] as String?,
+  modifiedByUserName: json['ModifiedByUserName'] as String?,
+  modifiedDateTime: json['ModifiedDateTime'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcutToJson(
+  WebApiModulesUtilitiesControlsUserProfileShortcutUserProfileShortcut instance,
+) => <String, dynamic>{
+  'WebUserShortcutId': ?instance.webUserShortcutId,
+  'WebUserId': ?instance.webUserId,
+  'ShortcutKey': ?instance.shortcutKey,
+  'ActionType': ?instance.actionType,
+  'Action': ?instance.action,
+  'ActionDescription': ?instance.actionDescription,
+  'DateStamp': ?instance.dateStamp,
+  'IsSystemShortcut': ?instance.isSystemShortcut,
+  'ShortcutColor': ?instance.shortcutColor,
   'AuditNote': ?instance.auditNote,
   'RecordTitle': ?instance.recordTitle,
   'UrlIdentifier': ?instance.urlIdentifier,

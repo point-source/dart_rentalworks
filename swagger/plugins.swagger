@@ -5,6 +5,245 @@
     "version": "v1"
   },
   "paths": {
+    "/amazonwebservicesplugin/gets3serviceinfo": {
+      "get": {
+        "tags": [
+          "AmazonWebServicesPlugin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/amazonwebservicesplugin/gets3bucketmetrics": {
+      "get": {
+        "tags": [
+          "AmazonWebServicesPlugin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Modules.Plugins.AmazonWebServices.AmazonWebServicesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/amazonwebservicesplugin/getuploadedobjectcount": {
+      "get": {
+        "tags": [
+          "AmazonWebServicesPlugin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/amazonwebservicesplugin/gets3regions": {
+      "get": {
+        "tags": [
+          "AmazonWebServicesPlugin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FwStandard.Modules.Plugins.AmazonWebServices.S3RegionOption"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/amazonwebservicesplugin/checkbucketownership": {
+      "post": {
+        "tags": [
+          "AmazonWebServicesPlugin"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FwStandard.Modules.Plugins.AmazonWebServices.AmazonWebServicesLoginSettings"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Modules.Plugins.AmazonWebServices.S3BucketOwnershipResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (jwt token is invalid)"
+          },
+          "403": {
+            "description": "Forbidden (jwt token is valid, but you don't have permission)"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/azureadplugin/loadadcontactgroups": {
       "post": {
         "tags": [
@@ -714,23 +953,15 @@
         "summary": "Get contact default credit card account.",
         "parameters": [
           {
-            "name": "locationid",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "dealid",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "contactid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locationid",
             "in": "path",
             "required": true,
             "schema": {
@@ -1151,7 +1382,7 @@
         "summary": "Returns a boolean if an order has credit card transaction log records.",
         "parameters": [
           {
-            "name": "OrderId",
+            "name": "orderid",
             "in": "path",
             "required": true,
             "schema": {
@@ -1399,16 +1630,6 @@
           "CreditCardPlugin"
         ],
         "summary": "Browse credit card pre-authorization records.",
-        "parameters": [
-          {
-            "name": "OrderId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -1560,7 +1781,7 @@
         "summary": "Get total of all credit card pre-authorization records for an order where status is APPROVED.",
         "parameters": [
           {
-            "name": "OrderId",
+            "name": "orderid",
             "in": "path",
             "required": true,
             "schema": {
@@ -1617,7 +1838,7 @@
         "summary": "Returns a boolean if an order has any pre-authorization records (no status filter).",
         "parameters": [
           {
-            "name": "OrderId",
+            "name": "orderid",
             "in": "path",
             "required": true,
             "schema": {
@@ -3261,7 +3482,7 @@
         "summary": "Returns a boolean used to toggle the View Deposits button on an Order.  The value is true when there is data to see.",
         "parameters": [
           {
-            "name": "OrderId",
+            "name": "orderid",
             "in": "path",
             "description": "Unique Identifier",
             "required": true,
@@ -3318,7 +3539,7 @@
         "summary": "Load order info for processing credit card payments.",
         "parameters": [
           {
-            "name": "OrderId",
+            "name": "orderid",
             "in": "path",
             "description": "",
             "required": true,
@@ -3650,14 +3871,6 @@
         "parameters": [
           {
             "name": "locationid",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "receiptid",
             "in": "path",
             "required": true,
             "schema": {
@@ -4257,51 +4470,6 @@
                   "items": {
                     "$ref": "#/components/schemas/WebApi.Modules.Plugins.FreightPop.FreightPopPluginLocation"
                   }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/fwutility/serverutcdatetime": {
-      "get": {
-        "tags": [
-          "FwUtility"
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Controllers.GetServerUtcDateTimeResponse"
                 }
               }
             }
@@ -5345,6 +5513,452 @@
   },
   "components": {
     "schemas": {
+      "Amazon.Runtime.ChecksumValidationStatus": {
+        "enum": [
+          "NOT_VALIDATED",
+          "PENDING_RESPONSE_READ",
+          "SUCCESSFUL",
+          "INVALID"
+        ],
+        "type": "string"
+      },
+      "Amazon.Runtime.CoreChecksumAlgorithm": {
+        "enum": [
+          "NONE",
+          "CRC32C",
+          "CRC32",
+          "SHA256",
+          "SHA1",
+          "CRC64NVME"
+        ],
+        "type": "string"
+      },
+      "Amazon.Runtime.ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "RequestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "Metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true
+          },
+          "ChecksumAlgorithm": {
+            "$ref": "#/components/schemas/Amazon.Runtime.CoreChecksumAlgorithm"
+          },
+          "ChecksumValidationStatus": {
+            "$ref": "#/components/schemas/Amazon.Runtime.ChecksumValidationStatus"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.ChecksumType": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.Model.Expiration": {
+        "type": "object",
+        "properties": {
+          "ExpiryDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "RuleId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.Model.GetObjectResponse": {
+        "type": "object",
+        "properties": {
+          "ExpiresString": {
+            "type": "string",
+            "nullable": true
+          },
+          "BucketName": {
+            "type": "string",
+            "nullable": true
+          },
+          "Key": {
+            "type": "string",
+            "nullable": true
+          },
+          "DeleteMarker": {
+            "type": "string",
+            "nullable": true
+          },
+          "Headers": {
+            "$ref": "#/components/schemas/Amazon.S3.Model.HeadersCollection"
+          },
+          "Metadata": {
+            "$ref": "#/components/schemas/Amazon.S3.Model.MetadataCollection"
+          },
+          "AcceptRanges": {
+            "type": "string",
+            "nullable": true
+          },
+          "ContentRange": {
+            "type": "string",
+            "nullable": true
+          },
+          "ContentLanguage": {
+            "type": "string",
+            "nullable": true
+          },
+          "Expiration": {
+            "$ref": "#/components/schemas/Amazon.S3.Model.Expiration"
+          },
+          "RestoreExpiration": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "RestoreInProgress": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "LastModified": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "ETag": {
+            "type": "string",
+            "nullable": true
+          },
+          "MissingMeta": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "VersionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "ObjectLockLegalHoldStatus": {
+            "$ref": "#/components/schemas/Amazon.S3.ObjectLockLegalHoldStatus"
+          },
+          "ObjectLockMode": {
+            "$ref": "#/components/schemas/Amazon.S3.ObjectLockMode"
+          },
+          "ObjectLockRetainUntilDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "WebsiteRedirectLocation": {
+            "type": "string",
+            "nullable": true
+          },
+          "ServerSideEncryptionMethod": {
+            "$ref": "#/components/schemas/Amazon.S3.ServerSideEncryptionMethod"
+          },
+          "StorageClass": {
+            "$ref": "#/components/schemas/Amazon.S3.S3StorageClass"
+          },
+          "ServerSideEncryptionKeyManagementServiceKeyId": {
+            "type": "string",
+            "nullable": true
+          },
+          "ReplicationStatus": {
+            "$ref": "#/components/schemas/Amazon.S3.ReplicationStatus"
+          },
+          "PartsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "ServerSideEncryptionCustomerMethod": {
+            "$ref": "#/components/schemas/Amazon.S3.ServerSideEncryptionCustomerMethod"
+          },
+          "ServerSideEncryptionCustomerProvidedKeyMD5": {
+            "type": "string",
+            "nullable": true
+          },
+          "RequestCharged": {
+            "$ref": "#/components/schemas/Amazon.S3.RequestCharged"
+          },
+          "TagCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "BucketKeyEnabled": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "ChecksumCRC32": {
+            "type": "string",
+            "nullable": true
+          },
+          "ChecksumCRC32C": {
+            "type": "string",
+            "nullable": true
+          },
+          "ChecksumCRC64NVME": {
+            "type": "string",
+            "nullable": true
+          },
+          "ChecksumSHA1": {
+            "type": "string",
+            "nullable": true
+          },
+          "ChecksumSHA256": {
+            "type": "string",
+            "nullable": true
+          },
+          "ChecksumType": {
+            "$ref": "#/components/schemas/Amazon.S3.ChecksumType"
+          },
+          "ResponseStream": {
+            "$ref": "#/components/schemas/System.IO.Stream"
+          },
+          "ResponseMetadata": {
+            "$ref": "#/components/schemas/Amazon.Runtime.ResponseMetadata"
+          },
+          "ContentLength": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "HttpStatusCode": {
+            "$ref": "#/components/schemas/System.Net.HttpStatusCode"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.Model.HeadersCollection": {
+        "type": "object",
+        "properties": {
+          "Count": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "Keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true
+          },
+          "CacheControl": {
+            "type": "string",
+            "nullable": true
+          },
+          "ContentDisposition": {
+            "type": "string",
+            "nullable": true
+          },
+          "ContentEncoding": {
+            "type": "string",
+            "nullable": true
+          },
+          "ContentLength": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ContentMD5": {
+            "type": "string",
+            "nullable": true
+          },
+          "ContentType": {
+            "type": "string",
+            "nullable": true
+          },
+          "Expires": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.Model.MetadataCollection": {
+        "type": "object",
+        "properties": {
+          "Count": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "Keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.Model.Owner": {
+        "type": "object",
+        "properties": {
+          "DisplayName": {
+            "type": "string",
+            "nullable": true
+          },
+          "Id": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.Model.RestoreStatus": {
+        "type": "object",
+        "properties": {
+          "IsRestoreInProgress": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "RestoreExpiryDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.Model.S3Object": {
+        "type": "object",
+        "properties": {
+          "BucketName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ChecksumAlgorithm": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "ChecksumType": {
+            "$ref": "#/components/schemas/Amazon.S3.ChecksumType"
+          },
+          "ETag": {
+            "type": "string",
+            "nullable": true
+          },
+          "Key": {
+            "type": "string",
+            "nullable": true
+          },
+          "LastModified": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Owner": {
+            "$ref": "#/components/schemas/Amazon.S3.Model.Owner"
+          },
+          "RestoreStatus": {
+            "$ref": "#/components/schemas/Amazon.S3.Model.RestoreStatus"
+          },
+          "Size": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "StorageClass": {
+            "$ref": "#/components/schemas/Amazon.S3.S3StorageClass"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.ObjectLockLegalHoldStatus": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.ObjectLockMode": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.ReplicationStatus": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.RequestCharged": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.S3StorageClass": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.ServerSideEncryptionCustomerMethod": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amazon.S3.ServerSideEncryptionMethod": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
       "FwCore.Api.Swashbuckle.BadRequestResponse": {
         "type": "object",
         "additionalProperties": {
@@ -5360,16 +5974,6 @@
           "downloadUrl": {
             "type": "string",
             "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "FwCore.Controllers.GetServerUtcDateTimeResponse": {
-        "type": "object",
-        "properties": {
-          "ServerUtcDateTime": {
-            "type": "string",
-            "format": "date-time"
           }
         },
         "additionalProperties": false
@@ -5936,6 +6540,125 @@
         },
         "additionalProperties": false
       },
+      "FwStandard.Modules.Plugins.AmazonWebServices.AmazonWebServicesLoginSettings": {
+        "type": "object",
+        "properties": {
+          "S3BucketName": {
+            "type": "string",
+            "nullable": true
+          },
+          "S3AccessKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "S3SecretKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "S3Region": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FwStandard.Modules.Plugins.AmazonWebServices.AmazonWebServicesResponse": {
+        "type": "object",
+        "properties": {
+          "getObjectResponse": {
+            "$ref": "#/components/schemas/Amazon.S3.Model.GetObjectResponse"
+          },
+          "listObjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Amazon.S3.Model.S3Object"
+            },
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true
+          },
+          "S3ObjectUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "S3ObjectFileStream": {
+            "$ref": "#/components/schemas/System.IO.Stream"
+          },
+          "S3ObjectKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "S3BucketSize": {
+            "type": "number",
+            "format": "double"
+          },
+          "S3ObjectAmount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FwStandard.Modules.Plugins.AmazonWebServices.S3BucketOwnershipResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownershipStatus": {
+            "$ref": "#/components/schemas/FwStandard.Modules.Plugins.AmazonWebServices.S3BucketOwnershipStatus"
+          },
+          "ourLinkFileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "conflictingLinkFileName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FwStandard.Modules.Plugins.AmazonWebServices.S3BucketOwnershipStatus": {
+        "enum": [
+          "Unknown",
+          "Available",
+          "OwnedByUs",
+          "OwnedByOther"
+        ],
+        "type": "string"
+      },
+      "FwStandard.Modules.Plugins.AmazonWebServices.S3RegionOption": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "text": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "FwStandard.SqlServer.Attributes.FwExcelOptions": {
         "enum": [
           "Required",
@@ -6100,6 +6823,111 @@
           }
         },
         "additionalProperties": false
+      },
+      "System.IO.Stream": {
+        "type": "object",
+        "properties": {
+          "CanRead": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "CanWrite": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "CanSeek": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "CanTimeout": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "Length": {
+            "type": "integer",
+            "format": "int64",
+            "readOnly": true
+          },
+          "Position": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ReadTimeout": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "WriteTimeout": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "System.Net.HttpStatusCode": {
+        "enum": [
+          "Continue",
+          "SwitchingProtocols",
+          "Processing",
+          "EarlyHints",
+          "OK",
+          "Created",
+          "Accepted",
+          "NonAuthoritativeInformation",
+          "NoContent",
+          "ResetContent",
+          "PartialContent",
+          "MultiStatus",
+          "AlreadyReported",
+          "IMUsed",
+          "MultipleChoices",
+          "MovedPermanently",
+          "Found",
+          "SeeOther",
+          "NotModified",
+          "UseProxy",
+          "Unused",
+          "RedirectKeepVerb",
+          "PermanentRedirect",
+          "BadRequest",
+          "Unauthorized",
+          "PaymentRequired",
+          "Forbidden",
+          "NotFound",
+          "MethodNotAllowed",
+          "NotAcceptable",
+          "ProxyAuthenticationRequired",
+          "RequestTimeout",
+          "Conflict",
+          "Gone",
+          "LengthRequired",
+          "PreconditionFailed",
+          "RequestEntityTooLarge",
+          "RequestUriTooLong",
+          "UnsupportedMediaType",
+          "RequestedRangeNotSatisfiable",
+          "ExpectationFailed",
+          "MisdirectedRequest",
+          "UnprocessableEntity",
+          "Locked",
+          "FailedDependency",
+          "UpgradeRequired",
+          "PreconditionRequired",
+          "TooManyRequests",
+          "RequestHeaderFieldsTooLarge",
+          "UnavailableForLegalReasons",
+          "InternalServerError",
+          "NotImplemented",
+          "BadGateway",
+          "ServiceUnavailable",
+          "GatewayTimeout",
+          "HttpVersionNotSupported",
+          "VariantAlsoNegotiates",
+          "InsufficientStorage",
+          "LoopDetected",
+          "NotExtended",
+          "NetworkAuthenticationRequired"
+        ],
+        "type": "string"
       },
       "WebApi.Modules.Agent.Order.Order": {
         "type": "object",
@@ -6805,6 +7633,22 @@
             "nullable": true
           },
           "NoChargeReason": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReasonId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "CancelReasonNote": {
             "maxLength": 255,
             "type": "string",
             "description": "Format: Text",
@@ -10778,6 +11622,22 @@
             "nullable": true
           },
           "NoChargeReason": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReasonId": {
+            "maxLength": 8,
+            "type": "string",
+            "description": "Format: Text",
+            "nullable": true
+          },
+          "CancelReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "CancelReasonNote": {
             "maxLength": 255,
             "type": "string",
             "description": "Format: Text",

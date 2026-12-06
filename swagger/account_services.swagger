@@ -343,51 +343,6 @@
         }
       }
     },
-    "/fwutility/serverutcdatetime": {
-      "get": {
-        "tags": [
-          "FwUtility"
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Controllers.GetServerUtcDateTimeResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwCore.Api.Swashbuckle.BadRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (jwt token is invalid)"
-          },
-          "403": {
-            "description": "Forbidden (jwt token is valid, but you don't have permission)"
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FwStandard.Models.FwApiException"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/jwt": {
       "post": {
         "tags": [
@@ -583,16 +538,6 @@
           },
           "resetpassword": {
             "type": "boolean"
-          }
-        },
-        "additionalProperties": false
-      },
-      "FwCore.Controllers.GetServerUtcDateTimeResponse": {
-        "type": "object",
-        "properties": {
-          "ServerUtcDateTime": {
-            "type": "string",
-            "format": "date-time"
           }
         },
         "additionalProperties": false
@@ -1231,6 +1176,12 @@
           },
           "isDefault": {
             "type": "boolean"
+          },
+          "hasProjects": {
+            "type": "boolean"
+          },
+          "keyboardShortcuts": {
+            "$ref": "#/components/schemas/WebApi.Logic.AppFunc_KeyboardShortcutsResponse"
           }
         },
         "additionalProperties": false
@@ -1336,6 +1287,45 @@
           },
           "TrackItemsInRooms": {
             "type": "boolean",
+            "nullable": true
+          },
+          "PurchaseUtilityDefaultCost": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Logic.AppFunc_KeyboardShortcutSettingsItem": {
+        "type": "object",
+        "properties": {
+          "ShortcutKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "ActionType": {
+            "type": "string",
+            "nullable": true
+          },
+          "Action": {
+            "type": "string",
+            "nullable": true
+          },
+          "ActionDescription": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebApi.Logic.AppFunc_KeyboardShortcutsResponse": {
+        "type": "object",
+        "properties": {
+          "shortcuts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebApi.Logic.AppFunc_KeyboardShortcutSettingsItem"
+            },
             "nullable": true
           }
         },
@@ -1919,6 +1909,10 @@
             "nullable": true
           },
           "EnableQuikLocate": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "DefaultQuikLocateRegionWarehouses": {
             "type": "boolean",
             "nullable": true
           },

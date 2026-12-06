@@ -9943,34 +9943,6 @@ abstract class Reports extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  fwutilityServerutcdatetimeGet() {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      () => FwCoreControllersGetServerUtcDateTimeResponse.fromJsonFactory,
-    );
-
-    return _fwutilityServerutcdatetimeGet();
-  }
-
-  ///
-  @GET(path: '/fwutility/serverutcdatetime')
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  });
-
-  ///
   Future<chopper.Response<FwStandardReportingFwReportRenderResponse>>
   gldistributionreportRenderPost({
     required FwStandardReportingFwReportRenderRequest? body,
@@ -13946,23 +13918,23 @@ abstract class Reports extends ChopperService {
   });
 
   ///
-  ///@param invoiceId
+  ///@param invoiceid
   Future<chopper.Response<WebApiModulesBillingInvoiceInvoice>>
-  invoicereportInvoiceInvoiceidGet({required String? invoiceId}) {
+  invoicereportInvoiceInvoiceidGet({required String? invoiceid}) {
     generatedMapping.putIfAbsent(
       WebApiModulesBillingInvoiceInvoice,
       () => WebApiModulesBillingInvoiceInvoice.fromJsonFactory,
     );
 
-    return _invoicereportInvoiceInvoiceidGet(invoiceId: invoiceId);
+    return _invoicereportInvoiceInvoiceidGet(invoiceid: invoiceid);
   }
 
   ///
-  ///@param invoiceId
+  ///@param invoiceid
   @GET(path: '/invoicereport/invoice/{invoiceid}')
   Future<chopper.Response<WebApiModulesBillingInvoiceInvoice>>
   _invoicereportInvoiceInvoiceidGet({
-    @Path('invoiceId') required String? invoiceId,
+    @Path('invoiceid') required String? invoiceid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -13977,14 +13949,14 @@ abstract class Reports extends ChopperService {
   });
 
   ///
-  ///@param officeLocationId
+  ///@param officelocationid
   Future<
     chopper.Response<
       WebApiModulesReportsBillingInvoiceReportPaymentLinkResponse
     >
   >
   invoicereportPaymentlinkOfficelocationidGet({
-    required String? officeLocationId,
+    required String? officelocationid,
   }) {
     generatedMapping.putIfAbsent(
       WebApiModulesReportsBillingInvoiceReportPaymentLinkResponse,
@@ -13993,12 +13965,12 @@ abstract class Reports extends ChopperService {
     );
 
     return _invoicereportPaymentlinkOfficelocationidGet(
-      officeLocationId: officeLocationId,
+      officelocationid: officelocationid,
     );
   }
 
   ///
-  ///@param officeLocationId
+  ///@param officelocationid
   @GET(path: '/invoicereport/paymentlink/{officelocationid}')
   Future<
     chopper.Response<
@@ -14006,7 +13978,7 @@ abstract class Reports extends ChopperService {
     >
   >
   _invoicereportPaymentlinkOfficelocationidGet({
-    @Path('officeLocationId') required String? officeLocationId,
+    @Path('officelocationid') required String? officelocationid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -51383,68 +51355,6 @@ extension $FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResu
 }
 
 @JsonSerializable(explicitToJson: true)
-class FwCoreControllersGetServerUtcDateTimeResponse {
-  const FwCoreControllersGetServerUtcDateTimeResponse({this.serverUtcDateTime});
-
-  factory FwCoreControllersGetServerUtcDateTimeResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$FwCoreControllersGetServerUtcDateTimeResponseFromJson(json);
-
-  static const toJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson;
-  Map<String, dynamic> toJson() =>
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson(this);
-
-  @JsonKey(name: 'ServerUtcDateTime', includeIfNull: false)
-  final DateTime? serverUtcDateTime;
-  static const fromJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
-    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.serverUtcDateTime,
-          serverUtcDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(serverUtcDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $FwCoreControllersGetServerUtcDateTimeResponseExtension
-    on FwCoreControllersGetServerUtcDateTimeResponse {
-  FwCoreControllersGetServerUtcDateTimeResponse copyWith({
-    DateTime? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: serverUtcDateTime ?? this.serverUtcDateTime,
-    );
-  }
-
-  FwCoreControllersGetServerUtcDateTimeResponse copyWithWrapped({
-    Wrapped<DateTime?>? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: (serverUtcDateTime != null
-          ? serverUtcDateTime.value
-          : this.serverUtcDateTime),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
 class FwStandardBusinessLogicFwBusinessLogic {
   const FwStandardBusinessLogicFwBusinessLogic({
     this.auditNote,
@@ -54991,6 +54901,7 @@ class WebApiModulesBillingInvoiceInvoice {
     this.status,
     this.statusDate,
     this.isNoCharge,
+    this.isDepositInvoice,
     this.isAdjusted,
     this.isBilledHiatus,
     this.episodeNumber,
@@ -55220,6 +55131,8 @@ class WebApiModulesBillingInvoiceInvoice {
   final String? statusDate;
   @JsonKey(name: 'IsNoCharge', includeIfNull: false)
   final bool? isNoCharge;
+  @JsonKey(name: 'IsDepositInvoice', includeIfNull: false)
+  final bool? isDepositInvoice;
   @JsonKey(name: 'IsAdjusted', includeIfNull: false)
   final bool? isAdjusted;
   @JsonKey(name: 'IsBilledHiatus', includeIfNull: false)
@@ -55735,6 +55648,13 @@ class WebApiModulesBillingInvoiceInvoice {
     }
     if (!(identical(other.isNoCharge, isNoCharge) ||
         const DeepCollectionEquality().equals(other.isNoCharge, isNoCharge))) {
+      return false;
+    }
+    if (!(identical(other.isDepositInvoice, isDepositInvoice) ||
+        const DeepCollectionEquality().equals(
+          other.isDepositInvoice,
+          isDepositInvoice,
+        ))) {
       return false;
     }
     if (!(identical(other.isAdjusted, isAdjusted) ||
@@ -56756,6 +56676,7 @@ class WebApiModulesBillingInvoiceInvoice {
       const DeepCollectionEquality().hash(status) ^
       const DeepCollectionEquality().hash(statusDate) ^
       const DeepCollectionEquality().hash(isNoCharge) ^
+      const DeepCollectionEquality().hash(isDepositInvoice) ^
       const DeepCollectionEquality().hash(isAdjusted) ^
       const DeepCollectionEquality().hash(isBilledHiatus) ^
       const DeepCollectionEquality().hash(episodeNumber) ^
@@ -56948,6 +56869,7 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
     String? status,
     String? statusDate,
     bool? isNoCharge,
+    bool? isDepositInvoice,
     bool? isAdjusted,
     bool? isBilledHiatus,
     int? episodeNumber,
@@ -57138,6 +57060,7 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
       status: status ?? this.status,
       statusDate: statusDate ?? this.statusDate,
       isNoCharge: isNoCharge ?? this.isNoCharge,
+      isDepositInvoice: isDepositInvoice ?? this.isDepositInvoice,
       isAdjusted: isAdjusted ?? this.isAdjusted,
       isBilledHiatus: isBilledHiatus ?? this.isBilledHiatus,
       episodeNumber: episodeNumber ?? this.episodeNumber,
@@ -57342,6 +57265,7 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
     Wrapped<String?>? status,
     Wrapped<String?>? statusDate,
     Wrapped<bool?>? isNoCharge,
+    Wrapped<bool?>? isDepositInvoice,
     Wrapped<bool?>? isAdjusted,
     Wrapped<bool?>? isBilledHiatus,
     Wrapped<int?>? episodeNumber,
@@ -57563,6 +57487,9 @@ extension $WebApiModulesBillingInvoiceInvoiceExtension
       status: (status != null ? status.value : this.status),
       statusDate: (statusDate != null ? statusDate.value : this.statusDate),
       isNoCharge: (isNoCharge != null ? isNoCharge.value : this.isNoCharge),
+      isDepositInvoice: (isDepositInvoice != null
+          ? isDepositInvoice.value
+          : this.isDepositInvoice),
       isAdjusted: (isAdjusted != null ? isAdjusted.value : this.isAdjusted),
       isBilledHiatus: (isBilledHiatus != null
           ? isBilledHiatus.value
@@ -57942,6 +57869,7 @@ class WebApiModulesReportsAccountingReportsArAgingReportArAgingReportRequest {
     this.csrId,
     this.agentId,
     this.pastDueTermsType,
+    this.depositInvoice,
     this.userDepartmentId,
     this.userLocationId,
     this.userWarehouseId,
@@ -57987,6 +57915,13 @@ class WebApiModulesReportsAccountingReportsArAgingReportArAgingReportRequest {
   final String? agentId;
   @JsonKey(name: 'PastDueTermsType', includeIfNull: false)
   final String? pastDueTermsType;
+  @JsonKey(
+    name: 'DepositInvoice',
+    includeIfNull: false,
+    toJson: webApiIncludeExcludeAllNullableToJson,
+    fromJson: webApiIncludeExcludeAllNullableFromJson,
+  )
+  final enums.WebApiIncludeExcludeAll? depositInvoice;
   @JsonKey(name: 'UserDepartmentId', includeIfNull: false)
   final String? userDepartmentId;
   @JsonKey(name: 'UserLocationId', includeIfNull: false)
@@ -58062,6 +57997,13 @@ class WebApiModulesReportsAccountingReportsArAgingReportArAgingReportRequest {
         const DeepCollectionEquality().equals(
           other.pastDueTermsType,
           pastDueTermsType,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.depositInvoice, depositInvoice) ||
+        const DeepCollectionEquality().equals(
+          other.depositInvoice,
+          depositInvoice,
         ))) {
       return false;
     }
@@ -58153,6 +58095,7 @@ class WebApiModulesReportsAccountingReportsArAgingReportArAgingReportRequest {
       const DeepCollectionEquality().hash(csrId) ^
       const DeepCollectionEquality().hash(agentId) ^
       const DeepCollectionEquality().hash(pastDueTermsType) ^
+      const DeepCollectionEquality().hash(depositInvoice) ^
       const DeepCollectionEquality().hash(userDepartmentId) ^
       const DeepCollectionEquality().hash(userLocationId) ^
       const DeepCollectionEquality().hash(userWarehouseId) ^
@@ -58180,6 +58123,7 @@ extension $WebApiModulesReportsAccountingReportsArAgingReportArAgingReportReques
     String? csrId,
     String? agentId,
     String? pastDueTermsType,
+    enums.WebApiIncludeExcludeAll? depositInvoice,
     String? userDepartmentId,
     String? userLocationId,
     String? userWarehouseId,
@@ -58202,6 +58146,7 @@ extension $WebApiModulesReportsAccountingReportsArAgingReportArAgingReportReques
       csrId: csrId ?? this.csrId,
       agentId: agentId ?? this.agentId,
       pastDueTermsType: pastDueTermsType ?? this.pastDueTermsType,
+      depositInvoice: depositInvoice ?? this.depositInvoice,
       userDepartmentId: userDepartmentId ?? this.userDepartmentId,
       userLocationId: userLocationId ?? this.userLocationId,
       userWarehouseId: userWarehouseId ?? this.userWarehouseId,
@@ -58228,6 +58173,7 @@ extension $WebApiModulesReportsAccountingReportsArAgingReportArAgingReportReques
     Wrapped<String?>? csrId,
     Wrapped<String?>? agentId,
     Wrapped<String?>? pastDueTermsType,
+    Wrapped<enums.WebApiIncludeExcludeAll?>? depositInvoice,
     Wrapped<String?>? userDepartmentId,
     Wrapped<String?>? userLocationId,
     Wrapped<String?>? userWarehouseId,
@@ -58254,6 +58200,9 @@ extension $WebApiModulesReportsAccountingReportsArAgingReportArAgingReportReques
       pastDueTermsType: (pastDueTermsType != null
           ? pastDueTermsType.value
           : this.pastDueTermsType),
+      depositInvoice: (depositInvoice != null
+          ? depositInvoice.value
+          : this.depositInvoice),
       userDepartmentId: (userDepartmentId != null
           ? userDepartmentId.value
           : this.userDepartmentId),

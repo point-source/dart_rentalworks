@@ -194,34 +194,6 @@ abstract class Mobile extends ChopperService {
   });
 
   ///
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  fwutilityServerutcdatetimeGet() {
-    generatedMapping.putIfAbsent(
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      () => FwCoreControllersGetServerUtcDateTimeResponse.fromJsonFactory,
-    );
-
-    return _fwutilityServerutcdatetimeGet();
-  }
-
-  ///
-  @GET(path: '/fwutility/serverutcdatetime')
-  Future<chopper.Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    @chopper.Tag()
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  });
-
-  ///
   ///@param path
   Future<chopper.Response<Object>> mobilePost({String? path}) {
     return _mobilePost(path: path);
@@ -1166,27 +1138,41 @@ abstract class Mobile extends ChopperService {
   });
 
   ///
-  ///@param OrderId
-  ///@param ContractId
-  Future<chopper.Response<bool>>
+  ///@param orderid
+  ///@param contractid
+  Future<
+    chopper.Response<
+      WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto
+    >
+  >
   quikscanStagingAllowCreateContractOrderOrderidGet({
-    required String? orderId,
-    String? contractId,
+    required String? orderid,
+    String? contractid,
   }) {
+    generatedMapping.putIfAbsent(
+      WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto,
+      () => WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto
+          .fromJsonFactory,
+    );
+
     return _quikscanStagingAllowCreateContractOrderOrderidGet(
-      orderId: orderId,
-      contractId: contractId,
+      orderid: orderid,
+      contractid: contractid,
     );
   }
 
   ///
-  ///@param OrderId
-  ///@param ContractId
+  ///@param orderid
+  ///@param contractid
   @GET(path: '/quikscan/staging/allow-create-contract/order/{orderid}')
-  Future<chopper.Response<bool>>
+  Future<
+    chopper.Response<
+      WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto
+    >
+  >
   _quikscanStagingAllowCreateContractOrderOrderidGet({
-    @Path('OrderId') required String? orderId,
-    @Query('ContractId') String? contractId,
+    @Path('orderid') required String? orderid,
+    @Query('contractid') String? contractid,
     @chopper.Tag()
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -1444,68 +1430,6 @@ class FwCoreApiSwashbuckleBadRequestResponse {
 
   @override
   int get hashCode => runtimeType.hashCode;
-}
-
-@JsonSerializable(explicitToJson: true)
-class FwCoreControllersGetServerUtcDateTimeResponse {
-  const FwCoreControllersGetServerUtcDateTimeResponse({this.serverUtcDateTime});
-
-  factory FwCoreControllersGetServerUtcDateTimeResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$FwCoreControllersGetServerUtcDateTimeResponseFromJson(json);
-
-  static const toJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson;
-  Map<String, dynamic> toJson() =>
-      _$FwCoreControllersGetServerUtcDateTimeResponseToJson(this);
-
-  @JsonKey(name: 'ServerUtcDateTime', includeIfNull: false)
-  final DateTime? serverUtcDateTime;
-  static const fromJsonFactory =
-      _$FwCoreControllersGetServerUtcDateTimeResponseFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! FwCoreControllersGetServerUtcDateTimeResponse) return false;
-    if (!(identical(other.serverUtcDateTime, serverUtcDateTime) ||
-        const DeepCollectionEquality().equals(
-          other.serverUtcDateTime,
-          serverUtcDateTime,
-        ))) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(serverUtcDateTime) ^
-      runtimeType.hashCode;
-}
-
-extension $FwCoreControllersGetServerUtcDateTimeResponseExtension
-    on FwCoreControllersGetServerUtcDateTimeResponse {
-  FwCoreControllersGetServerUtcDateTimeResponse copyWith({
-    DateTime? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: serverUtcDateTime ?? this.serverUtcDateTime,
-    );
-  }
-
-  FwCoreControllersGetServerUtcDateTimeResponse copyWithWrapped({
-    Wrapped<DateTime?>? serverUtcDateTime,
-  }) {
-    return FwCoreControllersGetServerUtcDateTimeResponse(
-      serverUtcDateTime: (serverUtcDateTime != null
-          ? serverUtcDateTime.value
-          : this.serverUtcDateTime),
-    );
-  }
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -10839,6 +10763,103 @@ extension $WebApiModulesMobileStagingDtoAddToShippingCaseRequestDtoExtension
       shippingCaseStagedItems: (shippingCaseStagedItems != null
           ? shippingCaseStagedItems.value
           : this.shippingCaseStagedItems),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto {
+  const WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto({
+    this.allowCreateContract,
+    this.reasonCode,
+    this.reason,
+  });
+
+  factory WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDtoFromJson(
+        json,
+      );
+
+  static const toJsonFactory =
+      _$WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDtoToJson;
+  Map<String, dynamic> toJson() =>
+      _$WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDtoToJson(
+        this,
+      );
+
+  @JsonKey(name: 'AllowCreateContract', includeIfNull: false)
+  final bool? allowCreateContract;
+  @JsonKey(name: 'ReasonCode', includeIfNull: false)
+  final String? reasonCode;
+  @JsonKey(name: 'Reason', includeIfNull: false)
+  final String? reason;
+  static const fromJsonFactory =
+      _$WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDtoFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other
+        is! WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto) {
+      return false;
+    }
+    if (!(identical(other.allowCreateContract, allowCreateContract) ||
+        const DeepCollectionEquality().equals(
+          other.allowCreateContract,
+          allowCreateContract,
+        ))) {
+      return false;
+    }
+    if (!(identical(other.reasonCode, reasonCode) ||
+        const DeepCollectionEquality().equals(other.reasonCode, reasonCode))) {
+      return false;
+    }
+    if (!(identical(other.reason, reason) ||
+        const DeepCollectionEquality().equals(other.reason, reason))) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(allowCreateContract) ^
+      const DeepCollectionEquality().hash(reasonCode) ^
+      const DeepCollectionEquality().hash(reason) ^
+      runtimeType.hashCode;
+}
+
+extension $WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDtoExtension
+    on WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto {
+  WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto copyWith({
+    bool? allowCreateContract,
+    String? reasonCode,
+    String? reason,
+  }) {
+    return WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto(
+      allowCreateContract: allowCreateContract ?? this.allowCreateContract,
+      reasonCode: reasonCode ?? this.reasonCode,
+      reason: reason ?? this.reason,
+    );
+  }
+
+  WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto
+  copyWithWrapped({
+    Wrapped<bool?>? allowCreateContract,
+    Wrapped<String?>? reasonCode,
+    Wrapped<String?>? reason,
+  }) {
+    return WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto(
+      allowCreateContract: (allowCreateContract != null
+          ? allowCreateContract.value
+          : this.allowCreateContract),
+      reasonCode: (reasonCode != null ? reasonCode.value : this.reasonCode),
+      reason: (reason != null ? reason.value : this.reason),
     );
   }
 }

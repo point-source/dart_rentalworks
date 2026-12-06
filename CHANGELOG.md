@@ -1,3 +1,18 @@
+## 10.0.0
+
+- Update swagger specs for RW v2026.1.012
+- **Breaking:** `fwutilityServerutcdatetimeGet()` now exists only on `Utilities`.
+  It was removed from every other service.
+- **Breaking:** Remove `Home.transferinValidateorderBrowsePost()`
+- **Breaking:** Rename `WebApiModulesWarehouseContractContainerContractDocument`
+  (and its `PostRequest` / `PutRequest` variants) to
+  `WebApiModulesContainersContainerContractContainerContractDocument`
+- Add endpoints for cancel reasons, user profile shortcuts, S3 processing
+  service settings and logs, the Amazon Web Services plugin, loss and damage
+  orders from repairs, mass-retiring repair items, and sending a test email
+- Include `pubspec.yaml` in build sources so json_serializable can verify the
+  `json_annotation` dependency
+
 ## 9.0.1
 
 - Generate a flat `operator ==` on models, so web builds no longer nest hundreds

@@ -9790,6 +9790,121 @@ final class _$Home extends Home {
 
   @override
   Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _containercontractBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/containercontract/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<Response<Object>> _containercontractLegendGet({
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/containercontract/legend');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<Object, Object>($request);
+  }
+
+  @override
+  Future<
+    Response<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >
+  >
+  _containercontractExportexcelxlsxPost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/containercontract/exportexcelxlsx');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
+      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >($request);
+  }
+
+  @override
+  Future<Response<WebApiModulesWarehouseContractContract>>
+  _containercontractIdGet({
+    required String? id,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["ContainerContract"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/containercontract/${id}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesWarehouseContractContract,
+      WebApiModulesWarehouseContractContract
+    >($request);
+  }
+
+  @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
   _containercontractContractidDocumentBrowsePost({
     required String? contractid,
     required FwStandardModelsBrowseRequest? body,
@@ -9906,7 +10021,9 @@ final class _$Home extends Home {
   }
 
   @override
-  Future<Response<WebApiModulesWarehouseContractContainerContractDocument>>
+  Future<
+    Response<WebApiModulesContainersContainerContractContainerContractDocument>
+  >
   _containercontractContractidDocumentDocumentidGet({
     required String? contractid,
     required String? documentid,
@@ -9931,17 +10048,19 @@ final class _$Home extends Home {
       tag: swaggerMetaData,
     );
     return client.send<
-      WebApiModulesWarehouseContractContainerContractDocument,
-      WebApiModulesWarehouseContractContainerContractDocument
+      WebApiModulesContainersContainerContractContainerContractDocument,
+      WebApiModulesContainersContainerContractContainerContractDocument
     >($request);
   }
 
   @override
-  Future<Response<WebApiModulesWarehouseContractContainerContractDocument>>
+  Future<
+    Response<WebApiModulesContainersContainerContractContainerContractDocument>
+  >
   _containercontractContractidDocumentDocumentidPut({
     required String? contractid,
     required String? documentid,
-    required WebApiModulesWarehouseContractContainerContractDocumentPutRequest?
+    required WebApiModulesContainersContainerContractContainerContractDocumentPutRequest?
     body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -9966,8 +10085,8 @@ final class _$Home extends Home {
       tag: swaggerMetaData,
     );
     return client.send<
-      WebApiModulesWarehouseContractContainerContractDocument,
-      WebApiModulesWarehouseContractContainerContractDocument
+      WebApiModulesContainersContainerContractContainerContractDocument,
+      WebApiModulesContainersContainerContractContainerContractDocument
     >($request);
   }
 
@@ -9999,10 +10118,12 @@ final class _$Home extends Home {
   }
 
   @override
-  Future<Response<WebApiModulesWarehouseContractContainerContractDocument>>
+  Future<
+    Response<WebApiModulesContainersContainerContractContainerContractDocument>
+  >
   _containercontractContractidDocumentPost({
     required String? contractid,
-    required WebApiModulesWarehouseContractContainerContractDocumentPostRequest?
+    required WebApiModulesContainersContainerContractContainerContractDocumentPostRequest?
     body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -10025,8 +10146,8 @@ final class _$Home extends Home {
       tag: swaggerMetaData,
     );
     return client.send<
-      WebApiModulesWarehouseContractContainerContractDocument,
-      WebApiModulesWarehouseContractContainerContractDocument
+      WebApiModulesContainersContainerContractContainerContractDocument,
+      WebApiModulesContainersContainerContractContainerContractDocument
     >($request);
   }
 
@@ -10358,121 +10479,6 @@ final class _$Home extends Home {
       tag: swaggerMetaData,
     );
     return client.send<dynamic, dynamic>($request);
-  }
-
-  @override
-  Future<Response<FwStandardSqlServerFwJsonDataTable>>
-  _containercontractBrowsePost({
-    required FwStandardModelsBrowseRequest? body,
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/containercontract/browse');
-    final $body = body;
-    final Request $request = Request(
-      'POST',
-      $url,
-      client.baseUrl,
-      body: $body,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwStandardSqlServerFwJsonDataTable,
-      FwStandardSqlServerFwJsonDataTable
-    >($request);
-  }
-
-  @override
-  Future<Response<Object>> _containercontractLegendGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/containercontract/legend');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<Object, Object>($request);
-  }
-
-  @override
-  Future<
-    Response<
-      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
-    >
-  >
-  _containercontractExportexcelxlsxPost({
-    required FwStandardModelsBrowseRequest? body,
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/containercontract/exportexcelxlsx');
-    final $body = body;
-    final Request $request = Request(
-      'POST',
-      $url,
-      client.baseUrl,
-      body: $body,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
-      FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
-    >($request);
-  }
-
-  @override
-  Future<Response<WebApiModulesWarehouseContractContract>>
-  _containercontractIdGet({
-    required String? id,
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["ContainerContract"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/containercontract/${id}');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      WebApiModulesWarehouseContractContract,
-      WebApiModulesWarehouseContractContract
-    >($request);
   }
 
   @override
@@ -12622,6 +12628,36 @@ final class _$Home extends Home {
     return client.send<
       FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult,
       FwCoreControllersFwDataControllerDoExportExcelXlsxExportFileAsyncResult
+    >($request);
+  }
+
+  @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _createpicklistValidateorderBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["CreatePickList"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/createpicklist/validateorder/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
     >($request);
   }
 
@@ -17729,33 +17765,6 @@ final class _$Home extends Home {
     return client.send<
       FwStandardSqlServerFwJsonDataTable,
       FwStandardSqlServerFwJsonDataTable
-    >($request);
-  }
-
-  @override
-  Future<Response<FwCoreControllersGetServerUtcDateTimeResponse>>
-  _fwutilityServerutcdatetimeGet({
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["FwUtility"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/fwutility/serverutcdatetime');
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwCoreControllersGetServerUtcDateTimeResponse,
-      FwCoreControllersGetServerUtcDateTimeResponse
     >($request);
   }
 
@@ -24081,7 +24090,7 @@ final class _$Home extends Home {
     >
   >
   _inventorysearchGettotalSessionidGet({
-    required String? sessionId,
+    required String? sessionid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -24093,7 +24102,7 @@ final class _$Home extends Home {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/inventorysearch/gettotal/{sessionid}');
+    final Uri $url = Uri.parse('/inventorysearch/gettotal/${sessionid}');
     final Request $request = Request(
       'GET',
       $url,
@@ -26629,6 +26638,36 @@ final class _$Home extends Home {
     ),
   }) {
     final Uri $url = Uri.parse('/invoice/validateprojectmanager/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _invoiceValidateprojectBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Invoice"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/invoice/validateproject/browse');
     final $body = body;
     final Request $request = Request(
       'POST',
@@ -31930,6 +31969,7 @@ final class _$Home extends Home {
   @override
   Future<Response<WebApiModulesAgentOrderOrder>> _orderCancelIdPost({
     required String? id,
+    required WebApiModulesAgentOrderCancelQuoteOrderRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -31942,10 +31982,12 @@ final class _$Home extends Home {
     ),
   }) {
     final Uri $url = Uri.parse('/order/cancel/${id}');
+    final $body = body;
     final Request $request = Request(
       'POST',
       $url,
       client.baseUrl,
+      body: $body,
       tag: swaggerMetaData,
     );
     return client
@@ -32181,7 +32223,7 @@ final class _$Home extends Home {
   @override
   Future<Response<WebApiModulesAgentOrderUpdatePoWorksheetSessionResponse>>
   _orderUpdatepoworksheetsessionSessionidPut({
-    required String? sessionId,
+    required String? sessionid,
     required WebApiModulesAgentOrderUpdatePoWorksheetSessionRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -32194,7 +32236,7 @@ final class _$Home extends Home {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/order/updatepoworksheetsession/{sessionid}');
+    final Uri $url = Uri.parse('/order/updatepoworksheetsession/${sessionid}');
     final $body = body;
     final Request $request = Request(
       'PUT',
@@ -32212,7 +32254,7 @@ final class _$Home extends Home {
   @override
   Future<Response<WebApiModulesAgentOrderPoWorksheetSessionTotalsResponse>>
   _orderPoworksheetsessiontotalsSessionidGet({
-    required String? sessionId,
+    required String? sessionid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -32224,7 +32266,7 @@ final class _$Home extends Home {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/order/poworksheetsessiontotals/{sessionid}');
+    final Uri $url = Uri.parse('/order/poworksheetsessiontotals/${sessionid}');
     final Request $request = Request(
       'GET',
       $url,
@@ -32330,7 +32372,7 @@ final class _$Home extends Home {
   @override
   Future<Response<WebApiModulesAgentOrderUpdatePoWorksheetSessionResponse>>
   _orderUpdatequiklocatesessionSessionidPut({
-    required String? sessionId,
+    required String? sessionid,
     required WebApiModulesAgentOrderUpdatePoWorksheetSessionRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -32343,7 +32385,7 @@ final class _$Home extends Home {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/order/updatequiklocatesession/{sessionid}');
+    final Uri $url = Uri.parse('/order/updatequiklocatesession/${sessionid}');
     final $body = body;
     final Request $request = Request(
       'PUT',
@@ -34783,7 +34825,6 @@ final class _$Home extends Home {
   @override
   Future<Response<WebApiModulesAgentOrderContactOrderContact>>
   _ordercontactPut({
-    required String? id,
     required WebApiModulesAgentOrderContactOrderContact? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -37807,7 +37848,7 @@ final class _$Home extends Home {
 
   @override
   Future<Response<Object>> _orderstatusdetailLegendOrdertypeGet({
-    required String? orderType,
+    required String? ordertype,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -37819,7 +37860,7 @@ final class _$Home extends Home {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/orderstatusdetail/legend/{ordertype}');
+    final Uri $url = Uri.parse('/orderstatusdetail/legend/${ordertype}');
     final Request $request = Request(
       'GET',
       $url,
@@ -38029,7 +38070,7 @@ final class _$Home extends Home {
 
   @override
   Future<Response<Object>> _orderstatussummaryLegendOrdertypeGet({
-    required String? orderType,
+    required String? ordertype,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -38041,7 +38082,7 @@ final class _$Home extends Home {
       deprecated: false,
     ),
   }) {
-    final Uri $url = Uri.parse('/orderstatussummary/legend/{ordertype}');
+    final Uri $url = Uri.parse('/orderstatussummary/legend/${ordertype}');
     final Request $request = Request(
       'GET',
       $url,
@@ -45249,7 +45290,6 @@ final class _$Home extends Home {
   @override
   Future<Response<WebApiModulesAgentProjectContactProjectContact>>
   _projectcontactPut({
-    required String? id,
     required WebApiModulesAgentProjectContactProjectContact? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
@@ -46665,7 +46705,7 @@ final class _$Home extends Home {
     >
   >
   _purchaseorderNextvendorinvoicedefaultdatesPurchaseorderidGet({
-    required String? purchaseOrderId,
+    required String? purchaseorderid,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -46678,7 +46718,7 @@ final class _$Home extends Home {
     ),
   }) {
     final Uri $url = Uri.parse(
-      '/purchaseorder/nextvendorinvoicedefaultdates/{purchaseorderid}',
+      '/purchaseorder/nextvendorinvoicedefaultdates/${purchaseorderid}',
     );
     final Request $request = Request(
       'GET',
@@ -50581,6 +50621,7 @@ final class _$Home extends Home {
   Future<Response<WebApiModulesAgentOrderCancelUncancelQuoteResponse>>
   _quoteCancelIdPost({
     required String? id,
+    required WebApiModulesAgentOrderCancelQuoteOrderRequest? body,
     SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
       description: '',
       summary: '',
@@ -50593,10 +50634,12 @@ final class _$Home extends Home {
     ),
   }) {
     final Uri $url = Uri.parse('/quote/cancel/${id}');
+    final $body = body;
     final Request $request = Request(
       'POST',
       $url,
       client.baseUrl,
+      body: $body,
       tag: swaggerMetaData,
     );
     return client.send<
@@ -58242,6 +58285,36 @@ final class _$Home extends Home {
   }
 
   @override
+  Future<Response<WebApiModulesInventoryRepairMassRetireRepairItemsResponse>>
+  _repairMassretireitemsPost({
+    required WebApiModulesInventoryRepairMassRetireRepairItemsRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/repair/massretireitems');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesInventoryRepairMassRetireRepairItemsResponse,
+      WebApiModulesInventoryRepairMassRetireRepairItemsResponse
+    >($request);
+  }
+
+  @override
   Future<
     Response<
       WebApiModulesHomeServiceOrderItemCreateServiceOrderFromRepairResponse
@@ -58302,6 +58375,77 @@ final class _$Home extends Home {
     return client.send<
       WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse,
       WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse
+    >
+  >
+  _repairIdAddtolossanddamageorderPost({
+    required String? id,
+    required WebApiModulesAgentLossAndDamageAddRepairToLossAndDamageOrderRequest?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/repair/${id}/addtolossanddamageorder');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse,
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrderFromRepairResponse
+    >($request);
+  }
+
+  @override
+  Future<
+    Response<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
+    >
+  >
+  _repairCreatelossanddamageordersPost({
+    required WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsRequest?
+    body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/repair/createlossanddamageorders');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse,
+      WebApiModulesAgentLossAndDamageCreateLossAndDamageOrdersFromRepairsResponse
     >($request);
   }
 
@@ -58464,6 +58608,36 @@ final class _$Home extends Home {
     ),
   }) {
     final Uri $url = Uri.parse('/repair/validatedamageorder/browse');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+      tag: swaggerMetaData,
+    );
+    return client.send<
+      FwStandardSqlServerFwJsonDataTable,
+      FwStandardSqlServerFwJsonDataTable
+    >($request);
+  }
+
+  @override
+  Future<Response<FwStandardSqlServerFwJsonDataTable>>
+  _repairValidatelossanddamageorderBrowsePost({
+    required FwStandardModelsBrowseRequest? body,
+    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
+      description: '',
+      summary: '',
+      operationId: '',
+      consumes: [],
+      produces: [],
+      security: [],
+      tags: ["Repair"],
+      deprecated: false,
+    ),
+  }) {
+    final Uri $url = Uri.parse('/repair/validatelossanddamageorder/browse');
     final $body = body;
     final Request $request = Request(
       'POST',
@@ -65210,36 +65384,6 @@ final class _$Home extends Home {
     return client.send<
       WebApiModulesWarehouseCheckInSwapResponse,
       WebApiModulesWarehouseCheckInSwapResponse
-    >($request);
-  }
-
-  @override
-  Future<Response<FwStandardSqlServerFwJsonDataTable>>
-  _transferinValidateorderBrowsePost({
-    required FwStandardModelsBrowseRequest? body,
-    SwaggerMetaData swaggerMetaData = const SwaggerMetaData(
-      description: '',
-      summary: '',
-      operationId: '',
-      consumes: [],
-      produces: [],
-      security: [],
-      tags: ["TransferIn"],
-      deprecated: false,
-    ),
-  }) {
-    final Uri $url = Uri.parse('/transferin/validateorder/browse');
-    final $body = body;
-    final Request $request = Request(
-      'POST',
-      $url,
-      client.baseUrl,
-      body: $body,
-      tag: swaggerMetaData,
-    );
-    return client.send<
-      FwStandardSqlServerFwJsonDataTable,
-      FwStandardSqlServerFwJsonDataTable
     >($request);
   }
 

@@ -14,21 +14,6 @@ Map<String, dynamic> _$FwCoreApiSwashbuckleBadRequestResponseToJson(
   FwCoreApiSwashbuckleBadRequestResponse instance,
 ) => <String, dynamic>{};
 
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
-
 FwStandardBusinessLogicFwBusinessLogic
 _$FwStandardBusinessLogicFwBusinessLogicFromJson(
   Map<String, dynamic> json,
@@ -1627,6 +1612,24 @@ _$WebApiModulesMobileStagingDtoAddToShippingCaseRequestDtoToJson(
   'ShippingCaseStagedItems': instance.shippingCaseStagedItems
       .map((e) => e.toJson())
       .toList(),
+};
+
+WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto
+_$WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDtoFromJson(
+  Map<String, dynamic> json,
+) => WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto(
+  allowCreateContract: json['AllowCreateContract'] as bool?,
+  reasonCode: json['ReasonCode'] as String?,
+  reason: json['Reason'] as String?,
+);
+
+Map<String, dynamic>
+_$WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDtoToJson(
+  WebApiModulesMobileStagingDtoAllowCreateContractForOrderResponseDto instance,
+) => <String, dynamic>{
+  'AllowCreateContract': ?instance.allowCreateContract,
+  'ReasonCode': ?instance.reasonCode,
+  'Reason': ?instance.reason,
 };
 
 WebApiModulesMobileStagingDtoIsValidShippingCaseRequestDto

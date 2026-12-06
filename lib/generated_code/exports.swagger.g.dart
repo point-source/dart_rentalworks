@@ -14,21 +14,6 @@ Map<String, dynamic> _$FwCoreApiSwashbuckleBadRequestResponseToJson(
   FwCoreApiSwashbuckleBadRequestResponse instance,
 ) => <String, dynamic>{};
 
-FwCoreControllersGetServerUtcDateTimeResponse
-_$FwCoreControllersGetServerUtcDateTimeResponseFromJson(
-  Map<String, dynamic> json,
-) => FwCoreControllersGetServerUtcDateTimeResponse(
-  serverUtcDateTime: json['ServerUtcDateTime'] == null
-      ? null
-      : DateTime.parse(json['ServerUtcDateTime'] as String),
-);
-
-Map<String, dynamic> _$FwCoreControllersGetServerUtcDateTimeResponseToJson(
-  FwCoreControllersGetServerUtcDateTimeResponse instance,
-) => <String, dynamic>{
-  'ServerUtcDateTime': ?instance.serverUtcDateTime?.toIso8601String(),
-};
-
 FwStandardDataFwTranslatedValue _$FwStandardDataFwTranslatedValueFromJson(
   Map<String, dynamic> json,
 ) => FwStandardDataFwTranslatedValue(
