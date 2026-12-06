@@ -1,3 +1,10 @@
+## 9.0.1
+
+- Generate a flat `operator ==` on models, so web builds no longer nest hundreds
+  of levels deep. Fixes Flutter web apps failing to load in Gecko 161 with "too
+  much recursion" ([#2](https://github.com/point-source/dart_rentalworks/issues/2)).
+  Equality results are unchanged.
+
 ## 9.0.0
 
 - Update swagger specs for RW v2026.1.009
